@@ -15,18 +15,19 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 def load_raw_eyetracking_file(path: Path) -> pd.DataFrame:
     """
     Loads a single raw eyetracking file.
-    The dataset is expected to contain columns such as:
-    TIMESTAMP, TRIAL_INDEX, LEFT_GAZE_X, LEFT_GAZE_Y, RIGHT_GAZE_X, RIGHT_GAZE_Y, TrialTextShown.
+    The file is comma-separated and uses "." for missing values.
     """
 
     df = pd.read_csv(
         path,
-        sep="\t",
-        na_values=[".", "NA", "NaN", ""],
-        engine="python"
+        sep=",",
+        na_values=[".", "NA", "NaN", ""]
     )
 
     df.columns = df.columns.str.strip()
+
+    print("Loaded columns:")
+    print(df.columns.tolist())
 
     return df
 
