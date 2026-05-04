@@ -112,8 +112,7 @@ def detect_fixations_idt(
     """
     Detects fixations using a simple I-DT algorithm.
 
-    I-DT means Identification by Dispersion Threshold.
-    The idea is simple:
+    I-DT - Identification by Dispersion Threshold.
     if gaze points stay within a small spatial area for long enough,
     they are treated as one fixation.
     """
@@ -183,7 +182,7 @@ def print_preprocessing_report(raw_df: pd.DataFrame, clean_df: pd.DataFrame, fix
     valid_samples = len(clean_df)
     invalid_samples = total_samples - valid_samples
 
-    print("=== PREPROCESSING REPORT ===")
+    print("Preprocessing data report")
     print(f"Total raw samples:       {total_samples}")
     print(f"Valid samples:           {valid_samples}")
     print(f"Invalid samples removed: {invalid_samples}")
