@@ -7,6 +7,7 @@ import plotly.graph_objects as go
 
 SCREEN_WIDTH = 1920
 SCREEN_HEIGHT = 1200
+SCREEN_DIAGONAL = np.sqrt(SCREEN_WIDTH ** 2 + SCREEN_HEIGHT ** 2)
 
 INPUT_FILE = Path("data/01.txt")
 OUTPUT_DIR = Path("output")
@@ -109,16 +110,17 @@ def detect_fixations_idt(
     df: pd.DataFrame,
     dispersion_threshold: float = 35.0,
     min_duration_ms: float = 100.0
-) -> pd.DataFrame:
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     Detects fixations using a simple I-DT algorithm.
 
-    I-DT - Identification by Dispersion Threshold.
-    if gaze points stay within a small spatial area for long enough,
-    they are treated as one fixation.
+    The function returns:
+    - a dataframe with detected fixations,
+    - a dataframe with gaze samples assigned to fixation IDs.
     """
 
     fixations = []
+    assigned_samples = []
 
     fixation_id = 0
 
@@ -132,8 +134,6 @@ def detect_fixations_idt(
 
             while end < len(trial_df):
                 window = trial_df.iloc[start:end + 1]
-
-                duration = window["TIMESTAMP"].iloc[-1] - window["TIMESTAMP"].iloc[0]
 
                 x_dispersion = window["GAZE_X"].max() - window["GAZE_X"].min()
                 y_dispersion = window["GAZE_Y"].max() - window["GAZE_Y"].min()
@@ -152,18 +152,28 @@ def detect_fixations_idt(
                 if duration >= min_duration_ms:
                     fixation_id += 1
 
+                    fixation_x = window["GAZE_X"].mean()
+                    fixation_y = window["GAZE_Y"].mean()
+
                     fixations.append({
                         "FIXATION_ID": fixation_id,
                         "TRIAL_INDEX": trial_index,
                         "START_TIMESTAMP": window["TIMESTAMP"].iloc[0],
                         "END_TIMESTAMP": window["TIMESTAMP"].iloc[-1],
                         "DURATION_MS": duration,
-                        "FIXATION_X": window["GAZE_X"].mean(),
-                        "FIXATION_Y": window["GAZE_Y"].mean(),
+                        "FIXATION_X": fixation_x,
+                        "FIXATION_Y": fixation_y,
                         "N_SAMPLES": len(window),
                         "TrialTextShown": window["TrialTextShown"].iloc[0]
                         if "TrialTextShown" in window.columns else None,
                     })
+
+                    window_with_id = window.copy()
+                    window_with_id["FIXATION_ID"] = fixation_id
+                    window_with_id["FIXATION_X"] = fixation_x
+                    window_with_id["FIXATION_Y"] = fixation_y
+
+                    assigned_samples.append(window_with_id)
 
                     start = end
                 else:
@@ -171,7 +181,50 @@ def detect_fixations_idt(
             else:
                 start += 1
 
-    return pd.DataFrame(fixations)
+    fixations_df = pd.DataFrame(fixations)
+
+    if assigned_samples:
+        samples_with_fixation_df = pd.concat(assigned_samples, ignore_index=True)
+    else:
+        samples_with_fixation_df = pd.DataFrame()
+
+    return fixations_df, samples_with_fixation_df
+
+def calculate_fixation_error(samples_with_fixation_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Calculates the distance between each gaze sample and the center of its fixation.
+
+    The percentage error is calculated relative to the screen diagonal.
+    """
+
+    df = samples_with_fixation_df.copy()
+
+    df["DISTANCE_TO_FIXATION_PX"] = np.sqrt(
+        (df["GAZE_X"] - df["FIXATION_X"]) ** 2
+        + (df["GAZE_Y"] - df["FIXATION_Y"]) ** 2
+    )
+
+    df["PERCENTAGE_ERROR"] = (
+        df["DISTANCE_TO_FIXATION_PX"] / SCREEN_DIAGONAL
+    ) * 100
+
+    fixation_error_df = (
+        df.groupby("FIXATION_ID")
+        .agg(
+            TRIAL_INDEX=("TRIAL_INDEX", "first"),
+            TrialTextShown=("TrialTextShown", "first"),
+            FIXATION_X=("FIXATION_X", "first"),
+            FIXATION_Y=("FIXATION_Y", "first"),
+            N_SAMPLES=("GAZE_X", "count"),
+            MEAN_DISTANCE_PX=("DISTANCE_TO_FIXATION_PX", "mean"),
+            MAX_DISTANCE_PX=("DISTANCE_TO_FIXATION_PX", "max"),
+            MEAN_PERCENTAGE_ERROR=("PERCENTAGE_ERROR", "mean"),
+            MAX_PERCENTAGE_ERROR=("PERCENTAGE_ERROR", "max"),
+        )
+        .reset_index()
+    )
+
+    return df, fixation_error_df
 
 
 def print_preprocessing_report(raw_df: pd.DataFrame, clean_df: pd.DataFrame, fixations_df: pd.DataFrame) -> None:
@@ -196,6 +249,31 @@ def print_preprocessing_report(raw_df: pd.DataFrame, clean_df: pd.DataFrame, fix
         print()
         print("Fixation duration statistics:")
         print(fixations_df["DURATION_MS"].describe())
+
+def print_error_report(samples_error_df: pd.DataFrame, fixation_error_df: pd.DataFrame) -> None:
+    """
+    Prints error statistics for distances between gaze samples and fixation centers.
+    """
+
+    print()
+    print("Fixation error report")
+    print(f"Screen diagonal: {SCREEN_DIAGONAL:.2f} px")
+    print()
+
+    print("Sample-level distance statistics:")
+    print(samples_error_df["DISTANCE_TO_FIXATION_PX"].describe())
+
+    print()
+    print("Sample-level percentage error statistics:")
+    print(samples_error_df["PERCENTAGE_ERROR"].describe())
+
+    print()
+    print("Fixation-level mean distance statistics:")
+    print(fixation_error_df["MEAN_DISTANCE_PX"].describe())
+
+    print()
+    print("Fixation-level mean percentage error statistics:")
+    print(fixation_error_df["MEAN_PERCENTAGE_ERROR"].describe())
 
 
 def plot_trial(clean_df: pd.DataFrame, fixations_df: pd.DataFrame, trial_index: int) -> None:
@@ -318,16 +396,21 @@ def main():
 
     clean_df = preprocess_gaze_data(raw_df)
 
-    fixations_df = detect_fixations_idt(
+    fixations_df, samples_with_fixation_df = detect_fixations_idt(
         clean_df,
         dispersion_threshold=35.0,
         min_duration_ms=100.0
     )
 
+    samples_error_df, fixation_error_df = calculate_fixation_error(samples_with_fixation_df)
+
     clean_df.to_csv(OUTPUT_DIR / "01_clean_samples.csv", index=False)
     fixations_df.to_csv(OUTPUT_DIR / "01_fixations.csv", index=False)
+    samples_error_df.to_csv(OUTPUT_DIR / "01_samples_with_fixation_error.csv", index=False)
+    fixation_error_df.to_csv(OUTPUT_DIR / "01_fixation_error_summary.csv", index=False)
 
     print_preprocessing_report(raw_df, clean_df, fixations_df)
+    print_error_report(samples_error_df, fixation_error_df)
 
     first_trial = clean_df["TRIAL_INDEX"].min()
     plot_trial(clean_df, fixations_df, first_trial)
