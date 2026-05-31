@@ -285,46 +285,109 @@ def plot_trial(
     trial_index: int
 ) -> None:
     """
-    Creates an interactive Plotly HTML plot with gaze samples and detected fixations.
-    Error statistics are displayed in a table on the right side of the plot.
+    Creates an interactive Plotly HTML plot with:
+    - gaze samples,
+    - detected fixations,
+    - time slider,
+    - animation showing gaze movement over time,
+    - button for showing or hiding all gaze samples.
     """
 
-    trial_samples = clean_df[clean_df["TRIAL_INDEX"] == trial_index]
-    trial_fixations = fixations_df[fixations_df["TRIAL_INDEX"] == trial_index]
+    trial_samples = clean_df[clean_df["TRIAL_INDEX"] == trial_index].copy()
+    trial_fixations = fixations_df[fixations_df["TRIAL_INDEX"] == trial_index].copy()
 
-    fig = make_subplots(
-        rows=1,
-        cols=2,
-        column_widths=[0.68, 0.32],
-        specs=[[{"type": "scatter"}, {"type": "table"}]],
-        subplot_titles=(
-            f"Gaze samples and detected fixations for trial {trial_index}",
-            "Fixation error statistics"
-        )
+    if trial_samples.empty:
+        print(f"No samples found for trial {trial_index}.")
+        return
+
+    trial_samples = trial_samples.sort_values("TIMESTAMP").reset_index(drop=True)
+
+    trial_samples["RELATIVE_TIME_MS"] = (
+        trial_samples["TIMESTAMP"] - trial_samples["TIMESTAMP"].min()
     )
 
+    # To avoid creating thousands of animation frames, we group samples into time bins.
+    # You can reduce this value for smoother animation or increase it for faster HTML loading.
+    time_bin_ms = 25
+
+    trial_samples["TIME_BIN"] = (
+        trial_samples["RELATIVE_TIME_MS"] // time_bin_ms
+    ) * time_bin_ms
+
+    time_bins = sorted(trial_samples["TIME_BIN"].unique())
+
+    first_bin = time_bins[0]
+    first_frame_samples = trial_samples[trial_samples["TIME_BIN"] <= first_bin]
+
+    fig = go.Figure()
+
+    # Trace 0: full trial background, initially hidden.
     fig.add_trace(
         go.Scatter(
             x=trial_samples["GAZE_X"],
             y=trial_samples["GAZE_Y"],
             mode="markers",
-            name="Gaze samples",
+            name="All gaze samples",
             marker=dict(
                 size=4,
-                opacity=0.35
+                opacity=0.20
             ),
-            text=trial_samples["TIMESTAMP"],
+            visible=False,
             hovertemplate=(
                 "Gaze sample<br>"
                 "X: %{x:.2f}<br>"
-                "Y: %{y:.2f}<br>"
-                "Timestamp: %{text}<extra></extra>"
+                "Y: %{y:.2f}<extra></extra>"
             )
-        ),
-        row=1,
-        col=1
+        )
     )
 
+    # Trace 1: animated gaze path up to current time.
+    fig.add_trace(
+        go.Scatter(
+            x=first_frame_samples["GAZE_X"],
+            y=first_frame_samples["GAZE_Y"],
+            mode="markers+lines",
+            name="Gaze path over time",
+            marker=dict(
+                size=6,
+                opacity=0.75
+            ),
+            line=dict(
+                width=1
+            ),
+            text=first_frame_samples["RELATIVE_TIME_MS"],
+            hovertemplate=(
+                "Current gaze path<br>"
+                "X: %{x:.2f}<br>"
+                "Y: %{y:.2f}<br>"
+                "Time: %{text} ms<extra></extra>"
+            )
+        )
+    )
+
+    # Trace 2: current gaze point.
+    fig.add_trace(
+        go.Scatter(
+            x=[first_frame_samples["GAZE_X"].iloc[-1]],
+            y=[first_frame_samples["GAZE_Y"].iloc[-1]],
+            mode="markers",
+            name="Current gaze point",
+            marker=dict(
+                size=14,
+                symbol="circle-open",
+                line=dict(width=3)
+            ),
+            text=[first_frame_samples["RELATIVE_TIME_MS"].iloc[-1]],
+            hovertemplate=(
+                "Current gaze point<br>"
+                "X: %{x:.2f}<br>"
+                "Y: %{y:.2f}<br>"
+                "Time: %{text} ms<extra></extra>"
+            )
+        )
+    )
+
+    # Trace 3: detected fixations.
     if not trial_fixations.empty:
         fig.add_trace(
             go.Scatter(
@@ -333,7 +396,7 @@ def plot_trial(
                 mode="markers",
                 name="Detected fixations",
                 marker=dict(
-                    size=12,
+                    size=13,
                     symbol="x"
                 ),
                 text=trial_fixations["DURATION_MS"],
@@ -343,94 +406,180 @@ def plot_trial(
                     "Y: %{y:.2f}<br>"
                     "Duration: %{text} ms<extra></extra>"
                 )
-            ),
-            row=1,
-            col=1
+            )
         )
 
-    stats_rows = [
-        ["Sample-level distance", ""],
-        ["Count", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].count():.0f}"],
-        ["Mean", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].mean():.3f} px"],
-        ["Std", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].std():.3f} px"],
-        ["Min", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].min():.3f} px"],
-        ["25%", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].quantile(0.25):.3f} px"],
-        ["50%", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].quantile(0.50):.3f} px"],
-        ["75%", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].quantile(0.75):.3f} px"],
-        ["Max", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].max():.3f} px"],
+    frames = []
 
-        ["", ""],
-        ["Sample-level percentage error", ""],
-        ["Mean", f"{samples_error_df['PERCENTAGE_ERROR'].mean():.3f}%"],
-        ["Max", f"{samples_error_df['PERCENTAGE_ERROR'].max():.3f}%"],
+    for time_bin in time_bins:
+        frame_samples = trial_samples[trial_samples["TIME_BIN"] <= time_bin]
 
-        ["", ""],
-        ["Fixation-level mean distance", ""],
-        ["Count", f"{fixation_error_df['MEAN_DISTANCE_PX'].count():.0f}"],
-        ["Mean", f"{fixation_error_df['MEAN_DISTANCE_PX'].mean():.3f} px"],
-        ["Std", f"{fixation_error_df['MEAN_DISTANCE_PX'].std():.3f} px"],
-        ["Min", f"{fixation_error_df['MEAN_DISTANCE_PX'].min():.3f} px"],
-        ["25%", f"{fixation_error_df['MEAN_DISTANCE_PX'].quantile(0.25):.3f} px"],
-        ["50%", f"{fixation_error_df['MEAN_DISTANCE_PX'].quantile(0.50):.3f} px"],
-        ["75%", f"{fixation_error_df['MEAN_DISTANCE_PX'].quantile(0.75):.3f} px"],
-        ["Max", f"{fixation_error_df['MEAN_DISTANCE_PX'].max():.3f} px"],
+        current_sample = frame_samples.iloc[-1]
 
-        ["", ""],
-        ["Fixation-level percentage error", ""],
-        ["Mean", f"{fixation_error_df['MEAN_PERCENTAGE_ERROR'].mean():.3f}%"],
-        ["Max", f"{fixation_error_df['MEAN_PERCENTAGE_ERROR'].max():.3f}%"],
+        frames.append(
+            go.Frame(
+                data=[
+                    go.Scatter(
+                        x=frame_samples["GAZE_X"],
+                        y=frame_samples["GAZE_Y"],
+                        mode="markers+lines",
+                        marker=dict(
+                            size=6,
+                            opacity=0.75
+                        ),
+                        line=dict(
+                            width=1
+                        ),
+                        text=frame_samples["RELATIVE_TIME_MS"],
+                        hovertemplate=(
+                            "Current gaze path<br>"
+                            "X: %{x:.2f}<br>"
+                            "Y: %{y:.2f}<br>"
+                            "Time: %{text} ms<extra></extra>"
+                        )
+                    ),
+                    go.Scatter(
+                        x=[current_sample["GAZE_X"]],
+                        y=[current_sample["GAZE_Y"]],
+                        mode="markers",
+                        marker=dict(
+                            size=14,
+                            symbol="circle-open",
+                            line=dict(width=3)
+                        ),
+                        text=[current_sample["RELATIVE_TIME_MS"]],
+                        hovertemplate=(
+                            "Current gaze point<br>"
+                            "X: %{x:.2f}<br>"
+                            "Y: %{y:.2f}<br>"
+                            "Time: %{text} ms<extra></extra>"
+                        )
+                    )
+                ],
+                traces=[1, 2],
+                name=str(int(time_bin))
+            )
+        )
+
+    fig.frames = frames
+
+    slider_steps = []
+
+    for time_bin in time_bins:
+        slider_steps.append(
+            dict(
+                method="animate",
+                label=f"{int(time_bin)} ms",
+                args=[
+                    [str(int(time_bin))],
+                    dict(
+                        mode="immediate",
+                        frame=dict(duration=0, redraw=True),
+                        transition=dict(duration=0)
+                    )
+                ]
+            )
+        )
+
+    sliders = [
+        dict(
+            active=0,
+            currentvalue=dict(
+                prefix="Time: ",
+                suffix=" ms",
+                font=dict(size=14)
+            ),
+            pad=dict(t=60),
+            steps=slider_steps
+        )
     ]
 
-    fig.add_trace(
-        go.Table(
-            header=dict(
-                values=["Metric", "Value"],
-                align="left"
-            ),
-            cells=dict(
-                values=[
-                    [row[0] for row in stats_rows],
-                    [row[1] for row in stats_rows]
-                ],
-                align="left",
-                height=24
-            )
-        ),
-        row=1,
-        col=2
-    )
-
-    fig.update_xaxes(
-        title_text="X coordinate [px]",
-        range=[0, SCREEN_WIDTH],
-        row=1,
-        col=1
-    )
-
-    fig.update_yaxes(
-        title_text="Y coordinate [px]",
-        range=[SCREEN_HEIGHT, 0],
-        scaleanchor="x",
-        scaleratio=1,
-        row=1,
-        col=1
-    )
-
     fig.update_layout(
-        width=1500,
+        title=f"Interactive gaze movement preview for trial {trial_index}",
+        xaxis_title="X coordinate [px]",
+        yaxis_title="Y coordinate [px]",
+        width=1200,
         height=800,
         template="plotly_white",
         hovermode="closest",
         dragmode="zoom",
-        title_text="Interactive fixation detection preview with error statistics"
+        sliders=sliders,
+        updatemenus=[
+            dict(
+                type="buttons",
+                direction="left",
+                x=0.05,
+                y=1.12,
+                showactive=False,
+                buttons=[
+                    dict(
+                        label="Play",
+                        method="animate",
+                        args=[
+                            None,
+                            dict(
+                                frame=dict(duration=60, redraw=True),
+                                transition=dict(duration=0),
+                                fromcurrent=True,
+                                mode="immediate"
+                            )
+                        ]
+                    ),
+                    dict(
+                        label="Pause",
+                        method="animate",
+                        args=[
+                            [None],
+                            dict(
+                                frame=dict(duration=0, redraw=False),
+                                mode="immediate"
+                            )
+                        ]
+                    )
+                ]
+            ),
+            dict(
+                type="buttons",
+                direction="left",
+                x=0.35,
+                y=1.12,
+                showactive=True,
+                buttons=[
+                    dict(
+                        label="Show full trial",
+                        method="restyle",
+                        args=[
+                            {"visible": [True]},
+                            [0]
+                        ]
+                    ),
+                    dict(
+                        label="Hide full trial",
+                        method="restyle",
+                        args=[
+                            {"visible": [False]},
+                            [0]
+                        ]
+                    )
+                ]
+            )
+        ]
     )
 
-    output_path = OUTPUT_DIR / f"trial_{trial_index}_fixations_with_stats.html"
+    fig.update_xaxes(range=[0, SCREEN_WIDTH])
+
+    fig.update_yaxes(
+        range=[SCREEN_HEIGHT, 0],
+        scaleanchor="x",
+        scaleratio=1
+    )
+
+    output_path = OUTPUT_DIR / f"trial_{trial_index}_animated_gaze.html"
 
     fig.write_html(output_path)
     fig.show()
 
-    print(f"Interactive plot with statistics saved to: {output_path}")
+    print(f"Animated interactive plot saved to: {output_path}")
 
 
 def main():
