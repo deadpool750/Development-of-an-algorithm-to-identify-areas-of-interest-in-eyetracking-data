@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 
 SCREEN_WIDTH = 1920
@@ -276,16 +277,31 @@ def print_error_report(samples_error_df: pd.DataFrame, fixation_error_df: pd.Dat
     print(fixation_error_df["MEAN_PERCENTAGE_ERROR"].describe())
 
 
-def plot_trial(clean_df: pd.DataFrame, fixations_df: pd.DataFrame, trial_index: int) -> None:
+def plot_trial(
+    clean_df: pd.DataFrame,
+    fixations_df: pd.DataFrame,
+    samples_error_df: pd.DataFrame,
+    fixation_error_df: pd.DataFrame,
+    trial_index: int
+) -> None:
     """
-    Plots gaze samples and detected fixations for one selected trial using Plotly.
-    The generated plot is interactive, so it can be zoomed and moved in the browser.
+    Creates an interactive Plotly HTML plot with gaze samples and detected fixations.
+    Error statistics are displayed in a table on the right side of the plot.
     """
 
     trial_samples = clean_df[clean_df["TRIAL_INDEX"] == trial_index]
     trial_fixations = fixations_df[fixations_df["TRIAL_INDEX"] == trial_index]
 
-    fig = go.Figure()
+    fig = make_subplots(
+        rows=1,
+        cols=2,
+        column_widths=[0.68, 0.32],
+        specs=[[{"type": "scatter"}, {"type": "table"}]],
+        subplot_titles=(
+            f"Gaze samples and detected fixations for trial {trial_index}",
+            "Fixation error statistics"
+        )
+    )
 
     fig.add_trace(
         go.Scatter(
@@ -304,7 +320,9 @@ def plot_trial(clean_df: pd.DataFrame, fixations_df: pd.DataFrame, trial_index: 
                 "Y: %{y:.2f}<br>"
                 "Timestamp: %{text}<extra></extra>"
             )
-        )
+        ),
+        row=1,
+        col=1
     )
 
     if not trial_fixations.empty:
@@ -325,70 +343,94 @@ def plot_trial(clean_df: pd.DataFrame, fixations_df: pd.DataFrame, trial_index: 
                     "Y: %{y:.2f}<br>"
                     "Duration: %{text} ms<extra></extra>"
                 )
-            )
+            ),
+            row=1,
+            col=1
         )
 
-    fig.update_layout(
-        title=f"Gaze samples and detected fixations for trial {trial_index}",
-        xaxis_title="X coordinate [px]",
-        yaxis_title="Y coordinate [px]",
-        width=1000,
-        height=650,
-        template="plotly_white",
-        hovermode="closest",
-        dragmode="zoom"
+    stats_rows = [
+        ["Sample-level distance", ""],
+        ["Count", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].count():.0f}"],
+        ["Mean", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].mean():.3f} px"],
+        ["Std", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].std():.3f} px"],
+        ["Min", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].min():.3f} px"],
+        ["25%", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].quantile(0.25):.3f} px"],
+        ["50%", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].quantile(0.50):.3f} px"],
+        ["75%", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].quantile(0.75):.3f} px"],
+        ["Max", f"{samples_error_df['DISTANCE_TO_FIXATION_PX'].max():.3f} px"],
+
+        ["", ""],
+        ["Sample-level percentage error", ""],
+        ["Mean", f"{samples_error_df['PERCENTAGE_ERROR'].mean():.3f}%"],
+        ["Max", f"{samples_error_df['PERCENTAGE_ERROR'].max():.3f}%"],
+
+        ["", ""],
+        ["Fixation-level mean distance", ""],
+        ["Count", f"{fixation_error_df['MEAN_DISTANCE_PX'].count():.0f}"],
+        ["Mean", f"{fixation_error_df['MEAN_DISTANCE_PX'].mean():.3f} px"],
+        ["Std", f"{fixation_error_df['MEAN_DISTANCE_PX'].std():.3f} px"],
+        ["Min", f"{fixation_error_df['MEAN_DISTANCE_PX'].min():.3f} px"],
+        ["25%", f"{fixation_error_df['MEAN_DISTANCE_PX'].quantile(0.25):.3f} px"],
+        ["50%", f"{fixation_error_df['MEAN_DISTANCE_PX'].quantile(0.50):.3f} px"],
+        ["75%", f"{fixation_error_df['MEAN_DISTANCE_PX'].quantile(0.75):.3f} px"],
+        ["Max", f"{fixation_error_df['MEAN_DISTANCE_PX'].max():.3f} px"],
+
+        ["", ""],
+        ["Fixation-level percentage error", ""],
+        ["Mean", f"{fixation_error_df['MEAN_PERCENTAGE_ERROR'].mean():.3f}%"],
+        ["Max", f"{fixation_error_df['MEAN_PERCENTAGE_ERROR'].max():.3f}%"],
+    ]
+
+    fig.add_trace(
+        go.Table(
+            header=dict(
+                values=["Metric", "Value"],
+                align="left"
+            ),
+            cells=dict(
+                values=[
+                    [row[0] for row in stats_rows],
+                    [row[1] for row in stats_rows]
+                ],
+                align="left",
+                height=24
+            )
+        ),
+        row=1,
+        col=2
     )
 
-    fig.update_xaxes(range=[0, SCREEN_WIDTH])
-    fig.update_yaxes(range=[SCREEN_HEIGHT, 0], scaleanchor="x", scaleratio=1)
+    fig.update_xaxes(
+        title_text="X coordinate [px]",
+        range=[0, SCREEN_WIDTH],
+        row=1,
+        col=1
+    )
 
-    output_path = OUTPUT_DIR / f"trial_{trial_index}_fixations.html"
+    fig.update_yaxes(
+        title_text="Y coordinate [px]",
+        range=[SCREEN_HEIGHT, 0],
+        scaleanchor="x",
+        scaleratio=1,
+        row=1,
+        col=1
+    )
+
+    fig.update_layout(
+        width=1500,
+        height=800,
+        template="plotly_white",
+        hovermode="closest",
+        dragmode="zoom",
+        title_text="Interactive fixation detection preview with error statistics"
+    )
+
+    output_path = OUTPUT_DIR / f"trial_{trial_index}_fixations_with_stats.html"
 
     fig.write_html(output_path)
     fig.show()
 
-    print(f"Interactive plot saved to: {output_path}")
-
-    """
-    Plots gaze samples and detected fixations for one selected trial.
-    """
-
-    trial_samples = clean_df[clean_df["TRIAL_INDEX"] == trial_index]
-    trial_fixations = fixations_df[fixations_df["TRIAL_INDEX"] == trial_index]
-
-    plt.figure(figsize=(10, 6))
-
-    plt.scatter(
-        trial_samples["GAZE_X"],
-        trial_samples["GAZE_Y"],
-        s=5,
-        alpha=0.3,
-        label="Gaze samples"
-    )
-
-    if not trial_fixations.empty:
-        plt.scatter(
-            trial_fixations["FIXATION_X"],
-            trial_fixations["FIXATION_Y"],
-            s=80,
-            marker="x",
-            label="Detected fixations"
-        )
-
-    plt.gca().invert_yaxis()
-    plt.xlim(0, SCREEN_WIDTH)
-    plt.ylim(SCREEN_HEIGHT, 0)
-    plt.xlabel("X coordinate [px]")
-    plt.ylabel("Y coordinate [px]")
-    plt.title(f"Gaze samples and detected fixations for trial {trial_index}")
-    plt.legend()
-    plt.grid(True)
-
-    output_path = OUTPUT_DIR / f"trial_{trial_index}_fixations.png"
-    plt.savefig(output_path, dpi=150)
-    plt.show()
-
-    print(f"Plot saved to: {output_path}")
+    print(f"Interactive plot with statistics saved to: {output_path}")
 
 
 def main():
@@ -413,7 +455,7 @@ def main():
     print_error_report(samples_error_df, fixation_error_df)
 
     first_trial = clean_df["TRIAL_INDEX"].min()
-    plot_trial(clean_df, fixations_df, first_trial)
+    plot_trial(clean_df, fixations_df, samples_error_df, fixation_error_df, first_trial)
 
 
 if __name__ == "__main__":
