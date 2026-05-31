@@ -10,7 +10,7 @@ SCREEN_WIDTH = 1920
 SCREEN_HEIGHT = 1200
 SCREEN_DIAGONAL = np.sqrt(SCREEN_WIDTH ** 2 + SCREEN_HEIGHT ** 2)
 
-INPUT_FILE = Path("data/01.txt")
+DATA_DIR = Path("data")
 OUTPUT_DIR = Path("output")
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -282,7 +282,8 @@ def plot_trial(
     fixations_df: pd.DataFrame,
     samples_error_df: pd.DataFrame,
     fixation_error_df: pd.DataFrame,
-    trial_index: int
+    trial_index: int,
+    output_dir: Path = OUTPUT_DIR
 ) -> None:
     """
     Creates an interactive Plotly HTML plot with:
@@ -290,11 +291,20 @@ def plot_trial(
     - detected fixations,
     - time slider,
     - animation showing gaze movement over time,
-    - button for showing or hiding all gaze samples.
+    - button for showing or hiding all gaze samples,
+    - fixation error statistics displayed on the right side.
     """
 
     trial_samples = clean_df[clean_df["TRIAL_INDEX"] == trial_index].copy()
     trial_fixations = fixations_df[fixations_df["TRIAL_INDEX"] == trial_index].copy()
+
+    trial_samples_error = samples_error_df[
+        samples_error_df["TRIAL_INDEX"] == trial_index
+    ].copy()
+
+    trial_fixation_error = fixation_error_df[
+        fixation_error_df["TRIAL_INDEX"] == trial_index
+    ].copy()
 
     if trial_samples.empty:
         print(f"No samples found for trial {trial_index}.")
@@ -306,8 +316,6 @@ def plot_trial(
         trial_samples["TIMESTAMP"] - trial_samples["TIMESTAMP"].min()
     )
 
-    # To avoid creating thousands of animation frames, we group samples into time bins.
-    # You can reduce this value for smoother animation or increase it for faster HTML loading.
     time_bin_ms = 25
 
     trial_samples["TIME_BIN"] = (
@@ -319,7 +327,16 @@ def plot_trial(
     first_bin = time_bins[0]
     first_frame_samples = trial_samples[trial_samples["TIME_BIN"] <= first_bin]
 
-    fig = go.Figure()
+    fig = make_subplots(
+        rows=1,
+        cols=2,
+        column_widths=[0.70, 0.30],
+        specs=[[{"type": "scatter"}, {"type": "table"}]],
+        subplot_titles=(
+            f"Interactive gaze movement preview for trial {trial_index}",
+            "Fixation error statistics"
+        )
+    )
 
     # Trace 0: full trial background, initially hidden.
     fig.add_trace(
@@ -338,7 +355,9 @@ def plot_trial(
                 "X: %{x:.2f}<br>"
                 "Y: %{y:.2f}<extra></extra>"
             )
-        )
+        ),
+        row=1,
+        col=1
     )
 
     # Trace 1: animated gaze path up to current time.
@@ -362,7 +381,9 @@ def plot_trial(
                 "Y: %{y:.2f}<br>"
                 "Time: %{text} ms<extra></extra>"
             )
-        )
+        ),
+        row=1,
+        col=1
     )
 
     # Trace 2: current gaze point.
@@ -384,7 +405,9 @@ def plot_trial(
                 "Y: %{y:.2f}<br>"
                 "Time: %{text} ms<extra></extra>"
             )
-        )
+        ),
+        row=1,
+        col=1
     )
 
     # Trace 3: detected fixations.
@@ -406,8 +429,66 @@ def plot_trial(
                     "Y: %{y:.2f}<br>"
                     "Duration: %{text} ms<extra></extra>"
                 )
-            )
+            ),
+            row=1,
+            col=1
         )
+
+    stats_rows = [
+        ["Trial", f"{trial_index}"],
+
+        ["", ""],
+        ["Sample-level distance", ""],
+        ["Count", f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].count():.0f}"],
+        ["Mean", f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].mean():.3f} px"],
+        ["Std", f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].std():.3f} px"],
+        ["Min", f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].min():.3f} px"],
+        ["25%", f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].quantile(0.25):.3f} px"],
+        ["50%", f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].quantile(0.50):.3f} px"],
+        ["75%", f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].quantile(0.75):.3f} px"],
+        ["Max", f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].max():.3f} px"],
+
+        ["", ""],
+        ["Sample-level percentage error", ""],
+        ["Mean", f"{trial_samples_error['PERCENTAGE_ERROR'].mean():.3f}%"],
+        ["Max", f"{trial_samples_error['PERCENTAGE_ERROR'].max():.3f}%"],
+
+        ["", ""],
+        ["Fixation-level mean distance", ""],
+        ["Count", f"{trial_fixation_error['MEAN_DISTANCE_PX'].count():.0f}"],
+        ["Mean", f"{trial_fixation_error['MEAN_DISTANCE_PX'].mean():.3f} px"],
+        ["Std", f"{trial_fixation_error['MEAN_DISTANCE_PX'].std():.3f} px"],
+        ["Min", f"{trial_fixation_error['MEAN_DISTANCE_PX'].min():.3f} px"],
+        ["25%", f"{trial_fixation_error['MEAN_DISTANCE_PX'].quantile(0.25):.3f} px"],
+        ["50%", f"{trial_fixation_error['MEAN_DISTANCE_PX'].quantile(0.50):.3f} px"],
+        ["75%", f"{trial_fixation_error['MEAN_DISTANCE_PX'].quantile(0.75):.3f} px"],
+        ["Max", f"{trial_fixation_error['MEAN_DISTANCE_PX'].max():.3f} px"],
+
+        ["", ""],
+        ["Fixation-level percentage error", ""],
+        ["Mean", f"{trial_fixation_error['MEAN_PERCENTAGE_ERROR'].mean():.3f}%"],
+        ["Max", f"{trial_fixation_error['MEAN_PERCENTAGE_ERROR'].max():.3f}%"],
+    ]
+
+    # Trace 4: statistics table.
+    fig.add_trace(
+        go.Table(
+            header=dict(
+                values=["Metric", "Value"],
+                align="left"
+            ),
+            cells=dict(
+                values=[
+                    [row[0] for row in stats_rows],
+                    [row[1] for row in stats_rows]
+                ],
+                align="left",
+                height=24
+            )
+        ),
+        row=1,
+        col=2
+    )
 
     frames = []
 
@@ -495,11 +576,8 @@ def plot_trial(
     ]
 
     fig.update_layout(
-        title=f"Interactive gaze movement preview for trial {trial_index}",
-        xaxis_title="X coordinate [px]",
-        yaxis_title="Y coordinate [px]",
-        width=1200,
-        height=800,
+        width=1600,
+        height=850,
         template="plotly_white",
         hovermode="closest",
         dragmode="zoom",
@@ -508,7 +586,7 @@ def plot_trial(
             dict(
                 type="buttons",
                 direction="left",
-                x=0.05,
+                x=0.03,
                 y=1.12,
                 showactive=False,
                 buttons=[
@@ -541,7 +619,7 @@ def plot_trial(
             dict(
                 type="buttons",
                 direction="left",
-                x=0.35,
+                x=0.18,
                 y=1.12,
                 showactive=True,
                 buttons=[
@@ -566,24 +644,46 @@ def plot_trial(
         ]
     )
 
-    fig.update_xaxes(range=[0, SCREEN_WIDTH])
-
-    fig.update_yaxes(
-        range=[SCREEN_HEIGHT, 0],
-        scaleanchor="x",
-        scaleratio=1
+    fig.update_xaxes(
+        title_text="X coordinate [px]",
+        range=[0, SCREEN_WIDTH],
+        row=1,
+        col=1
     )
 
-    output_path = OUTPUT_DIR / f"trial_{trial_index}_animated_gaze.html"
+    fig.update_yaxes(
+        title_text="Y coordinate [px]",
+        range=[SCREEN_HEIGHT, 0],
+        scaleanchor="x",
+        scaleratio=1,
+        row=1,
+        col=1
+    )
+
+    output_path = output_dir / f"trial_{trial_index}_animated_gaze_with_stats.html"
 
     fig.write_html(output_path)
-    fig.show()
 
-    print(f"Animated interactive plot saved to: {output_path}")
+    print(f"Animated interactive plot with statistics saved to: {output_path}")
 
 
-def main():
-    raw_df = load_raw_eyetracking_file(INPUT_FILE)
+def process_single_file(input_file: Path) -> dict:
+    """
+    Runs the whole preprocessing and fixation detection pipeline for one participant file.
+    """
+
+    participant_id = input_file.stem
+
+    participant_output_dir = OUTPUT_DIR / participant_id
+    participant_output_dir.mkdir(exist_ok=True)
+
+    print()
+    print("=" * 60)
+    print(f"Processing file: {input_file}")
+    print(f"Participant ID: {participant_id}")
+    print("=" * 60)
+
+    raw_df = load_raw_eyetracking_file(input_file)
 
     clean_df = preprocess_gaze_data(raw_df)
 
@@ -595,16 +695,82 @@ def main():
 
     samples_error_df, fixation_error_df = calculate_fixation_error(samples_with_fixation_df)
 
-    clean_df.to_csv(OUTPUT_DIR / "01_clean_samples.csv", index=False)
-    fixations_df.to_csv(OUTPUT_DIR / "01_fixations.csv", index=False)
-    samples_error_df.to_csv(OUTPUT_DIR / "01_samples_with_fixation_error.csv", index=False)
-    fixation_error_df.to_csv(OUTPUT_DIR / "01_fixation_error_summary.csv", index=False)
+    clean_df.to_csv(participant_output_dir / f"{participant_id}_clean_samples.csv", index=False)
+    fixations_df.to_csv(participant_output_dir / f"{participant_id}_fixations.csv", index=False)
+    samples_error_df.to_csv(participant_output_dir / f"{participant_id}_samples_with_fixation_error.csv", index=False)
+    fixation_error_df.to_csv(participant_output_dir / f"{participant_id}_fixation_error_summary.csv", index=False)
 
     print_preprocessing_report(raw_df, clean_df, fixations_df)
     print_error_report(samples_error_df, fixation_error_df)
 
     first_trial = clean_df["TRIAL_INDEX"].min()
-    plot_trial(clean_df, fixations_df, samples_error_df, fixation_error_df, first_trial)
+
+    # This creates an interactive HTML plot only for the first trial of each participant.
+    # If this becomes too slow, you can comment this line out.
+    plot_trial(
+        clean_df,
+        fixations_df,
+        samples_error_df,
+        fixation_error_df,
+        first_trial,
+        participant_output_dir
+    )
+
+    summary = {
+        "PARTICIPANT_ID": participant_id,
+        "FILE_NAME": input_file.name,
+        "RAW_SAMPLES": len(raw_df),
+        "VALID_SAMPLES": len(clean_df),
+        "INVALID_SAMPLES": len(raw_df) - len(clean_df),
+        "VALID_SAMPLE_PERCENTAGE": len(clean_df) / len(raw_df) * 100 if len(raw_df) > 0 else np.nan,
+        "NUMBER_OF_TRIALS": clean_df["TRIAL_INDEX"].nunique(),
+        "NUMBER_OF_FIXATIONS": len(fixations_df),
+        "MEAN_FIXATION_DURATION_MS": fixations_df["DURATION_MS"].mean() if not fixations_df.empty else np.nan,
+        "MEDIAN_FIXATION_DURATION_MS": fixations_df["DURATION_MS"].median() if not fixations_df.empty else np.nan,
+        "MEAN_SAMPLE_DISTANCE_PX": samples_error_df["DISTANCE_TO_FIXATION_PX"].mean() if not samples_error_df.empty else np.nan,
+        "MEAN_SAMPLE_PERCENTAGE_ERROR": samples_error_df["PERCENTAGE_ERROR"].mean() if not samples_error_df.empty else np.nan,
+        "MEAN_FIXATION_DISTANCE_PX": fixation_error_df["MEAN_DISTANCE_PX"].mean() if not fixation_error_df.empty else np.nan,
+        "MEAN_FIXATION_PERCENTAGE_ERROR": fixation_error_df["MEAN_PERCENTAGE_ERROR"].mean() if not fixation_error_df.empty else np.nan,
+    }
+
+    return summary
+
+def main():
+    input_files = sorted(DATA_DIR.glob("[0-9][0-9].txt"))
+
+    if not input_files:
+        print("No participant files found in the data folder.")
+        return
+
+    all_summaries = []
+
+    for input_file in input_files:
+        try:
+            summary = process_single_file(input_file)
+            all_summaries.append(summary)
+
+        except Exception as error:
+            print()
+            print(f"Error while processing {input_file.name}: {error}")
+
+            all_summaries.append({
+                "PARTICIPANT_ID": input_file.stem,
+                "FILE_NAME": input_file.name,
+                "ERROR": str(error)
+            })
+
+    summary_df = pd.DataFrame(all_summaries)
+
+    summary_output_path = OUTPUT_DIR / "all_participants_summary.csv"
+    summary_df.to_csv(summary_output_path, index=False)
+
+    print()
+    print("=" * 60)
+    print("Processing finished.")
+    print(f"Summary saved to: {summary_output_path}")
+    print("=" * 60)
+
+    print(summary_df)
 
 
 if __name__ == "__main__":
