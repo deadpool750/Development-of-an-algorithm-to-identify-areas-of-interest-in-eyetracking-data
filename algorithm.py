@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
+import plotly.graph_objects as go
 
 
 SCREEN_WIDTH = 1920
@@ -198,6 +199,78 @@ def print_preprocessing_report(raw_df: pd.DataFrame, clean_df: pd.DataFrame, fix
 
 
 def plot_trial(clean_df: pd.DataFrame, fixations_df: pd.DataFrame, trial_index: int) -> None:
+    """
+    Plots gaze samples and detected fixations for one selected trial using Plotly.
+    The generated plot is interactive, so it can be zoomed and moved in the browser.
+    """
+
+    trial_samples = clean_df[clean_df["TRIAL_INDEX"] == trial_index]
+    trial_fixations = fixations_df[fixations_df["TRIAL_INDEX"] == trial_index]
+
+    fig = go.Figure()
+
+    fig.add_trace(
+        go.Scatter(
+            x=trial_samples["GAZE_X"],
+            y=trial_samples["GAZE_Y"],
+            mode="markers",
+            name="Gaze samples",
+            marker=dict(
+                size=4,
+                opacity=0.35
+            ),
+            text=trial_samples["TIMESTAMP"],
+            hovertemplate=(
+                "Gaze sample<br>"
+                "X: %{x:.2f}<br>"
+                "Y: %{y:.2f}<br>"
+                "Timestamp: %{text}<extra></extra>"
+            )
+        )
+    )
+
+    if not trial_fixations.empty:
+        fig.add_trace(
+            go.Scatter(
+                x=trial_fixations["FIXATION_X"],
+                y=trial_fixations["FIXATION_Y"],
+                mode="markers",
+                name="Detected fixations",
+                marker=dict(
+                    size=12,
+                    symbol="x"
+                ),
+                text=trial_fixations["DURATION_MS"],
+                hovertemplate=(
+                    "Fixation<br>"
+                    "X: %{x:.2f}<br>"
+                    "Y: %{y:.2f}<br>"
+                    "Duration: %{text} ms<extra></extra>"
+                )
+            )
+        )
+
+    fig.update_layout(
+        title=f"Gaze samples and detected fixations for trial {trial_index}",
+        xaxis_title="X coordinate [px]",
+        yaxis_title="Y coordinate [px]",
+        width=1000,
+        height=650,
+        template="plotly_white",
+        hovermode="closest",
+        dragmode="zoom"
+    )
+
+    fig.update_xaxes(range=[0, SCREEN_WIDTH])
+    fig.update_yaxes(range=[SCREEN_HEIGHT, 0], scaleanchor="x", scaleratio=1)
+
+    output_path = OUTPUT_DIR / f"trial_{trial_index}_fixations.html"
+
+    fig.write_html(output_path)
+    fig.show()
+
+    print(f"Interactive plot saved to: {output_path}")
+
     """
     Plots gaze samples and detected fixations for one selected trial.
     """
