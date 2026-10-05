@@ -18,13 +18,19 @@ from src.metrics import (
     print_preprocessing_report,
     print_error_report,
 )
-from src.visualization import plot_trial
+from src.visualization import (
+    plot_trial,
+    plot_participant_violin,
+    plot_trial_error_violins,
+)
 
 
 def process_single_file(input_file: Path) -> dict:
     """
-    Runs the complete preprocessing and fixation
-    detection pipeline for one participant file.
+    Processes one participant.
+
+    The returned dictionary contains one set of
+    summary statistics for the participant.
     """
 
     participant_id = input_file.stem
@@ -33,7 +39,9 @@ def process_single_file(input_file: Path) -> dict:
         OUTPUT_DIR / participant_id
     )
 
-    participant_output_dir.mkdir(exist_ok=True)
+    participant_output_dir.mkdir(
+        exist_ok=True
+    )
 
     print()
     print("=" * 60)
@@ -41,29 +49,25 @@ def process_single_file(input_file: Path) -> dict:
     print(f"Participant ID: {participant_id}")
     print("=" * 60)
 
-    # 1. Load
+    # 1. Load raw data
     raw_df = load_raw_eyetracking_file(input_file)
 
     # 2. Preprocess
     clean_df = preprocess_gaze_data(raw_df)
 
     # 3. Detect fixations
-    fixations_df, samples_with_fixation_df = (
-        detect_fixations_idt(
-            clean_df,
-            dispersion_threshold=DISPERSION_THRESHOLD,
-            min_duration_ms=MIN_FIXATION_DURATION_MS,
-        )
+    fixations_df, samples_with_fixation_df = detect_fixations_idt(
+        clean_df,
+        dispersion_threshold=DISPERSION_THRESHOLD,
+        min_duration_ms=MIN_FIXATION_DURATION_MS,
     )
 
-    # 4. Calculate metrics
-    samples_error_df, fixation_error_df = (
-        calculate_fixation_error(
-            samples_with_fixation_df
-        )
+    # 4. Calculate fixation error
+    samples_error_df, fixation_error_df = calculate_fixation_error(
+        samples_with_fixation_df
     )
 
-    # 5. Save results
+    # 5. Save participant data
     clean_df.to_csv(
         participant_output_dir
         / f"{participant_id}_clean_samples.csv",
@@ -88,7 +92,7 @@ def process_single_file(input_file: Path) -> dict:
         index=False
     )
 
-    # 6. Reports
+    # 6. Print reports
     print_preprocessing_report(
         raw_df,
         clean_df,
@@ -100,25 +104,32 @@ def process_single_file(input_file: Path) -> dict:
         fixation_error_df
     )
 
-    # 7. Visualization
-    first_trial = clean_df["TRIAL_INDEX"].min()
+    # 7. Create visualization for first trial
+    if not clean_df.empty:
 
-    plot_trial(
-        clean_df,
-        fixations_df,
-        samples_error_df,
-        fixation_error_df,
-        first_trial,
-        participant_output_dir
-    )
+        first_trial = clean_df["TRIAL_INDEX"].min()
 
-    # 8. Summary
+        plot_trial(
+            clean_df,
+            fixations_df,
+            samples_error_df,
+            fixation_error_df,
+            first_trial,
+            participant_output_dir
+        )
+
+        plot_trial_error_violins(
+            samples_error_df,
+            fixation_error_df,
+            first_trial,
+            participant_output_dir
+        )
+
+    # 8. Create ONE summary row for this participant
     summary = {
         "PARTICIPANT_ID": participant_id,
         "FILE_NAME": input_file.name,
-
         "RAW_SAMPLES": len(raw_df),
-
         "VALID_SAMPLES": len(clean_df),
 
         "INVALID_SAMPLES": (
@@ -133,50 +144,43 @@ def process_single_file(input_file: Path) -> dict:
 
         "NUMBER_OF_TRIALS": (
             clean_df["TRIAL_INDEX"].nunique()
+            if not clean_df.empty
+            else 0
         ),
 
         "NUMBER_OF_FIXATIONS": len(fixations_df),
 
-        "MEAN_FIXATION_DURATION_MS": (
-            fixations_df["DURATION_MS"].mean()
-            if not fixations_df.empty
-            else np.nan
-        ),
-
+        # Median fixation duration
         "MEDIAN_FIXATION_DURATION_MS": (
             fixations_df["DURATION_MS"].median()
             if not fixations_df.empty
             else np.nan
         ),
 
-        "MEAN_SAMPLE_DISTANCE_PX": (
-            samples_error_df[
-                "DISTANCE_TO_FIXATION_PX"
-            ].mean()
+        # Median sample distance
+        "MEDIAN_SAMPLE_DISTANCE_PX": (
+            samples_error_df["DISTANCE_TO_FIXATION_PX"].median()
             if not samples_error_df.empty
             else np.nan
         ),
 
-        "MEAN_SAMPLE_PERCENTAGE_ERROR": (
-            samples_error_df[
-                "PERCENTAGE_ERROR"
-            ].mean()
+        # Median sample error
+        "MEDIAN_SAMPLE_PERCENTAGE_ERROR": (
+            samples_error_df["PERCENTAGE_ERROR"].median()
             if not samples_error_df.empty
             else np.nan
         ),
 
-        "MEAN_FIXATION_DISTANCE_PX": (
-            fixation_error_df[
-                "MEAN_DISTANCE_PX"
-            ].mean()
+        # Median fixation distance
+        "MEDIAN_FIXATION_DISTANCE_PX": (
+            fixation_error_df["MEDIAN_DISTANCE_PX"].median()
             if not fixation_error_df.empty
             else np.nan
         ),
 
-        "MEAN_FIXATION_PERCENTAGE_ERROR": (
-            fixation_error_df[
-                "MEAN_PERCENTAGE_ERROR"
-            ].mean()
+        # Median fixation error
+        "MEDIAN_FIXATION_PERCENTAGE_ERROR": (
+            fixation_error_df["MEDIAN_PERCENTAGE_ERROR"].median()
             if not fixation_error_df.empty
             else np.nan
         ),
@@ -187,7 +191,8 @@ def process_single_file(input_file: Path) -> dict:
 
 def process_all_participants() -> None:
     """
-    Finds and processes all participant files.
+    Processes all participant files and creates
+    one summary row per participant.
     """
 
     input_files = sorted(
@@ -206,11 +211,7 @@ def process_all_participants() -> None:
     for input_file in input_files:
 
         try:
-
-            summary = process_single_file(
-                input_file
-            )
-
+            summary = process_single_file(input_file)
             all_summaries.append(summary)
 
         except Exception as error:
@@ -227,13 +228,11 @@ def process_all_participants() -> None:
                 "ERROR": str(error),
             })
 
-    summary_df = pd.DataFrame(
-        all_summaries
-    )
+    # Create participant summary table
+    summary_df = pd.DataFrame(all_summaries)
 
     summary_output_path = (
-        OUTPUT_DIR
-        / "all_participants_summary.csv"
+        OUTPUT_DIR / "all_participants_summary.csv"
     )
 
     summary_df.to_csv(
@@ -244,10 +243,17 @@ def process_all_participants() -> None:
     print()
     print("=" * 60)
     print("Processing finished.")
-    print(
-        f"Summary saved to: "
-        f"{summary_output_path}"
-    )
+    print(f"Summary saved to: {summary_output_path}")
     print("=" * 60)
 
-    print(summary_df)
+    print()
+    print("Participant summary:")
+    print()
+
+    print(summary_df.to_string(index=False))
+
+    # Participant comparison violin charts
+    plot_participant_violin(
+        summary_df,
+        OUTPUT_DIR
+    )

@@ -13,20 +13,33 @@ def calculate_fixation_error(
 
     Percentage error is calculated relative
     to the screen diagonal.
+
+    Returns:
+        samples_error_df:
+            Individual gaze samples with error values.
+
+        fixation_error_df:
+            One row per fixation with aggregated error statistics.
     """
 
     df = samples_with_fixation_df.copy()
 
+    if df.empty:
+        return df, pd.DataFrame()
+
+    # Distance between gaze sample and fixation center
     df["DISTANCE_TO_FIXATION_PX"] = np.sqrt(
         (df["GAZE_X"] - df["FIXATION_X"]) ** 2
         + (df["GAZE_Y"] - df["FIXATION_Y"]) ** 2
     )
 
+    # Distance expressed as percentage of screen diagonal
     df["PERCENTAGE_ERROR"] = (
         df["DISTANCE_TO_FIXATION_PX"]
         / SCREEN_DIAGONAL
     ) * 100
 
+    # One row per fixation
     fixation_error_df = (
         df.groupby("FIXATION_ID")
         .agg(
@@ -35,15 +48,33 @@ def calculate_fixation_error(
             FIXATION_X=("FIXATION_X", "first"),
             FIXATION_Y=("FIXATION_Y", "first"),
             N_SAMPLES=("GAZE_X", "count"),
-            MEAN_DISTANCE_PX=("DISTANCE_TO_FIXATION_PX", "mean"),
-            MAX_DISTANCE_PX=("DISTANCE_TO_FIXATION_PX", "max"),
-            MEAN_PERCENTAGE_ERROR=("PERCENTAGE_ERROR", "mean"),
-            MAX_PERCENTAGE_ERROR=("PERCENTAGE_ERROR", "max"),
+
+            # Median not mean
+            MEDIAN_DISTANCE_PX=(
+                "DISTANCE_TO_FIXATION_PX",
+                "median"
+            ),
+
+            MAX_DISTANCE_PX=(
+                "DISTANCE_TO_FIXATION_PX",
+                "max"
+            ),
+
+            MEDIAN_PERCENTAGE_ERROR=(
+                "PERCENTAGE_ERROR",
+                "median"
+            ),
+
+            MAX_PERCENTAGE_ERROR=(
+                "PERCENTAGE_ERROR",
+                "max"
+            ),
         )
         .reset_index()
     )
 
     return df, fixation_error_df
+
 
 def print_preprocessing_report(
     raw_df: pd.DataFrame,
@@ -55,10 +86,21 @@ def print_preprocessing_report(
     valid_samples = len(clean_df)
     invalid_samples = total_samples - valid_samples
 
+    print()
     print("Preprocessing data report")
-    print(f"Total raw samples:       {total_samples}")
-    print(f"Valid samples:           {valid_samples}")
-    print(f"Invalid samples removed: {invalid_samples}")
+    print("-------------------------")
+
+    print(
+        f"Total raw samples:       {total_samples}"
+    )
+
+    print(
+        f"Valid samples:           {valid_samples}"
+    )
+
+    print(
+        f"Invalid samples removed: {invalid_samples}"
+    )
 
     if total_samples > 0:
         print(
@@ -79,9 +121,12 @@ def print_preprocessing_report(
     )
 
     if not fixations_df.empty:
+
         print()
         print("Fixation duration statistics:")
-        print(fixations_df["DURATION_MS"].describe())
+        print(
+            fixations_df["DURATION_MS"].describe()
+        )
 
 
 def print_error_report(
@@ -89,12 +134,24 @@ def print_error_report(
     fixation_error_df: pd.DataFrame
 ) -> None:
 
+    if samples_error_df.empty:
+        print()
+        print("No fixation error data available.")
+        return
+
     print()
-    print("--------FIXATION ERROR REPORT--------")
-    print(f"Screen diagonal: {SCREEN_DIAGONAL:.2f} px")
+    print("-----FIXATION ERROR STATISTICS-----")
+
+    print(
+        f"Screen diagonal: "
+        f"{SCREEN_DIAGONAL:.2f} px"
+    )
+
     print()
 
-    print("Sample-level distance statistics: (how many pixels each individual gaze dot strayed from the center of its fixation)")
+    print("Sample-level distance to fixation center statistics: \n"
+          "How far away from the assigned fixation was each point")
+
     print(
         samples_error_df[
             "DISTANCE_TO_FIXATION_PX"
@@ -103,27 +160,39 @@ def print_error_report(
 
     print()
 
-    print("Sample-level percentage error statistics: (each gaze dot's distance from the center as a percentage of the total screen size)")
+    print("Sample-level percentage error compared with screen diagonal statistics:")
+
     print(
         samples_error_df[
             "PERCENTAGE_ERROR"
         ].describe()
     )
 
-    print()
+    if not fixation_error_df.empty:
 
-    print("Fixation-level mean distance statistics: (average pixel wobble due to eye movement or drift during each complete fixation look)")
-    print(
-        fixation_error_df[
-            "MEAN_DISTANCE_PX"
-        ].describe()
-    )
+        print()
 
-    print()
+        print(
+            "Fixation-level distance to fixation center statistics: \n"
+            "Based on medians calculated from each fixation"
+            "Fixation stability"
+        )
 
-    print("Fixation-level mean percentage error statistics: (average wobble of each complete fixation look relative to the screen size)")
-    print(
-        fixation_error_df[
-            "MEAN_PERCENTAGE_ERROR"
-        ].describe()
-    )
+        print(
+            fixation_error_df[
+                "MEDIAN_DISTANCE_PX"
+            ].describe()
+        )
+
+        print()
+
+        print(
+            "Fixation-level percentage error statistics: \n"
+            "Compared with screen diagonal"
+        )
+
+        print(
+            fixation_error_df[
+                "MEDIAN_PERCENTAGE_ERROR"
+            ].describe()
+        )

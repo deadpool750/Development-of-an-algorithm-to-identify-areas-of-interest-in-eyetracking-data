@@ -1,0 +1,6 @@
+wybieramy punkty gaze points 100 ms i liczymy odległości XY między skrajnymi punktami,
+jeżeli mieszczą się w przedziale 35 px wtedy zaliczamy je jako fiksacja,
+później liczymy średnią z punktów które zaliczają się w fiksacji
+liczymy medianę o ile średnio px punkty są odchylone od środka ignorując skrajne wyniki
+liczymy błąd procentowy -> jaki procent całego ekranu stanowiło odchylenie od środka fiksacji
+odchylenie standardowe -> jak bardzo wzrok skakał podczas fiksacji (wyczulona na duże wartości)

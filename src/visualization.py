@@ -204,16 +204,8 @@ def plot_trial(
             f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].min():.3f} px"
         ],
         [
-            "25%",
-            f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].quantile(0.25):.3f} px"
-        ],
-        [
             "50%",
             f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].quantile(0.50):.3f} px"
-        ],
-        [
-            "75%",
-            f"{trial_samples_error['DISTANCE_TO_FIXATION_PX'].quantile(0.75):.3f} px"
         ],
         [
             "Max",
@@ -234,50 +226,30 @@ def plot_trial(
 
         ["", ""],
 
-        ["Fixation-level mean distance", ""],
+        ["Fixation-level median distance", ""],
         [
             "Count",
-            f"{trial_fixation_error['MEAN_DISTANCE_PX'].count():.0f}"
+            f"{trial_fixation_error['MEDIAN_DISTANCE_PX'].count():.0f}" if "MEDIAN_DISTANCE_PX" in trial_fixation_error.columns else "0"
         ],
         [
-            "Mean",
-            f"{trial_fixation_error['MEAN_DISTANCE_PX'].mean():.3f} px"
-        ],
-        [
-            "Std",
-            f"{trial_fixation_error['MEAN_DISTANCE_PX'].std():.3f} px"
-        ],
-        [
-            "Min",
-            f"{trial_fixation_error['MEAN_DISTANCE_PX'].min():.3f} px"
-        ],
-        [
-            "25%",
-            f"{trial_fixation_error['MEAN_DISTANCE_PX'].quantile(0.25):.3f} px"
-        ],
-        [
-            "50%",
-            f"{trial_fixation_error['MEAN_DISTANCE_PX'].quantile(0.50):.3f} px"
-        ],
-        [
-            "75%",
-            f"{trial_fixation_error['MEAN_DISTANCE_PX'].quantile(0.75):.3f} px"
+            "Median",
+            f"{trial_fixation_error['MEDIAN_DISTANCE_PX'].median():.3f} px" if "MEDIAN_DISTANCE_PX" in trial_fixation_error.columns else "N/A"
         ],
         [
             "Max",
-            f"{trial_fixation_error['MEAN_DISTANCE_PX'].max():.3f} px"
+            f"{trial_fixation_error['MAX_DISTANCE_PX'].max():.3f} px" if "MAX_DISTANCE_PX" in trial_fixation_error.columns else "N/A"
         ],
 
         ["", ""],
 
-        ["Fixation-level percentage error", ""],
+        ["Fixation-level median percentage error", ""],
         [
-            "Mean",
-            f"{trial_fixation_error['MEAN_PERCENTAGE_ERROR'].mean():.3f}%"
+            "Median",
+            f"{trial_fixation_error['MEDIAN_PERCENTAGE_ERROR'].median():.3f}%" if "MEDIAN_PERCENTAGE_ERROR" in trial_fixation_error.columns else "N/A"
         ],
         [
             "Max",
-            f"{trial_fixation_error['MEAN_PERCENTAGE_ERROR'].max():.3f}%"
+            f"{trial_fixation_error['MAX_PERCENTAGE_ERROR'].max():.3f}%" if "MAX_PERCENTAGE_ERROR" in trial_fixation_error.columns else "N/A"
         ],
     ]
 
@@ -496,3 +468,189 @@ def plot_trial(
         f"Animated interactive plot with statistics "
         f"saved to: {output_path}"
     )
+
+
+def plot_trial_error_violins(
+    samples_error_df,
+    fixation_error_df,
+    trial_index,
+    output_dir
+) -> None:
+    """
+    Creates violin charts for sample-level and fixation-level
+    distance errors for a single trial and saves them to the patient's output folder.
+    """
+    trial_samples = samples_error_df[
+        samples_error_df["TRIAL_INDEX"] == trial_index
+    ].copy()
+
+    trial_fixations = fixation_error_df[
+        fixation_error_df["TRIAL_INDEX"] == trial_index
+    ].copy()
+
+    if trial_samples.empty:
+        return
+
+    fig = make_subplots(
+        rows=1,
+        cols=2,
+        subplot_titles=(
+            "Sample-level Distance Error [px]",
+            "Fixation-level Median Distance Error [px]"
+        )
+    )
+
+    # 1. Sample-level violin chart
+    fig.add_trace(
+        go.Violin(
+            y=trial_samples["DISTANCE_TO_FIXATION_PX"],
+            name="Sample-level",
+            box_visible=True,
+            meanline_visible=True,
+            points="outliers",
+            hovertemplate="Distance: %{y:.2f} px<extra></extra>"
+        ),
+        row=1,
+        col=1
+    )
+
+    # 2. Fixation-level violin chart
+    if not trial_fixations.empty and "MEDIAN_DISTANCE_PX" in trial_fixations.columns:
+        fig.add_trace(
+            go.Violin(
+                y=trial_fixations["MEDIAN_DISTANCE_PX"],
+                name="Fixation-level",
+                box_visible=True,
+                meanline_visible=True,
+                points="all",
+                hovertemplate="Median Distance: %{y:.2f} px<extra></extra>"
+            ),
+            row=1,
+            col=2
+        )
+
+    fig.update_layout(
+        title=f"Trial {trial_index} - Error Distributions (Violin Plots)",
+        template="plotly_white",
+        width=1000,
+        height=500,
+        showlegend=False
+    )
+
+    output_path = (
+        output_dir
+        / f"trial_{trial_index}_error_violins.html"
+    )
+
+    fig.write_html(output_path)
+
+    print(
+        f"Trial violin charts saved to: {output_path}"
+    )
+
+
+def plot_participant_violin(
+    summary_df,
+    output_dir
+) -> None:
+    """
+    Creates violin charts comparing participants.
+
+    Each point represents one participant.
+    """
+
+    metrics = [
+        (
+            "MEDIAN_FIXATION_DURATION_MS",
+            "Median fixation duration [ms]",
+            "median_fixation_duration"
+        ),
+
+        (
+            "MEDIAN_SAMPLE_DISTANCE_PX",
+            "Median sample distance [px]",
+            "median_sample_distance"
+        ),
+
+        (
+            "MEDIAN_SAMPLE_PERCENTAGE_ERROR",
+            "Median sample error [%]",
+            "median_sample_percentage_error"
+        ),
+
+        (
+            "MEDIAN_FIXATION_DISTANCE_PX",
+            "Median fixation distance [px]",
+            "median_fixation_distance"
+        ),
+
+        (
+            "MEDIAN_FIXATION_PERCENTAGE_ERROR",
+            "Median fixation error [%]",
+            "median_fixation_percentage_error"
+        ),
+    ]
+
+    for column, title, filename in metrics:
+
+        if column not in summary_df.columns:
+            continue
+
+        plot_df = summary_df[
+            [
+                "PARTICIPANT_ID",
+                column
+            ]
+        ].dropna()
+
+        if plot_df.empty:
+            continue
+
+        fig = go.Figure()
+
+        fig.add_trace(
+            go.Violin(
+                y=plot_df[column],
+                box=dict(
+                    visible=True
+                ),
+                meanline=dict(
+                    visible=True
+                ),
+                points="all",
+                jitter=0.15,
+                pointpos=0,
+                text=plot_df["PARTICIPANT_ID"],
+                hovertemplate=(
+                    "Participant: %{text}<br>"
+                    f"{title}: "
+                    "%{y:.3f}"
+                    "<extra></extra>"
+                ),
+                name="Participants"
+            )
+        )
+
+        fig.update_layout(
+            title=title,
+            yaxis_title=title,
+            xaxis_title="Participants",
+            template="plotly_white",
+            width=900,
+            height=600,
+            showlegend=False
+        )
+
+        output_path = (
+            output_dir
+            / f"{filename}_participants.html"
+        )
+
+        fig.write_html(
+            output_path
+        )
+
+        print(
+            f"Participant violin chart saved to: "
+            f"{output_path}"
+        )
