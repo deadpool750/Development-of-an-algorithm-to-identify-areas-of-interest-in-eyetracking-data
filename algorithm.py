@@ -109,8 +109,14 @@ def preprocess_gaze_data(df: pd.DataFrame) -> pd.DataFrame:
 
 def detect_fixations_idt(
     df: pd.DataFrame,
+
+    #PARAMETERS
     dispersion_threshold: float = 35.0,
+
     min_duration_ms: float = 100.0
+
+
+
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     Detects fixations using a simple I-DT algorithm.
@@ -705,8 +711,6 @@ def process_single_file(input_file: Path) -> dict:
 
     first_trial = clean_df["TRIAL_INDEX"].min()
 
-    # This creates an interactive HTML plot only for the first trial of each participant.
-    # If this becomes too slow, you can comment this line out.
     plot_trial(
         clean_df,
         fixations_df,

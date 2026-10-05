@@ -1,0 +1,25 @@
+from pathlib import Path
+import numpy as np
+
+
+# Screen configuration
+SCREEN_WIDTH = 1920
+SCREEN_HEIGHT = 1200
+
+SCREEN_DIAGONAL = np.sqrt(
+    SCREEN_WIDTH ** 2 + SCREEN_HEIGHT ** 2
+)
+
+
+# Eye-tracking analysis parameters
+DISPERSION_THRESHOLD = 35.0
+MIN_FIXATION_DURATION_MS = 100.0
+
+TIME_BIN_MS = 25
+
+
+# Project directories
+DATA_DIR = Path("data")
+OUTPUT_DIR = Path("output")
+
+OUTPUT_DIR.mkdir(exist_ok=True)
