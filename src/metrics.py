@@ -90,11 +90,11 @@ def print_error_report(
 ) -> None:
 
     print()
-    print("Fixation error report")
+    print("--------FIXATION ERROR REPORT--------")
     print(f"Screen diagonal: {SCREEN_DIAGONAL:.2f} px")
     print()
 
-    print("Sample-level distance statistics:")
+    print("Sample-level distance statistics: (how many pixels each individual gaze dot strayed from the center of its fixation)")
     print(
         samples_error_df[
             "DISTANCE_TO_FIXATION_PX"
@@ -103,7 +103,7 @@ def print_error_report(
 
     print()
 
-    print("Sample-level percentage error statistics:")
+    print("Sample-level percentage error statistics: (each gaze dot's distance from the center as a percentage of the total screen size)")
     print(
         samples_error_df[
             "PERCENTAGE_ERROR"
@@ -112,7 +112,7 @@ def print_error_report(
 
     print()
 
-    print("Fixation-level mean distance statistics:")
+    print("Fixation-level mean distance statistics: (average pixel wobble due to eye movement or drift during each complete fixation look)")
     print(
         fixation_error_df[
             "MEAN_DISTANCE_PX"
@@ -121,7 +121,7 @@ def print_error_report(
 
     print()
 
-    print("Fixation-level mean percentage error statistics:")
+    print("Fixation-level mean percentage error statistics: (average wobble of each complete fixation look relative to the screen size)")
     print(
         fixation_error_df[
             "MEAN_PERCENTAGE_ERROR"
