@@ -1,19 +1,21 @@
 import re
 import pandas as pd
 
-# Mapping of all 48 word & pseudoword stimuli
+# Mapping of all word & pseudoword stimuli
 WORD_STIMULI_MAP = {
     # Short - Words
-    "amer": "Short - Words", "aul": "Short - Words", "brutin": "Short - Words",
-    "déjà": "Short - Words", "écho": "Short - Words", "être": "Short - Words",
-    "fuir": "Short - Words", "iris": "Short - Words", "sagas": "Short - Words",
+    "amer": "Short - Words", "aul": "Short - Words", "aula": "Short - Words",
+    "brut": "Short - Words", "brutin": "Short - Words", "déjà": "Short - Words",
+    "écho": "Short - Words", "être": "Short - Words", "fuir": "Short - Words",
+    "iris": "Short - Words", "saga": "Short - Words", "sagas": "Short - Words",
     "très": "Short - Words", "unir": "Short - Words", "user": "Short - Words",
 
     # Short - Pseudowords
-    "érul": "Short - Pseudowords", "afabu": "Short - Pseudowords", "inor": "Short - Pseudowords",
-    "iqué": "Short - Pseudowords", "isan": "Short - Pseudowords", "muar": "Short - Pseudowords",
-    "oufé": "Short - Pseudowords", "spac": "Short - Pseudowords", "stau": "Short - Pseudowords",
-    "udre": "Short - Pseudowords", "ujar": "Short - Pseudowords", "zago": "Short - Pseudowords",
+    "érul": "Short - Pseudowords", "afabu": "Short - Pseudowords", "fabu": "Short - Pseudowords",
+    "inor": "Short - Pseudowords", "iqué": "Short - Pseudowords", "isan": "Short - Pseudowords",
+    "muar": "Short - Pseudowords", "oufé": "Short - Pseudowords", "spac": "Short - Pseudowords",
+    "stau": "Short - Pseudowords", "udre": "Short - Pseudowords", "ujar": "Short - Pseudowords",
+    "zago": "Short - Pseudowords",
 
     # Long - Words
     "astucieux": "Long - Words", "baptiser": "Long - Words", "boulangerie": "Long - Words",
@@ -29,25 +31,31 @@ WORD_STIMULI_MAP = {
 }
 
 
-def categorize_stimulus(text: str) -> str:
+def categorize_stimulus(text) -> str:
     """
-    Categorizes a stimulus string into one of 8 categories.
+    Categorizes a stimulus string or numeric value into one of 8 categories.
     """
-    if not isinstance(text, str) or not text.strip():
+    if pd.isna(text):
         return "Unknown"
 
-    text_clean = text.strip()
+    # Convert numeric values (int/float from Pandas) to clean string
+    text_str = str(text).strip()
+    if text_str.endswith(".0"):
+        text_str = text_str[:-2]
+
+    if not text_str:
+        return "Unknown"
 
     # 1. Check exact word / pseudoword match
-    if text_clean.lower() in WORD_STIMULI_MAP:
-        return WORD_STIMULI_MAP[text_clean.lower()]
+    if text_str.lower() in WORD_STIMULI_MAP:
+        return WORD_STIMULI_MAP[text_str.lower()]
 
     # 2. Dynamic classification for numerals
     # Remove separators (apostrophe, prime symbol, spaces)
-    digits_only = re.sub(r"[′'’\s]", "", text_clean)
+    digits_only = re.sub(r"[′'’\s]", "", text_str)
 
     if digits_only.isdigit():
-        has_separator = bool(re.search(r"[′'’\s]", text_clean))
+        has_separator = bool(re.search(r"[′'’\s]", text_str))
         is_long = len(digits_only) > 5  # Short numerals are 4 digits
 
         if is_long:

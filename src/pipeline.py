@@ -32,7 +32,7 @@ from src.visualization import (
 def process_single_file(
     input_file: Path,
     generate_html: bool = False
-) -> tuple[dict, pd.DataFrame]:
+) -> tuple[dict, pd.DataFrame, dict]:
     """
     Processes one participant.
 
@@ -43,6 +43,7 @@ def process_single_file(
     Returns:
         summary: Dictionary with single-row summary statistics.
         category_summary_df: DataFrame with category statistics for this participant.
+        fixation_summary: Dictionary with fixation-only summary statistics.
     """
 
     participant_id = input_file.stem
@@ -172,7 +173,28 @@ def process_single_file(
         ),
     }
 
-    return summary, category_summary_df
+    # 9. Create fixation-only summary statistics for this participant
+    fixation_summary = {
+        "PARTICIPANT_ID": participant_id,
+        "N_FIXATIONS": len(fixation_error_df) if not fixation_error_df.empty else 0,
+        "MEDIAN_DISTANCE_PX": (
+            fixation_error_df["MEDIAN_DISTANCE_PX"].median()
+            if not fixation_error_df.empty
+            else np.nan
+        ),
+        "MEDIAN_PERCENTAGE_ERROR": (
+            fixation_error_df["MEDIAN_PERCENTAGE_ERROR"].median()
+            if not fixation_error_df.empty
+            else np.nan
+        ),
+        "MAX_DISTANCE_PX": (
+            fixation_error_df["MAX_DISTANCE_PX"].max()
+            if not fixation_error_df.empty
+            else np.nan
+        ),
+    }
+
+    return summary, category_summary_df, fixation_summary
 
 
 def process_all_participants(generate_html: bool = False) -> None:
@@ -195,6 +217,7 @@ def process_all_participants(generate_html: bool = False) -> None:
 
     all_summaries = []
     all_category_summaries = []
+    all_fixation_summaries = []
 
     # Parallel execution over input files
     with ProcessPoolExecutor(max_workers=cpu_cores) as executor:
@@ -206,8 +229,9 @@ def process_all_participants(generate_html: bool = False) -> None:
         for future in as_completed(future_to_file):
             input_file = future_to_file[future]
             try:
-                summary, category_summary_df = future.result()
+                summary, category_summary_df, fixation_summary = future.result()
                 all_summaries.append(summary)
+                all_fixation_summaries.append(fixation_summary)
 
                 if not category_summary_df.empty:
                     all_category_summaries.append(category_summary_df)
@@ -226,12 +250,22 @@ def process_all_participants(generate_html: bool = False) -> None:
     all_summaries = sorted(
         all_summaries, key=lambda x: str(x.get("PARTICIPANT_ID", ""))
     )
+    all_fixation_summaries = sorted(
+        all_fixation_summaries, key=lambda x: str(x.get("PARTICIPANT_ID", ""))
+    )
 
     # Create participant summary table
     summary_df = pd.DataFrame(all_summaries)
 
     summary_output_path = OUTPUT_DIR / "all_participants_summary.csv"
     summary_df.to_csv(summary_output_path, index=False)
+
+    # Save fixation-only summary table
+    if all_fixation_summaries:
+        fixation_summary_df = pd.DataFrame(all_fixation_summaries)
+        fixation_summary_path = OUTPUT_DIR / "all_participants_fixation_summary.csv"
+        fixation_summary_df.to_csv(fixation_summary_path, index=False)
+        print(f"Fixation-only summary saved to: {fixation_summary_path}")
 
     # Save aggregated category summary across all participants
     if all_category_summaries:
@@ -249,12 +283,6 @@ def process_all_participants(generate_html: bool = False) -> None:
     print("Processing finished.")
     print(f"Summary saved to: {summary_output_path}")
     print("=" * 60)
-
-    print()
-    print("Participant summary:")
-    print()
-
-    print(summary_df.to_string(index=False))
 
     # Participant comparison violin charts
     plot_participant_violin(summary_df, OUTPUT_DIR)
