@@ -203,9 +203,7 @@ def print_error_report(
         print()
 
         print(
-            "Fixation-level distance to fixation center statistics: \n"
-            "Based on medians calculated from each fixation\n"
-            "Fixation stability"
+            "Median of the distances to the fixation"
         )
 
         print(
@@ -217,8 +215,7 @@ def print_error_report(
         print()
 
         print(
-            "Fixation-level percentage error statistics: \n"
-            "Compared with screen diagonal"
+            "Median of the percentage errors"
         )
 
         print(

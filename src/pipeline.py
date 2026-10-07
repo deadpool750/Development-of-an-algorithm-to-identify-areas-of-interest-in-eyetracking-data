@@ -1,4 +1,6 @@
 import argparse
+import os
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -45,13 +47,8 @@ def process_single_file(
 
     participant_id = input_file.stem
 
-    participant_output_dir = (
-        OUTPUT_DIR / participant_id
-    )
-
-    participant_output_dir.mkdir(
-        exist_ok=True
-    )
+    participant_output_dir = OUTPUT_DIR / participant_id
+    participant_output_dir.mkdir(exist_ok=True)
 
     print()
     print("=" * 60)
@@ -84,51 +81,38 @@ def process_single_file(
 
     # 5. Save participant data
     clean_df.to_csv(
-        participant_output_dir
-        / f"{participant_id}_clean_samples.csv",
+        participant_output_dir / f"{participant_id}_clean_samples.csv",
         index=False
     )
 
     fixations_df.to_csv(
-        participant_output_dir
-        / f"{participant_id}_fixations.csv",
+        participant_output_dir / f"{participant_id}_fixations.csv",
         index=False
     )
 
     samples_error_df.to_csv(
-        participant_output_dir
-        / f"{participant_id}_samples_with_fixation_error.csv",
+        participant_output_dir / f"{participant_id}_samples_with_fixation_error.csv",
         index=False
     )
 
     fixation_error_df.to_csv(
-        participant_output_dir
-        / f"{participant_id}_fixation_error_summary.csv",
+        participant_output_dir / f"{participant_id}_fixation_error_summary.csv",
         index=False
     )
 
     if not category_summary_df.empty:
         category_summary_df.to_csv(
-            participant_output_dir
-            / f"{participant_id}_category_summary.csv",
+            participant_output_dir / f"{participant_id}_category_summary.csv",
             index=False
         )
 
     # 6. Print reports
-    print_preprocessing_report(
-        raw_df,
-        clean_df,
-        fixations_df
-    )
+    print_preprocessing_report(raw_df, clean_df, fixations_df)
+    print_error_report(samples_error_df, fixation_error_df)
 
-    print_error_report(
-        samples_error_df,
-        fixation_error_df
-    )
-
-    # 7. Create visualization for first trial (wykonywane tylko gdy generate_html=True)
+    # 7. Create visualization for first trial (executed only if generate_html=True)
     if generate_html and not clean_df.empty:
-        print("Generowanie wykresów HTML dla pierwszego trialu...")
+        print("Generating HTML plots for the first trial...")
         first_trial = clean_df["TRIAL_INDEX"].min()
 
         plot_trial(
@@ -137,14 +121,16 @@ def process_single_file(
             samples_error_df,
             fixation_error_df,
             first_trial,
-            participant_output_dir
+            participant_output_dir,
+            participant_id=participant_id
         )
 
         plot_trial_error_violins(
             samples_error_df,
             fixation_error_df,
             first_trial,
-            participant_output_dir
+            participant_output_dir,
+            participant_id=participant_id
         )
 
     # 8. Create ONE summary row for this participant
@@ -153,54 +139,32 @@ def process_single_file(
         "FILE_NAME": input_file.name,
         "RAW_SAMPLES": len(raw_df),
         "VALID_SAMPLES": len(clean_df),
-
-        "INVALID_SAMPLES": (
-            len(raw_df) - len(clean_df)
-        ),
-
+        "INVALID_SAMPLES": len(raw_df) - len(clean_df),
         "VALID_SAMPLE_PERCENTAGE": (
-            len(clean_df) / len(raw_df) * 100
-            if len(raw_df) > 0
-            else np.nan
+            len(clean_df) / len(raw_df) * 100 if len(raw_df) > 0 else np.nan
         ),
-
         "NUMBER_OF_TRIALS": (
-            clean_df["TRIAL_INDEX"].nunique()
-            if not clean_df.empty
-            else 0
+            clean_df["TRIAL_INDEX"].nunique() if not clean_df.empty else 0
         ),
-
         "NUMBER_OF_FIXATIONS": len(fixations_df),
-
-        # Median fixation duration
         "MEDIAN_FIXATION_DURATION_MS": (
-            fixations_df["DURATION_MS"].median()
-            if not fixations_df.empty
-            else np.nan
+            fixations_df["DURATION_MS"].median() if not fixations_df.empty else np.nan
         ),
-
-        # Median sample distance
         "MEDIAN_SAMPLE_DISTANCE_PX": (
             samples_error_df["DISTANCE_TO_FIXATION_PX"].median()
             if not samples_error_df.empty
             else np.nan
         ),
-
-        # Median sample error
         "MEDIAN_SAMPLE_PERCENTAGE_ERROR": (
             samples_error_df["PERCENTAGE_ERROR"].median()
             if not samples_error_df.empty
             else np.nan
         ),
-
-        # Median fixation distance
         "MEDIAN_FIXATION_DISTANCE_PX": (
             fixation_error_df["MEDIAN_DISTANCE_PX"].median()
             if not fixation_error_df.empty
             else np.nan
         ),
-
-        # Median fixation error
         "MEDIAN_FIXATION_PERCENTAGE_ERROR": (
             fixation_error_df["MEDIAN_PERCENTAGE_ERROR"].median()
             if not fixation_error_df.empty
@@ -213,65 +177,69 @@ def process_single_file(
 
 def process_all_participants(generate_html: bool = False) -> None:
     """
-    Processes all participant files and creates
-    summary tables across all participants.
+    Processes all participant files in parallel using CPU cores.
     """
 
-    input_files = sorted(
-        DATA_DIR.glob("[0-9][0-9].txt")
-    )
+    input_files = sorted(DATA_DIR.glob("[0-9][0-9].txt"))
 
     if not input_files:
-        print(
-            "No participant files found "
-            "in the data folder."
-        )
+        print("No participant files found in the data folder.")
         return
+
+    # Detect available CPU cores (leave 1 core for the OS)
+    cpu_cores = max(1, (os.cpu_count() or 4) - 1)
+    print("=" * 60)
+    print(f"Running parallel processing on {cpu_cores} CPU cores")
+    print(f"Generating HTML: {generate_html}")
+    print("=" * 60)
 
     all_summaries = []
     all_category_summaries = []
 
-    for input_file in input_files:
+    # Parallel execution over input files
+    with ProcessPoolExecutor(max_workers=cpu_cores) as executor:
+        future_to_file = {
+            executor.submit(process_single_file, input_file, generate_html): input_file
+            for input_file in input_files
+        }
 
-        try:
-            summary, category_summary_df = process_single_file(
-                input_file,
-                generate_html=generate_html
-            )
-            all_summaries.append(summary)
+        for future in as_completed(future_to_file):
+            input_file = future_to_file[future]
+            try:
+                summary, category_summary_df = future.result()
+                all_summaries.append(summary)
 
-            if not category_summary_df.empty:
-                all_category_summaries.append(category_summary_df)
+                if not category_summary_df.empty:
+                    all_category_summaries.append(category_summary_df)
 
-        except Exception as error:
+            except Exception as error:
+                print()
+                print(f"Error while processing {input_file.name}: {error}")
 
-            print()
-            print(
-                f"Error while processing "
-                f"{input_file.name}: {error}"
-            )
+                all_summaries.append({
+                    "PARTICIPANT_ID": input_file.stem,
+                    "FILE_NAME": input_file.name,
+                    "ERROR": str(error),
+                })
 
-            all_summaries.append({
-                "PARTICIPANT_ID": input_file.stem,
-                "FILE_NAME": input_file.name,
-                "ERROR": str(error),
-            })
+    # Sort results by participant ID (threads finish out of order)
+    all_summaries = sorted(
+        all_summaries, key=lambda x: str(x.get("PARTICIPANT_ID", ""))
+    )
 
     # Create participant summary table
     summary_df = pd.DataFrame(all_summaries)
 
-    summary_output_path = (
-        OUTPUT_DIR / "all_participants_summary.csv"
-    )
-
-    summary_df.to_csv(
-        summary_output_path,
-        index=False
-    )
+    summary_output_path = OUTPUT_DIR / "all_participants_summary.csv"
+    summary_df.to_csv(summary_output_path, index=False)
 
     # Save aggregated category summary across all participants
     if all_category_summaries:
         combined_category_df = pd.concat(all_category_summaries, ignore_index=True)
+        combined_category_df = combined_category_df.sort_values(
+            ["PARTICIPANT_ID", "CATEGORY"]
+        ).reset_index(drop=True)
+
         combined_category_path = OUTPUT_DIR / "all_participants_category_summary.csv"
         combined_category_df.to_csv(combined_category_path, index=False)
         print(f"Combined category summary saved to: {combined_category_path}")
@@ -289,20 +257,17 @@ def process_all_participants(generate_html: bool = False) -> None:
     print(summary_df.to_string(index=False))
 
     # Participant comparison violin charts
-    plot_participant_violin(
-        summary_df,
-        OUTPUT_DIR
-    )
+    plot_participant_violin(summary_df, OUTPUT_DIR)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Pipeline przetwarzania danych okulograficznych"
+        description="Eyetracking data processing pipeline"
     )
     parser.add_argument(
         "--html",
         action="store_true",
-        help="Generuje interaktywne pliki HTML z wizualizacją pierwszego trialu (wolniejsze execution)."
+        help="Generates interactive HTML plots for the first trial (slower execution)."
     )
 
     args = parser.parse_args()

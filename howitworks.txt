@@ -4,3 +4,5 @@ później liczymy średnią z punktów które zaliczają się w fiksacji
 liczymy medianę o ile średnio px punkty są odchylone od środka ignorując skrajne wyniki
 liczymy błąd procentowy -> jaki procent całego ekranu stanowiło odchylenie od środka fiksacji
 odchylenie standardowe -> jak bardzo wzrok skakał podczas fiksacji (wyczulona na duże wartości)
+medianę odległości
+medianę błędu procentowego
