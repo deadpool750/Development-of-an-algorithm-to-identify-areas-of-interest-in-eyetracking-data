@@ -39,41 +39,71 @@ def calculate_fixation_error(
         / SCREEN_DIAGONAL
     ) * 100
 
+    # Aggregation mapping
+    agg_kwargs = {
+        "TRIAL_INDEX": ("TRIAL_INDEX", "first"),
+        "TrialTextShown": ("TrialTextShown", "first"),
+        "FIXATION_X": ("FIXATION_X", "first"),
+        "FIXATION_Y": ("FIXATION_Y", "first"),
+        "N_SAMPLES": ("GAZE_X", "count"),
+
+        # Median not mean
+        "MEDIAN_DISTANCE_PX": (
+            "DISTANCE_TO_FIXATION_PX",
+            "median"
+        ),
+
+        "MAX_DISTANCE_PX": (
+            "DISTANCE_TO_FIXATION_PX",
+            "max"
+        ),
+
+        "MEDIAN_PERCENTAGE_ERROR": (
+            "PERCENTAGE_ERROR",
+            "median"
+        ),
+
+        "MAX_PERCENTAGE_ERROR": (
+            "PERCENTAGE_ERROR",
+            "max"
+        ),
+    }
+
+    # Pass CATEGORY metadata if present
+    if "CATEGORY" in df.columns:
+        agg_kwargs["CATEGORY"] = ("CATEGORY", "first")
+
     # One row per fixation
     fixation_error_df = (
         df.groupby("FIXATION_ID")
-        .agg(
-            TRIAL_INDEX=("TRIAL_INDEX", "first"),
-            TrialTextShown=("TrialTextShown", "first"),
-            FIXATION_X=("FIXATION_X", "first"),
-            FIXATION_Y=("FIXATION_Y", "first"),
-            N_SAMPLES=("GAZE_X", "count"),
-
-            # Median not mean
-            MEDIAN_DISTANCE_PX=(
-                "DISTANCE_TO_FIXATION_PX",
-                "median"
-            ),
-
-            MAX_DISTANCE_PX=(
-                "DISTANCE_TO_FIXATION_PX",
-                "max"
-            ),
-
-            MEDIAN_PERCENTAGE_ERROR=(
-                "PERCENTAGE_ERROR",
-                "median"
-            ),
-
-            MAX_PERCENTAGE_ERROR=(
-                "PERCENTAGE_ERROR",
-                "max"
-            ),
-        )
+        .agg(**agg_kwargs)
         .reset_index()
     )
 
     return df, fixation_error_df
+
+
+def calculate_category_summary(
+    fixation_error_df: pd.DataFrame
+) -> pd.DataFrame:
+    """
+    Aggregates fixation error statistics across the stimulus categories.
+    """
+    if fixation_error_df.empty or "CATEGORY" not in fixation_error_df.columns:
+        return pd.DataFrame()
+
+    category_summary = (
+        fixation_error_df.groupby("CATEGORY")
+        .agg(
+            N_FIXATIONS=("FIXATION_ID", "count"),
+            MEDIAN_DISTANCE_PX=("MEDIAN_DISTANCE_PX", "median"),
+            MEDIAN_PERCENTAGE_ERROR=("MEDIAN_PERCENTAGE_ERROR", "median"),
+            MAX_DISTANCE_PX=("MAX_DISTANCE_PX", "max"),
+        )
+        .reset_index()
+    )
+
+    return category_summary
 
 
 def print_preprocessing_report(
@@ -174,7 +204,7 @@ def print_error_report(
 
         print(
             "Fixation-level distance to fixation center statistics: \n"
-            "Based on medians calculated from each fixation"
+            "Based on medians calculated from each fixation\n"
             "Fixation stability"
         )
 

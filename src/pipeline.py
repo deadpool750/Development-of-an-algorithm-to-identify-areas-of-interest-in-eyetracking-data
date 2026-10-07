@@ -15,6 +15,7 @@ from src.preprocessing import preprocess_gaze_data
 from src.fixations import detect_fixations_idt
 from src.metrics import (
     calculate_fixation_error,
+    calculate_category_summary,
     print_preprocessing_report,
     print_error_report,
 )
@@ -25,12 +26,13 @@ from src.visualization import (
 )
 
 
-def process_single_file(input_file: Path) -> dict:
+def process_single_file(input_file: Path) -> tuple[dict, pd.DataFrame]:
     """
     Processes one participant.
 
-    The returned dictionary contains one set of
-    summary statistics for the participant.
+    Returns:
+        summary: Dictionary with single-row summary statistics.
+        category_summary_df: DataFrame with category statistics for this participant.
     """
 
     participant_id = input_file.stem
@@ -52,7 +54,7 @@ def process_single_file(input_file: Path) -> dict:
     # 1. Load raw data
     raw_df = load_raw_eyetracking_file(input_file)
 
-    # 2. Preprocess
+    # 2. Preprocess (includes category mapping)
     clean_df = preprocess_gaze_data(raw_df)
 
     # 3. Detect fixations
@@ -62,10 +64,15 @@ def process_single_file(input_file: Path) -> dict:
         min_duration_ms=MIN_FIXATION_DURATION_MS,
     )
 
-    # 4. Calculate fixation error
+    # 4. Calculate fixation error and category summary
     samples_error_df, fixation_error_df = calculate_fixation_error(
         samples_with_fixation_df
     )
+
+    category_summary_df = calculate_category_summary(fixation_error_df)
+
+    if not category_summary_df.empty:
+        category_summary_df.insert(0, "PARTICIPANT_ID", participant_id)
 
     # 5. Save participant data
     clean_df.to_csv(
@@ -91,6 +98,13 @@ def process_single_file(input_file: Path) -> dict:
         / f"{participant_id}_fixation_error_summary.csv",
         index=False
     )
+
+    if not category_summary_df.empty:
+        category_summary_df.to_csv(
+            participant_output_dir
+            / f"{participant_id}_category_summary.csv",
+            index=False
+        )
 
     # 6. Print reports
     print_preprocessing_report(
@@ -186,13 +200,13 @@ def process_single_file(input_file: Path) -> dict:
         ),
     }
 
-    return summary
+    return summary, category_summary_df
 
 
 def process_all_participants() -> None:
     """
     Processes all participant files and creates
-    one summary row per participant.
+    summary tables across all participants.
     """
 
     input_files = sorted(
@@ -207,12 +221,16 @@ def process_all_participants() -> None:
         return
 
     all_summaries = []
+    all_category_summaries = []
 
     for input_file in input_files:
 
         try:
-            summary = process_single_file(input_file)
+            summary, category_summary_df = process_single_file(input_file)
             all_summaries.append(summary)
+
+            if not category_summary_df.empty:
+                all_category_summaries.append(category_summary_df)
 
         except Exception as error:
 
@@ -240,6 +258,13 @@ def process_all_participants() -> None:
         index=False
     )
 
+    # Save aggregated category summary across all participants
+    if all_category_summaries:
+        combined_category_df = pd.concat(all_category_summaries, ignore_index=True)
+        combined_category_path = OUTPUT_DIR / "all_participants_category_summary.csv"
+        combined_category_df.to_csv(combined_category_path, index=False)
+        print(f"Combined category summary saved to: {combined_category_path}")
+
     print()
     print("=" * 60)
     print("Processing finished.")
@@ -257,3 +282,7 @@ def process_all_participants() -> None:
         summary_df,
         OUTPUT_DIR
     )
+
+
+if __name__ == "__main__":
+    process_all_participants()
