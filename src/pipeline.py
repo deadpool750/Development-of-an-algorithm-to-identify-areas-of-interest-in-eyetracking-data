@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -26,9 +27,16 @@ from src.visualization import (
 )
 
 
-def process_single_file(input_file: Path) -> tuple[dict, pd.DataFrame]:
+def process_single_file(
+    input_file: Path,
+    generate_html: bool = False
+) -> tuple[dict, pd.DataFrame]:
     """
     Processes one participant.
+
+    Args:
+        input_file: Path to the raw data file.
+        generate_html: If True, generates interactive HTML plots for trial 1.
 
     Returns:
         summary: Dictionary with single-row summary statistics.
@@ -118,9 +126,9 @@ def process_single_file(input_file: Path) -> tuple[dict, pd.DataFrame]:
         fixation_error_df
     )
 
-    # 7. Create visualization for first trial
-    if not clean_df.empty:
-
+    # 7. Create visualization for first trial (wykonywane tylko gdy generate_html=True)
+    if generate_html and not clean_df.empty:
+        print("Generowanie wykresów HTML dla pierwszego trialu...")
         first_trial = clean_df["TRIAL_INDEX"].min()
 
         plot_trial(
@@ -203,7 +211,7 @@ def process_single_file(input_file: Path) -> tuple[dict, pd.DataFrame]:
     return summary, category_summary_df
 
 
-def process_all_participants() -> None:
+def process_all_participants(generate_html: bool = False) -> None:
     """
     Processes all participant files and creates
     summary tables across all participants.
@@ -226,7 +234,10 @@ def process_all_participants() -> None:
     for input_file in input_files:
 
         try:
-            summary, category_summary_df = process_single_file(input_file)
+            summary, category_summary_df = process_single_file(
+                input_file,
+                generate_html=generate_html
+            )
             all_summaries.append(summary)
 
             if not category_summary_df.empty:
@@ -285,4 +296,15 @@ def process_all_participants() -> None:
 
 
 if __name__ == "__main__":
-    process_all_participants()
+    parser = argparse.ArgumentParser(
+        description="Pipeline przetwarzania danych okulograficznych"
+    )
+    parser.add_argument(
+        "--html",
+        action="store_true",
+        help="Generuje interaktywne pliki HTML z wizualizacją pierwszego trialu (wolniejsze execution)."
+    )
+
+    args = parser.parse_args()
+
+    process_all_participants(generate_html=args.html)

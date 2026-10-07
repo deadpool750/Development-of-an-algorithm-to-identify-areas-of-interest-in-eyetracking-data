@@ -14,7 +14,8 @@ def plot_trial(
     samples_error_df,
     fixation_error_df,
     trial_index,
-    output_dir
+    output_dir,
+    participant_id: str = ""
 ) -> None:
 
     trial_samples = clean_df[
@@ -457,9 +458,11 @@ def plot_trial(
         col=1
     )
 
+    pid = participant_id if participant_id else output_dir.name
+
     output_path = (
         output_dir
-        / f"trial_{trial_index}_animated_gaze_with_stats.html"
+        / f"{pid}_trial_{trial_index}_animated_gaze_with_stats.html"
     )
 
     fig.write_html(output_path)
@@ -474,7 +477,8 @@ def plot_trial_error_violins(
     samples_error_df,
     fixation_error_df,
     trial_index,
-    output_dir
+    output_dir,
+    participant_id: str = ""
 ) -> None:
     """
     Creates violin charts for sample-level and fixation-level
@@ -537,9 +541,11 @@ def plot_trial_error_violins(
         showlegend=False
     )
 
+    pid = participant_id if participant_id else output_dir.name
+
     output_path = (
         output_dir
-        / f"trial_{trial_index}_error_violins.html"
+        / f"{pid}_trial_{trial_index}_error_violins.html"
     )
 
     fig.write_html(output_path)
@@ -547,7 +553,6 @@ def plot_trial_error_violins(
     print(
         f"Trial violin charts saved to: {output_path}"
     )
-
 
 def plot_participant_violin(
     summary_df,
