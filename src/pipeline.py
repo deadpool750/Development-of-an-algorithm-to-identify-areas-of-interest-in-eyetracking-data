@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import config
 
 from config import (
     DATA_DIR,
@@ -68,6 +69,7 @@ def process_single_file(
         clean_df,
         dispersion_threshold=DISPERSION_THRESHOLD,
         min_duration_ms=MIN_FIXATION_DURATION_MS,
+        max_sample_gap_ms=getattr(config, "MAX_SAMPLE_GAP_MS", 20.0),
     )
 
     # 4. Calculate fixation error and category summary

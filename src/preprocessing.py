@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from config import SCREEN_WIDTH, SCREEN_HEIGHT
-from src.categories import add_category_column  # <--- NEW IMPORT
+from src.categories import add_category_column
 
 
 def preprocess_gaze_data(df: pd.DataFrame) -> pd.DataFrame:
@@ -21,6 +21,7 @@ def preprocess_gaze_data(df: pd.DataFrame) -> pd.DataFrame:
         if column in df.columns:
             df[column] = pd.to_numeric(df[column], errors="coerce")
 
+    df = df.copy()
     df = df.sort_values(["TRIAL_INDEX", "TIMESTAMP"]).reset_index(drop=True)
 
     left_valid = df["LEFT_GAZE_X"].between(0, SCREEN_WIDTH) & df["LEFT_GAZE_Y"].between(0, SCREEN_HEIGHT)
@@ -45,9 +46,18 @@ def preprocess_gaze_data(df: pd.DataFrame) -> pd.DataFrame:
     df.loc[only_right_valid, "GAZE_X"] = df.loc[only_right_valid, "RIGHT_GAZE_X"]
     df.loc[only_right_valid, "GAZE_Y"] = df.loc[only_right_valid, "RIGHT_GAZE_Y"]
 
-    df["VALID_SAMPLE"] = df["GAZE_X"].notna() & df["GAZE_Y"].notna()
+    df["VALID_SAMPLE"] = (
+        df["GAZE_X"].notna() & df["GAZE_Y"].notna()
+        & df["TIMESTAMP"].notna() & df["TRIAL_INDEX"].notna()
+    )
 
     clean_df = df[df["VALID_SAMPLE"]].copy()
+
+    # Retain the original timeline. After removing invalid samples, the
+    # detector can identify gaps from consecutive surviving timestamps.
+    clean_df["GAP_FROM_PREVIOUS_MS"] = (
+        clean_df.groupby("TRIAL_INDEX")["TIMESTAMP"].diff()
+    )
 
     clean_df["TIME_FROM_TRIAL_START"] = (
         clean_df["TIMESTAMP"]

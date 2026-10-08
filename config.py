@@ -14,6 +14,7 @@ SCREEN_DIAGONAL = np.sqrt(
 # Eye-tracking analysis parameters
 DISPERSION_THRESHOLD = 35.0
 MIN_FIXATION_DURATION_MS = 100.0
+MAX_SAMPLE_GAP_MS = 20.0
 
 TIME_BIN_MS = 25
 
