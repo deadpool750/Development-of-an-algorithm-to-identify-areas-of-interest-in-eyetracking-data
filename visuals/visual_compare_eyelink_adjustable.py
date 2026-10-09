@@ -24,7 +24,7 @@ def project_settings():
         from config import SCREEN_WIDTH, SCREEN_HEIGHT, OUTPUT_DIR
         return int(SCREEN_WIDTH), int(SCREEN_HEIGHT), Path(OUTPUT_DIR)
     except ImportError:
-        return 1920, 1200, Path("output")
+        return 1920, 1200, Path("../output")
 
 
 def find_idt_csv(participant, output_root, supplied):
