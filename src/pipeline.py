@@ -17,6 +17,12 @@ from config import (
 from src.loader import load_raw_eyetracking_file
 from src.preprocessing import preprocess_gaze_data
 from src.fixations import detect_fixations_idt
+from config import AOI_METHOD
+from src.aoi.runner import (
+    run_aoi_detection,
+    resolve_aoi_parameters,
+    AVAILABLE_AOI_METHODS,
+)
 from src.metrics import (
     calculate_fixation_error,
     calculate_category_summary,
@@ -30,9 +36,110 @@ from src.visualization import (
 )
 
 
+
+def save_participant_aoi(
+    fixations_df: pd.DataFrame,
+    participant_id: str,
+    *,
+    method: str = AOI_METHOD,
+    aoi_parameters: dict | None = None,
+) -> dict:
+    """Detect and save AOIs without mutating the original I-DT fixation table.
+
+    Saving a method's results separately prevents collisions with the original
+    <participant>_fixations.csv and future AOI clustering algorithms.
+    """
+    import json
+    import sklearn
+
+    participant_id = str(participant_id)
+    selected = method.strip().lower()
+    effective_params = resolve_aoi_parameters(selected, aoi_parameters)
+
+    # The original fixation CSV stays unchanged. An ID is added only to the
+    # dedicated AOI input/output so results from participants cannot collide.
+    aoi_input = fixations_df.copy(deep=True)
+    aoi_input["PARTICIPANT_ID"] = participant_id
+    labelled, summary = run_aoi_detection(
+        aoi_input, method=selected, **effective_params
+    )
+
+    aoi_dir = OUTPUT_DIR / participant_id / "aoi"
+    aoi_dir.mkdir(parents=True, exist_ok=True)
+    labelled_path = aoi_dir / f"{selected}_fixations.csv"
+    summary_path = aoi_dir / f"{selected}_summary.csv"
+    metadata_path = aoi_dir / f"{selected}_metadata.json"
+
+    labelled.to_csv(labelled_path, index=False)
+    summary.to_csv(summary_path, index=False)
+
+    valid_count = int(labelled["AOI_STATUS"].ne("invalid").sum())
+    noise_count = int(labelled["AOI_STATUS"].eq("noise").sum())
+    clustered_count = int(labelled["AOI_STATUS"].eq("cluster").sum())
+    trials_with_fixations = int(labelled["TRIAL_INDEX"].nunique(dropna=True))
+    trials_with_aoi = int(summary["TRIAL_INDEX"].nunique(dropna=True))
+    metadata = {
+        "participant_id": participant_id,
+        "method": selected,
+        "parameters": effective_params,
+        "scikit_learn_version": sklearn.__version__,
+        "n_fixations": int(len(labelled)),
+        "n_valid_fixations": valid_count,
+        "n_clustered_fixations": clustered_count,
+        "n_noise_fixations": noise_count,
+        "n_aoi_clusters": int(len(summary)),
+        "n_trials_with_fixations": trials_with_fixations,
+        "n_trials_with_aoi": trials_with_aoi,
+        "n_trials_without_aoi_among_trials_with_fixations": (
+            trials_with_fixations - trials_with_aoi
+        ),
+        "aoi_fixations_file": labelled_path.name,
+        "aoi_summary_file": summary_path.name,
+    }
+    metadata_path.write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    print(f"Saved AOI fixations: {labelled_path}")
+    print(f"Saved AOI summary: {summary_path}")
+    print(f"Saved AOI metadata: {metadata_path}")
+
+    return {
+        "AOI_METHOD": selected,
+        "AOI_N_CLUSTERS": int(len(summary)),
+        "AOI_N_CLUSTERED_FIXATIONS": clustered_count,
+        "AOI_N_NOISE_FIXATIONS": noise_count,
+        "AOI_NOISE_PERCENT_VALID": (
+            100 * noise_count / valid_count if valid_count else float("nan")
+        ),
+        "AOI_N_TRIALS_WITHOUT_AOI": trials_with_fixations - trials_with_aoi,
+    }
+
+
+def process_aoi_from_saved_fixations(
+    participant_id: str,
+    *,
+    method: str = AOI_METHOD,
+    aoi_parameters: dict | None = None,
+) -> dict:
+    """Re-run AOI detection from output/XX/XX_fixations.csv; do not re-run I-DT."""
+    pid = str(participant_id)
+    csv_path = OUTPUT_DIR / pid / f"{pid}_fixations.csv"
+    if not csv_path.is_file():
+        raise FileNotFoundError(f"I-DT fixations file not found: {csv_path}")
+    fixations_df = pd.read_csv(csv_path)
+    print(f"Loading previously detected fixations: {csv_path}")
+    return save_participant_aoi(
+        fixations_df, pid, method=method, aoi_parameters=aoi_parameters
+    )
+
+
 def process_single_file(
     input_file: Path,
-    generate_html: bool = False
+    generate_html: bool = False,
+    aoi_method: str | None = AOI_METHOD,
+    aoi_parameters: dict | None = None,
 ) -> tuple[dict, pd.DataFrame, dict]:
     """
     Processes one participant.
@@ -40,6 +147,8 @@ def process_single_file(
     Args:
         input_file: Path to the raw data file.
         generate_html: If True, generates interactive HTML plots for trial 1.
+        aoi_method: AOI method to run (currently 'dbscan'); None disables AOI.
+        aoi_parameters: Optional method-specific parameter overrides.
 
     Returns:
         summary: Dictionary with single-row summary statistics.
@@ -109,11 +218,21 @@ def process_single_file(
             index=False
         )
 
-    # 6. Print reports
+    # 6. Detect AOIs, separately from the existing I-DT files.
+    aoi_stats = {}
+    if aoi_method is not None:
+        aoi_stats = save_participant_aoi(
+            fixations_df,
+            participant_id,
+            method=aoi_method,
+            aoi_parameters=aoi_parameters,
+        )
+
+    # 7. Print reports
     print_preprocessing_report(raw_df, clean_df, fixations_df)
     print_error_report(samples_error_df, fixation_error_df)
 
-    # 7. Create visualization for first trial (executed only if generate_html=True)
+    # 8. Create visualization for first trial (executed only if generate_html=True)
     if generate_html and not clean_df.empty:
         print("Generating HTML plots for the first trial...")
         first_trial = clean_df["TRIAL_INDEX"].min()
@@ -136,7 +255,7 @@ def process_single_file(
             participant_id=participant_id
         )
 
-    # 8. Create ONE summary row for this participant
+    # 9. Create ONE summary row for this participant
     summary = {
         "PARTICIPANT_ID": participant_id,
         "FILE_NAME": input_file.name,
@@ -175,7 +294,10 @@ def process_single_file(
         ),
     }
 
-    # 9. Create fixation-only summary statistics for this participant
+    # Keep the old participant metrics and add AOI metrics as extra columns.
+    summary.update(aoi_stats)
+
+    # 10. Create fixation-only summary statistics for this participant
     fixation_summary = {
         "PARTICIPANT_ID": participant_id,
         "N_FIXATIONS": len(fixation_error_df) if not fixation_error_df.empty else 0,
@@ -199,7 +321,11 @@ def process_single_file(
     return summary, category_summary_df, fixation_summary
 
 
-def process_all_participants(generate_html: bool = False) -> None:
+def process_all_participants(
+    generate_html: bool = False,
+    aoi_method: str | None = AOI_METHOD,
+    aoi_parameters: dict | None = None,
+) -> None:
     """
     Processes all participant files in parallel using CPU cores.
     """
@@ -224,7 +350,13 @@ def process_all_participants(generate_html: bool = False) -> None:
     # Parallel execution over input files
     with ProcessPoolExecutor(max_workers=cpu_cores) as executor:
         future_to_file = {
-            executor.submit(process_single_file, input_file, generate_html): input_file
+            executor.submit(
+                process_single_file,
+                input_file,
+                generate_html,
+                aoi_method,
+                aoi_parameters,
+            ): input_file
             for input_file in input_files
         }
 
@@ -300,6 +432,24 @@ if __name__ == "__main__":
         help="Generates interactive HTML plots for the first trial (slower execution)."
     )
 
+    parser.add_argument(
+        "--aoi-method",
+        choices=[*AVAILABLE_AOI_METHODS, "none"],
+        default=AOI_METHOD,
+        help="AOI algorithm to run after I-DT (or none).",
+    )
+    parser.add_argument("--eps", type=float, default=None)
+    parser.add_argument("--min-samples", type=int, default=None)
     args = parser.parse_args()
-
-    process_all_participants(generate_html=args.html)
+    method = None if args.aoi_method == "none" else args.aoi_method
+    parameters = {
+        k: v for k, v in {
+            "eps_px": args.eps,
+            "min_samples": args.min_samples,
+        }.items() if v is not None
+    }
+    process_all_participants(
+        generate_html=args.html,
+        aoi_method=method,
+        aoi_parameters=parameters,
+    )

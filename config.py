@@ -24,3 +24,8 @@ DATA_DIR = Path("data")
 OUTPUT_DIR = Path("output")
 
 OUTPUT_DIR.mkdir(exist_ok=True)
+
+# AOI detection parameters (I have chosen such parameters after testing)
+AOI_METHOD = "dbscan"
+DBSCAN_EPS_PX = 20.0
+DBSCAN_MIN_SAMPLES = 2
