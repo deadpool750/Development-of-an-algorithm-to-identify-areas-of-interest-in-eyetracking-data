@@ -33,7 +33,7 @@ def main() -> None:
     parser.add_argument("--html", action="store_true", help="Generate existing interactive visualizations")
     parser.add_argument(
         "--aoi-method", choices=AVAILABLE_AOI_METHODS, default=AOI_METHOD,
-        help="AOI algorithm. Other methods will be added in later stages.",
+        help="AOI algorithm: dbscan or agglomerative.",
     )
     parser.add_argument(
         "--aoi-only", action="store_true",
@@ -45,20 +45,45 @@ def main() -> None:
     )
     parser.add_argument("--eps", type=float, default=None, help="DBSCAN eps radius in pixels")
     parser.add_argument("--min-samples", type=int, default=None, help="DBSCAN min_samples")
+    parser.add_argument(
+        "--distance-threshold", type=float, default=None,
+        help="Agglomerative linkage distance threshold in pixels",
+    )
+    parser.add_argument(
+        "--linkage", choices=("complete", "average", "single"), default=None,
+        help="Agglomerative linkage method",
+    )
+    parser.add_argument(
+        "--min-cluster-size", type=int, default=None,
+        help="Agglomerative minimum retained cluster size (small clusters become noise)",
+    )
     args = parser.parse_args()
 
     if args.aoi_only and args.no_aoi:
         parser.error("--aoi-only cannot be combined with --no-aoi")
     if args.aoi_only and args.html:
         parser.error("--html is available only when processing raw gaze data")
-    if args.no_aoi and (args.eps is not None or args.min_samples is not None):
-        parser.error("--eps and --min-samples require AOI detection")
+    dbscan_flags = args.eps is not None or args.min_samples is not None
+    agglomerative_flags = (
+        args.distance_threshold is not None
+        or args.linkage is not None
+        or args.min_cluster_size is not None
+    )
+    if args.no_aoi and (dbscan_flags or agglomerative_flags):
+        parser.error("Clustering parameters require AOI detection")
+    if args.aoi_method == "dbscan" and agglomerative_flags:
+        parser.error("--distance-threshold, --linkage and --min-cluster-size require agglomerative")
+    if args.aoi_method == "agglomerative" and dbscan_flags:
+        parser.error("--eps and --min-samples require dbscan")
 
     method = None if args.no_aoi else args.aoi_method
     parameters = {
         k: v for k, v in {
             "eps_px": args.eps,
             "min_samples": args.min_samples,
+            "distance_threshold_px": args.distance_threshold,
+            "linkage": args.linkage,
+            "min_cluster_size": args.min_cluster_size,
         }.items() if v is not None
     }
 

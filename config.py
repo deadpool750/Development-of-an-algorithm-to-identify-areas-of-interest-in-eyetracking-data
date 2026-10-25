@@ -29,3 +29,10 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 AOI_METHOD = "dbscan"
 DBSCAN_EPS_PX = 20.0
 DBSCAN_MIN_SAMPLES = 2
+
+# Agglomerative clustering: INITIAL values for exploration, not validated optima.
+# Complete linkage uses the maximum distance between members of two clusters.
+AGGLOMERATIVE_DISTANCE_THRESHOLD_PX = 30.0
+AGGLOMERATIVE_LINKAGE = "complete"
+# Postprocessing: discard clusters containing fewer than this many fixations.
+AGGLOMERATIVE_MIN_CLUSTER_SIZE = 2

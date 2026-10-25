@@ -1,20 +1,26 @@
-"""Stable entry point for AOI detection algorithms.
-
-Only DBSCAN is implemented so far. Future Agglomerative and GMM methods
-will reuse the same return schema: (labelled_fixations, aoi_summary).
-"""
+"""Shared AOI algorithm entry point (DBSCAN and Agglomerative Clustering)."""
 from __future__ import annotations
 
 import pandas as pd
 
-from config import AOI_METHOD, DBSCAN_EPS_PX, DBSCAN_MIN_SAMPLES
+from config import (
+    AOI_METHOD,
+    DBSCAN_EPS_PX,
+    DBSCAN_MIN_SAMPLES,
+    AGGLOMERATIVE_DISTANCE_THRESHOLD_PX,
+    AGGLOMERATIVE_LINKAGE,
+    AGGLOMERATIVE_MIN_CLUSTER_SIZE,
+)
 from src.aoi.dbscan import detect_aois_dbscan
+from src.aoi.agglomerative import detect_aois_agglomerative
 
-AVAILABLE_AOI_METHODS = ("dbscan",)
+AVAILABLE_AOI_METHODS = ("dbscan", "agglomerative")
 
 
 def resolve_aoi_parameters(method: str, overrides: dict | None = None) -> dict:
-    """Combine method defaults with explicit overrides, for metadata/reproducibility."""
+    """Return effective algorithm parameters, including documented defaults."""
+    if not isinstance(method, str):
+        raise ValueError("AOI method must be a string")
     selected = method.strip().lower()
     if selected not in AVAILABLE_AOI_METHODS:
         raise ValueError(
@@ -24,7 +30,11 @@ def resolve_aoi_parameters(method: str, overrides: dict | None = None) -> dict:
     if selected == "dbscan":
         defaults = {"eps_px": DBSCAN_EPS_PX, "min_samples": DBSCAN_MIN_SAMPLES}
     else:
-        defaults = {}  # Future methods register their parameters here.
+        defaults = {
+            "distance_threshold_px": AGGLOMERATIVE_DISTANCE_THRESHOLD_PX,
+            "linkage": AGGLOMERATIVE_LINKAGE,
+            "min_cluster_size": AGGLOMERATIVE_MIN_CLUSTER_SIZE,
+        }
     provided = dict(overrides or {})
     unexpected = set(provided) - set(defaults)
     if unexpected:
@@ -39,20 +49,12 @@ def run_aoi_detection(
     method: str | None = None,
     **parameters,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Run the selected AOI method on one-row-per-fixation data.
-
-    Currently supported parameters for DBSCAN: eps_px and min_samples.
-    All future algorithms must return AOI_ID and AOI_STATUS on fixations,
-    and one summary row per discovered AOI.
-    """
+    """Return (labeled_fixations, aoi_summary) using the selected method."""
     selected = AOI_METHOD if method is None else method
-    if not isinstance(selected, str):
-        raise ValueError("AOI method must be a string")
+    effective = resolve_aoi_parameters(selected, parameters)
     selected = selected.strip().lower()
-
-    effective_parameters = resolve_aoi_parameters(selected, parameters)
     if selected == "dbscan":
-        return detect_aois_dbscan(fixations_df, **effective_parameters)
-
-    # Add future methods here: agglomerative, GMM, etc.
+        return detect_aois_dbscan(fixations_df, **effective)
+    if selected == "agglomerative":
+        return detect_aois_agglomerative(fixations_df, **effective)
     raise NotImplementedError(f"AOI method {selected!r} is not implemented")
