@@ -28,7 +28,7 @@ from visuals.visualize_aoi import (
 def main() -> None:
     parser = argparse.ArgumentParser(description="Plot saved spatial AOIs without re-running the detector")
     parser.add_argument("--participant", type=int, required=True)
-    parser.add_argument("--method", choices=("dbscan", "agglomerative"), default="agglomerative")
+    parser.add_argument("--method", choices=("dbscan", "agglomerative", "gmm"), default="agglomerative")
     parser.add_argument("--trials", type=int, nargs="+", default=None)
     parser.add_argument("--top-n", type=int, default=6)
     parser.add_argument("--offset-x", type=float, default=0.0)

@@ -25,7 +25,7 @@ OUTPUT_DIR = Path("output")
 
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-# AOI detection parameters (I have chosen such parameters after testing)
+# AOI detection parameters (fixed after preliminary sensitivity analysis)
 AOI_METHOD = "dbscan"
 DBSCAN_EPS_PX = 20.0
 DBSCAN_MIN_SAMPLES = 2
@@ -36,3 +36,14 @@ AGGLOMERATIVE_DISTANCE_THRESHOLD_PX = 30.0
 AGGLOMERATIVE_LINKAGE = "complete"
 # Postprocessing: discard clusters containing fewer than this many fixations.
 AGGLOMERATIVE_MIN_CLUSTER_SIZE = 2
+
+
+# GMM: exploratory defaults; tune on independent validation data.
+# Number of components is selected by minimum BIC for each trial.
+GMM_MAX_COMPONENTS = 6
+GMM_COVARIANCE_TYPE = "diag"
+GMM_MIN_CLUSTER_SIZE = 2
+GMM_MIN_CONFIDENCE = 0.0  # no posterior-based rejection at baseline
+GMM_REG_COVAR = 1.0        # variance regularization, px^2
+GMM_N_INIT = 3
+GMM_RANDOM_STATE = 42

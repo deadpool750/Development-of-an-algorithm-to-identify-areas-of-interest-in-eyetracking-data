@@ -33,7 +33,7 @@ def main() -> None:
     parser.add_argument("--html", action="store_true", help="Generate existing interactive visualizations")
     parser.add_argument(
         "--aoi-method", choices=AVAILABLE_AOI_METHODS, default=AOI_METHOD,
-        help="AOI algorithm: dbscan or agglomerative.",
+        help="AOI algorithm: dbscan, agglomerative or gmm.",
     )
     parser.add_argument(
         "--aoi-only", action="store_true",
@@ -55,8 +55,20 @@ def main() -> None:
     )
     parser.add_argument(
         "--min-cluster-size", type=int, default=None,
-        help="Agglomerative minimum retained cluster size (small clusters become noise)",
+        help="Agglomerative/GMM minimum retained cluster size (small clusters become noise)",
     )
+    parser.add_argument("--max-components", type=int, default=None,
+                        help="GMM maximum number of components (BIC chooses <= this)")
+    parser.add_argument("--covariance-type", choices=("diag", "full", "tied", "spherical"),
+                        default=None, help="GMM covariance model")
+    parser.add_argument("--min-confidence", type=float, default=None,
+                        help="GMM minimum posterior probability for retaining a fixation")
+    parser.add_argument("--reg-covar", type=float, default=None,
+                        help="GMM positive covariance regularization (px squared)")
+    parser.add_argument("--n-init", type=int, default=None,
+                        help="GMM EM initializations per component count")
+    parser.add_argument("--random-state", type=int, default=None,
+                        help="GMM random seed")
     args = parser.parse_args()
 
     if args.aoi_only and args.no_aoi:
@@ -64,17 +76,22 @@ def main() -> None:
     if args.aoi_only and args.html:
         parser.error("--html is available only when processing raw gaze data")
     dbscan_flags = args.eps is not None or args.min_samples is not None
-    agglomerative_flags = (
-        args.distance_threshold is not None
-        or args.linkage is not None
-        or args.min_cluster_size is not None
-    )
-    if args.no_aoi and (dbscan_flags or agglomerative_flags):
+    agglomerative_flags = args.distance_threshold is not None or args.linkage is not None
+    gmm_flags = any(v is not None for v in (
+        args.max_components, args.covariance_type, args.min_confidence,
+        args.reg_covar, args.n_init, args.random_state,
+    ))
+    has_cluster_size_flag = args.min_cluster_size is not None
+    if args.no_aoi and (dbscan_flags or agglomerative_flags or gmm_flags or has_cluster_size_flag):
         parser.error("Clustering parameters require AOI detection")
-    if args.aoi_method == "dbscan" and agglomerative_flags:
-        parser.error("--distance-threshold, --linkage and --min-cluster-size require agglomerative")
-    if args.aoi_method == "agglomerative" and dbscan_flags:
-        parser.error("--eps and --min-samples require dbscan")
+    if args.aoi_method != "dbscan" and dbscan_flags:
+        parser.error("--eps and --min-samples are only for dbscan")
+    if args.aoi_method != "agglomerative" and agglomerative_flags:
+        parser.error("--distance-threshold and --linkage are only for agglomerative")
+    if args.aoi_method != "gmm" and gmm_flags:
+        parser.error("--max-components, --covariance-type, --min-confidence, --reg-covar, --n-init, --random-state are only for gmm")
+    if args.aoi_method == "dbscan" and has_cluster_size_flag:
+        parser.error("--min-cluster-size is only for agglomerative or gmm")
 
     method = None if args.no_aoi else args.aoi_method
     parameters = {
@@ -84,6 +101,12 @@ def main() -> None:
             "distance_threshold_px": args.distance_threshold,
             "linkage": args.linkage,
             "min_cluster_size": args.min_cluster_size,
+            "max_components": args.max_components,
+            "covariance_type": args.covariance_type,
+            "min_confidence": args.min_confidence,
+            "reg_covar": args.reg_covar,
+            "n_init": args.n_init,
+            "random_state": args.random_state,
         }.items() if v is not None
     }
 
