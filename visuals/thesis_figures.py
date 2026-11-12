@@ -363,7 +363,7 @@ def generate_dataset_figures(data, args):
 def load_geometry_module():
     """Use the SAME geometry and eligibility rules as the evaluation script."""
     import importlib.util
-    path = ROOT / 'tests' / 'validate_geometric_aoi.py'
+    path = ROOT / 'experiments' / 'validate_geometric_aoi.py'
     if not path.is_file():
         raise FileNotFoundError(f'Required geometric evaluation script: {path}')
     name = '_thesis_geometric_reference'
@@ -507,8 +507,8 @@ def generate_geometry_figures(data, args):
     save_methods_figure(canvas(tau, True, labels1), 'methods_geometry_vertical_tolerance', args)
     metadata = dict(participant=args.participant, trial=args.method_trial, stimulus=stimulus,
                     fixation_file=str(path), fixation_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                    geometry_script=str(ROOT/'tests'/'validate_geometric_aoi.py'),
-                    geometry_sha256=hashlib.sha256((ROOT/'tests'/'validate_geometric_aoi.py').read_bytes()).hexdigest(),
+                    geometry_script=str(ROOT/'experiments'/'validate_geometric_aoi.py'),
+                    geometry_sha256=hashlib.sha256((ROOT/'experiments'/'validate_geometric_aoi.py').read_bytes()).hexdigest(),
                     font=str(font_file), font_description=font_description, font_family=font.getname()[0],
                     font_size_px=font.size, dpi_assumption=audit.FONT_DPI, group_size=1,
                     vertical_tolerance_per_side=tau, finite_fixations=len(points),
