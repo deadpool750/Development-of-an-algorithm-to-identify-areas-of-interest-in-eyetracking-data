@@ -1,7 +1,7 @@
 """Backward compatibility for older AOI scripts.
 
 New code should import from src.aoi.dbscan or src.aoi.runner.
-Existing tests/aoi_parameter_grid.py and visuals/visualize_aoi.py
+Existing tests/dbscan_parameter_grid.py and visuals/visualize_aoi.py
 still import from here and remain functional.
 """
 from src.aoi.dbscan import (
