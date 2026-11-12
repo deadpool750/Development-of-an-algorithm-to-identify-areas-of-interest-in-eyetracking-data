@@ -347,7 +347,7 @@ def trial_visualization(trial_df, predictions, params, out_path, offset_x=0.0, o
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Fair descriptive comparison of DBSCAN, Agglomerative and GMM on the same fixation data")
     parser.add_argument("--input-dir", type=Path, default=Path("output"))
-    parser.add_argument("--out-dir", type=Path, default=Path("aoi_three_method_comparison"))
+    parser.add_argument("--out-dir", type=Path, default=Path("results/comparison"))
     parser.add_argument("--participants", type=int, nargs="+", default=None)
     parser.add_argument("--agg-linkage", choices=("average", "complete", "single"), default="average")
     parser.add_argument("--agg-distance", type=float, default=40.0)

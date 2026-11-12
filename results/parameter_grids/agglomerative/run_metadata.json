@@ -1,0 +1,75 @@
+{
+  "algorithm": "agglomerative",
+  "parameters": {
+    "thresholds_px": [
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0
+    ],
+    "linkages": [
+      "complete",
+      "average"
+    ],
+    "min_cluster_size": 2
+  },
+  "input_files": [
+    "output\\01\\01_fixations.csv",
+    "output\\02\\02_fixations.csv",
+    "output\\03\\03_fixations.csv",
+    "output\\04\\04_fixations.csv",
+    "output\\05\\05_fixations.csv",
+    "output\\06\\06_fixations.csv",
+    "output\\07\\07_fixations.csv",
+    "output\\08\\08_fixations.csv",
+    "output\\09\\09_fixations.csv",
+    "output\\10\\10_fixations.csv",
+    "output\\11\\11_fixations.csv",
+    "output\\12\\12_fixations.csv",
+    "output\\13\\13_fixations.csv",
+    "output\\14\\14_fixations.csv",
+    "output\\15\\15_fixations.csv",
+    "output\\16\\16_fixations.csv",
+    "output\\17\\17_fixations.csv",
+    "output\\18\\18_fixations.csv",
+    "output\\19\\19_fixations.csv",
+    "output\\20\\20_fixations.csv",
+    "output\\21\\21_fixations.csv",
+    "output\\22\\22_fixations.csv",
+    "output\\23\\23_fixations.csv",
+    "output\\24\\24_fixations.csv",
+    "output\\25\\25_fixations.csv",
+    "output\\26\\26_fixations.csv",
+    "output\\27\\27_fixations.csv",
+    "output\\28\\28_fixations.csv",
+    "output\\29\\29_fixations.csv",
+    "output\\30\\30_fixations.csv",
+    "output\\31\\31_fixations.csv",
+    "output\\32\\32_fixations.csv",
+    "output\\33\\33_fixations.csv",
+    "output\\34\\34_fixations.csv",
+    "output\\35\\35_fixations.csv",
+    "output\\36\\36_fixations.csv"
+  ],
+  "n_participants": 36,
+  "n_trials": 3456,
+  "plot_stimulus_offset": {
+    "x": 0.0,
+    "y": 40.0
+  },
+  "libraries": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4"
+  },
+  "notes": [
+    "AOIs are fixation clusters, not verified character-level AOIs.",
+    "Noise is produced by a postprocessing min_cluster_size rule, not agglomerative itself.",
+    "ARI compares the preceding threshold for the same linkage, including noise labels.",
+    "A high ARI is stability, not proof of correctness; it may be trivial for one AOI.",
+    "Text is approximately reconstructed for optional plots only; geometry does not influence clustering.",
+    "All configurations are run independently from saved I-DT fixations. Pipeline output is not changed."
+  ]
+}

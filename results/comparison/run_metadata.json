@@ -1,0 +1,84 @@
+{
+  "algorithms": {
+    "DBSCAN": {
+      "eps_px": 20.0,
+      "min_samples": 2
+    },
+    "Agglomerative": {
+      "distance_threshold_px": 40.0,
+      "linkage": "average",
+      "min_cluster_size": 2
+    },
+    "GMM": {
+      "max_components": 6,
+      "covariance_type": "diag",
+      "min_cluster_size": 2,
+      "min_confidence": 0.0,
+      "reg_covar": 1.0,
+      "n_init": 3,
+      "random_state": 42
+    }
+  },
+  "input_files": [
+    "output\\01\\01_fixations.csv",
+    "output\\02\\02_fixations.csv",
+    "output\\03\\03_fixations.csv",
+    "output\\04\\04_fixations.csv",
+    "output\\05\\05_fixations.csv",
+    "output\\06\\06_fixations.csv",
+    "output\\07\\07_fixations.csv",
+    "output\\08\\08_fixations.csv",
+    "output\\09\\09_fixations.csv",
+    "output\\10\\10_fixations.csv",
+    "output\\11\\11_fixations.csv",
+    "output\\12\\12_fixations.csv",
+    "output\\13\\13_fixations.csv",
+    "output\\14\\14_fixations.csv",
+    "output\\15\\15_fixations.csv",
+    "output\\16\\16_fixations.csv",
+    "output\\17\\17_fixations.csv",
+    "output\\18\\18_fixations.csv",
+    "output\\19\\19_fixations.csv",
+    "output\\20\\20_fixations.csv",
+    "output\\21\\21_fixations.csv",
+    "output\\22\\22_fixations.csv",
+    "output\\23\\23_fixations.csv",
+    "output\\24\\24_fixations.csv",
+    "output\\25\\25_fixations.csv",
+    "output\\26\\26_fixations.csv",
+    "output\\27\\27_fixations.csv",
+    "output\\28\\28_fixations.csv",
+    "output\\29\\29_fixations.csv",
+    "output\\30\\30_fixations.csv",
+    "output\\31\\31_fixations.csv",
+    "output\\32\\32_fixations.csv",
+    "output\\33\\33_fixations.csv",
+    "output\\34\\34_fixations.csv",
+    "output\\35\\35_fixations.csv",
+    "output\\36\\36_fixations.csv"
+  ],
+  "n_participants": 36,
+  "n_trials": 3456,
+  "n_fixations": 48797,
+  "libraries": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit_learn": "1.9.1"
+  },
+  "stability_settings": {
+    "enabled": true,
+    "trials_per_participant": 2,
+    "repeats": 5,
+    "jitter_sigma_px": 5.0,
+    "seed": 42
+  },
+  "important_notes": [
+    "No ground-truth AOI accuracy is measured.",
+    "Silhouette scores exclude unassigned fixations and are not available for one-cluster trials.",
+    "ARI measures similarity between clusterings, not accuracy; it includes noise label -1.",
+    "GMM BIC is for choosing Gaussian component count within GMM, not across methods.",
+    "DBSCAN noise is density-based; Agglomerative/GMM noise is postprocessing of small clusters (and GMM optionally low-confidence assignments).",
+    "A 1-cluster partition can be perfectly stable. Stability alone is not correctness.",
+    "Displayed trial stimulus is approximate when an original bitmap is unavailable."
+  ]
+}

@@ -1,0 +1,10 @@
+No automatic winner. Compare coverage, number of AOIs, silhouette eligibility, paired BIC, and errors.
+BIC differences are paired within the SAME trial; negative delta favours the alternative fitted density.
+BIC does not validate semantic AOIs; confidence filtering happens after fitting.
+Changing min_cluster_size ALSO changes the feasible component range in this implementation.
+ARI includes noise as one label. High agreement is not accuracy; median ARI=1 can hide changed trials.
+This is parameter sensitivity, not jitter robustness or geometric ground-truth evaluation.
+Silhouette excludes unassigned fixations and undefined trials. Check silhouette_n.
+Errors are excluded from descriptive metrics, not counted as noise; compare error counts and n_paired.
+Coverage is pooled; participant_mean_* gives equal weight to contributing participants.
+Keep configuration, data hashes and code hash with the results. No historical selection claim is implied.

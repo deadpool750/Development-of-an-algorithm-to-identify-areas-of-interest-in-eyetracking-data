@@ -480,7 +480,7 @@ def make_report(summary: pd.DataFrame, args, font_desc: str, n_people:int, n_tri
 def main(argv=None):
     p=argparse.ArgumentParser(description='Compare 3 AOI methods to reconstructed text geometry with ONLY vertical tolerance.')
     p.add_argument('--input-dir',type=Path,default=Path('output'))
-    p.add_argument('--out-dir',type=Path,default=Path('geometric_aoi_validation'))
+    p.add_argument('--out-dir',type=Path,default=Path('results/geometry'))
     p.add_argument('--participants',nargs='+',type=int,default=None)
     p.add_argument('--trials',nargs='+',type=int,default=None)
     p.add_argument('--tolerances',nargs='+',type=int,default=[0,10,20,30,40,50])

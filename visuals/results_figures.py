@@ -88,11 +88,11 @@ def main():
     )
     parser.add_argument(
         "--comparison-dir", type=Path,
-        default=ROOT / "aoi_three_method_comparison"
+        default=ROOT / "results" / "comparison"
     )
     parser.add_argument(
         "--geometry-dir", type=Path,
-        default=ROOT / "geometric_aoi_validation"
+        default=ROOT / "results" / "geometry"
     )
     parser.add_argument(
         "--gmm-dir", type=Path,
