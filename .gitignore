@@ -1,0 +1,16 @@
+# Local Python environments
+.venv/
+venv/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
