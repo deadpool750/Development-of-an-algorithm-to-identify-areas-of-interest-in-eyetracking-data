@@ -1,0 +1,8 @@
+{
+  "input": "stimulus_alignment_audit\\alignment_per_participant_trial.csv",
+  "min_trials": 8,
+  "min_fixations": 2,
+  "drift_threshold_px": 15.0,
+  "participants": 36,
+  "analysis": "early_half_to_late_half_only"
+}
