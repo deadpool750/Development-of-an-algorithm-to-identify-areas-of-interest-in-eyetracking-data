@@ -1,9 +1,9 @@
 """Final reproducible comparison of DBSCAN, Agglomerative and GMM on I-DT fixations.
 
 Run from project root:
-    python tests/compare_three_aoi_methods.py
-    python tests/compare_three_aoi_methods.py --participants 1 --plot-participant 1 --plot-trials 1 3 10 57 58 83 --offset-y 40
-    python tests/compare_three_aoi_methods.py --stability --stability-trials-per-participant 2 --stability-repeats 5
+    python tests/compare_aoi_methods.py
+    python tests/compare_aoi_methods.py --participants 1 --plot-participant 1 --plot-trials 1 3 10 57 58 83 --offset-y 40
+    python tests/compare_aoi_methods.py --stability --stability-trials-per-participant 2 --stability-repeats 5
 
 No I-DT recalculation and no modifications to the existing pipeline outputs.
 AOIs are spatial fixation clusters, NOT verified character-level AOIs.

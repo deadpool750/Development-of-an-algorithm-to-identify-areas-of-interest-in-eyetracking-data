@@ -18,7 +18,7 @@ import sys
 
 # This script lives in tests/, while src/, visuals/ and config.py
 # live one directory above it. Support direct execution from PyCharm:
-#     python tests/aoi_parameter_grid.py ...
+#     python tests/dbscan_parameter_grid.py ...
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
