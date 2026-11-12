@@ -1,0 +1,47 @@
+{
+  "font": "C:\\WINDOWS\\Fonts\\verdana.ttf",
+  "font_description": "Windows Verdana",
+  "screen": [
+    1920,
+    1200
+  ],
+  "font_pt": 40,
+  "assumed_dpi": 96,
+  "group_sizes": [
+    1,
+    2,
+    3
+  ],
+  "y_tolerances": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "label_source": "auto",
+  "algorithm_parameters": {
+    "DBSCAN": {
+      "eps_px": 20.0,
+      "min_samples": 2
+    },
+    "Agglomerative": {
+      "distance_threshold_px": 40.0,
+      "linkage": "average",
+      "min_cluster_size": 2
+    },
+    "GMM": {
+      "max_components": 6,
+      "covariance_type": "diag",
+      "min_cluster_size": 2,
+      "min_confidence": 0.0,
+      "reg_covar": 1.0,
+      "n_init": 3,
+      "random_state": 42
+    }
+  },
+  "number_of_participant_trial_pairs": 3456,
+  "geometry_definition": "Vertically expanded pixel-ink bbox; character pen-advance x boundaries; no X margin",
+  "interpretation": "Geometry-based partition agreement, NOT independently validated ground truth"
+}
