@@ -12,7 +12,7 @@ import pandas as pd
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import compare_three_aoi_methods as compare
+from experiments import compare_aoi_methods as compare
 
 
 def fake_fixations(pid: str):
