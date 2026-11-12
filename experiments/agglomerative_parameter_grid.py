@@ -306,7 +306,7 @@ def main(argv: list[str] | None = None):
     parser.add_argument("--thresholds", nargs="+", type=float, default=list(DEFAULT_THRESHOLDS))
     parser.add_argument("--linkages", nargs="+", choices=LINKAGE_OPTIONS, default=list(DEFAULT_LINKAGES))
     parser.add_argument("--min-cluster-size", type=int, default=2)
-    parser.add_argument("--out-dir", default="agglomerative_parameter_grid_results")
+    parser.add_argument("--out-dir", default="results/parameter_grids/agglomerative")
     parser.add_argument("--plot-participant", type=int, help="Participant to plot")
     parser.add_argument("--plot-trials", nargs="+", type=int, help="Trial IDs to render for --plot-participant")
     parser.add_argument("--offset-x", type=float, default=0.0)

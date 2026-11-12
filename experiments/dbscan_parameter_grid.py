@@ -373,7 +373,7 @@ def main(argv=None):
     parser.add_argument("--trials", nargs="+", type=int, help="Restrict analysis to these trial indexes; default all")
     parser.add_argument("--eps", nargs="+", type=float, default=list(DEFAULT_EPS), help="eps values [px] (default 15 20 25)")
     parser.add_argument("--min-samples", nargs="+", type=int, default=list(DEFAULT_MIN_SAMPLES), help="min_samples values (default 2 3 4 5)")
-    parser.add_argument("--out-dir", default="aoi_parameter_grid_results", help="Directory for result CSVs and PNGs")
+    parser.add_argument("--out-dir", default="results/parameter_grids/dbscan", help="Directory for result CSVs and PNGs")
     parser.add_argument("--plot-participant", type=int, help="Participant to plot (plots are optional)")
     parser.add_argument("--plot-trials", nargs="+", type=int, help="Trial indexes to plot for --plot-participant")
     parser.add_argument("--offset-x", type=float, default=0.0, help="Reconstructed stimulus offset X (plot only)")

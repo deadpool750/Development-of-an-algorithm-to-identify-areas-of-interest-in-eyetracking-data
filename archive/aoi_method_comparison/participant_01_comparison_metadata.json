@@ -1,0 +1,55 @@
+{
+  "participant_id": "01",
+  "input_csv": "output\\01\\01_fixations.csv",
+  "trials_processed": [
+    1,
+    3,
+    10,
+    57,
+    58,
+    83
+  ],
+  "settings": [
+    {
+      "method": "dbscan",
+      "label": "DBSCAN | eps=20 px, min_samples=2",
+      "parameters": {
+        "eps_px": 20.0,
+        "min_samples": 2
+      }
+    },
+    {
+      "method": "agglomerative",
+      "label": "Agglomerative | complete, 50 px",
+      "parameters": {
+        "distance_threshold_px": 50.0,
+        "linkage": "complete",
+        "min_cluster_size": 2
+      }
+    },
+    {
+      "method": "agglomerative",
+      "label": "Agglomerative | complete, 60 px",
+      "parameters": {
+        "distance_threshold_px": 60.0,
+        "linkage": "complete",
+        "min_cluster_size": 2
+      }
+    },
+    {
+      "method": "agglomerative",
+      "label": "Agglomerative | average, 40 px",
+      "parameters": {
+        "distance_threshold_px": 40.0,
+        "linkage": "average",
+        "min_cluster_size": 2
+      }
+    }
+  ],
+  "scikit_learn_version": "1.9.1",
+  "stimulus_offset_px": {
+    "x": 0.0,
+    "y": 40.0
+  },
+  "notes": "No pipeline output is changed; ARI includes noise labels. Colored cluster IDs are per-method, not matching anatomical/stimulus AOIs. Default stimulus is reconstructed (approximate), unless original image found."
+}

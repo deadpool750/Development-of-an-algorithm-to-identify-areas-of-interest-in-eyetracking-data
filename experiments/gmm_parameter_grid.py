@@ -204,7 +204,7 @@ def save_summary(frame, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("output"))
-    parser.add_argument("--output", type=Path, default=Path("gmm_parameter_grid_results"))
+    parser.add_argument("--output", type=Path, default=Path("results/parameter_grids/gmm"))
     parser.add_argument("--project-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--participants", nargs="+", type=int)
     parser.add_argument("--trials-per-participant", type=int, default=0,

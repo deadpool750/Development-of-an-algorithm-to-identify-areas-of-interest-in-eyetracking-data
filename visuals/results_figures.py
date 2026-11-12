@@ -33,7 +33,7 @@ def read_csv(path, columns):
 
 
 def latest_completed_gmm():
-    root = ROOT / "gmm_parameter_grid_results"
+    root = ROOT / "results" / "parameter_grids" / "gmm"
     candidates = []
     for folder in sorted(root.glob("run_*")):
         metadata = folder / "metadata.json"
@@ -80,11 +80,11 @@ def main():
     )
     parser.add_argument(
         "--dbscan-dir", type=Path,
-        default=ROOT / "aoi_parameter_grid_results"
+        default=ROOT / "results" / "parameter_grids" / "dbscan"
     )
     parser.add_argument(
         "--agglomerative-dir", type=Path,
-        default=ROOT / "agglomerative_parameter_grid_results"
+        default=ROOT / "results" / "parameter_grids" / "agglomerative"
     )
     parser.add_argument(
         "--comparison-dir", type=Path,
