@@ -1,3 +1,4 @@
+"""Generate separate Results figures from saved experiment tables."""
 from pathlib import Path
 import argparse
 import json
@@ -67,12 +68,93 @@ def save(fig, output, name):
     print(f"Saved: {name}.pdf + .png")
 
 
+def load_eyelink(folder):
+    if folder is None:
+        candidates = []
+        for candidate in sorted((ROOT/'results'/'eyelink_comparison').glob('run_*')):
+            metadata = candidate/'metadata.json'
+            if metadata.is_file() and (candidate/'paired_trials.csv').is_file():
+                if json.loads(metadata.read_text(encoding='utf-8')).get('completed') is True:
+                    candidates.append(candidate)
+        if not candidates:
+            raise FileNotFoundError('No completed EyeLink run. Use --eyelink-dir or --skip-eyelink.')
+        folder = candidates[-1]
+    metadata_path = folder/'metadata.json'
+    if not metadata_path.is_file():
+        raise FileNotFoundError(f'Missing EyeLink provenance: {metadata_path}')
+    metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
+    if metadata.get('completed') is not True or metadata.get('threshold_ms') != 100:
+        raise ValueError('EyeLink figures require a completed comparison with a 100 ms reference threshold.')
+    print(f'EyeLink input: {folder}')
+    columns = ['PARTICIPANT_ID', 'TRIAL_INDEX', 'N_IDT', 'N_EYELINK_ALL', 'N_EYELINK_FILTERED',
+               'MEDIAN_DURATION_IDT_MS', 'MEDIAN_DURATION_EYELINK_ALL_MS',
+               'MEDIAN_DURATION_EYELINK_FILTERED_MS']
+    df = read_csv(folder/'paired_trials.csv', columns)
+    if df.duplicated(['PARTICIPANT_ID', 'TRIAL_INDEX']).any():
+        raise ValueError('Duplicate EyeLink participant/trial pairs.')
+    if 'STATUS' in df and not df.STATUS.eq('included').all():
+        raise ValueError('EyeLink table contains excluded trials.')
+    for col in columns:
+        df[col] = pd.to_numeric(df[col], errors='raise')
+        values = df[col].to_numpy(float)
+        allow_missing = col == 'MEDIAN_DURATION_EYELINK_FILTERED_MS'
+        if np.isinf(values).any() or (not allow_missing and np.isnan(values).any()):
+            raise ValueError(f'Invalid values in {col}.')
+    for col in ['PARTICIPANT_ID', 'TRIAL_INDEX', 'N_IDT', 'N_EYELINK_ALL', 'N_EYELINK_FILTERED']:
+        if (df[col] < 0).any() or (df[col] % 1 != 0).any():
+            raise ValueError(f'Invalid integer values in {col}.')
+    if (df[['PARTICIPANT_ID', 'TRIAL_INDEX', 'N_IDT', 'N_EYELINK_ALL']] <= 0).any().any():
+        raise ValueError('Paired trials must have positive identifiers and observed events.')
+    if (df.N_EYELINK_FILTERED > df.N_EYELINK_ALL).any():
+        raise ValueError('Filtered reference count exceeds full count.')
+    for variant in ['ALL', 'FILTERED']:
+        durations = df['MEDIAN_DURATION_EYELINK_'+variant+'_MS']
+        present = df['N_EYELINK_'+variant] > 0
+        if durations[present].isna().any() or (durations[present] <= 0).any():
+            raise ValueError('Observed reference events require positive median duration.')
+        if durations[~present].notna().any():
+            raise ValueError('Empty reference groups must have missing duration summaries.')
+    if (df.MEDIAN_DURATION_IDT_MS <= 0).any():
+        raise ValueError('I-DT durations must be positive.')
+    return df
+
+
+def plot_eyelink(df, output):
+    # Each point represents one participant, not one independent trial.
+    counts = df.groupby('PARTICIPANT_ID')[['N_IDT', 'N_EYELINK_ALL', 'N_EYELINK_FILTERED']].sum()
+    x = np.arange(len(counts))
+    fig, ax = new_plot((10, 4.8))
+    for column, label, color in [('N_IDT', 'I-DT', '#0072B2'),
+                                 ('N_EYELINK_ALL', 'EyeLink: all', '#D55E00'),
+                                 ('N_EYELINK_FILTERED', 'EyeLink: at least 100 ms', '#009E73')]:
+        ax.plot(x, counts[column], marker='o', ms=4, lw=1, label=label, color=color)
+    ax.set_xticks(x, [f'{int(pid):02d}' for pid in counts.index], fontsize=8)
+    ax.set_xlabel('Participant')
+    ax.set_ylabel('Fixations in paired trials')
+    ax.set_ylim(bottom=0)
+    ax.legend(frameon=False)
+    save(fig, output, 'results_eyelink_fixation_counts')
+
+    fig, ax = new_plot((10, 4.8))
+    for variant, label, color in [('ALL', 'EyeLink: all', '#D55E00'),
+                                 ('FILTERED', 'EyeLink: at least 100 ms', '#009E73')]:
+        differences = df.MEDIAN_DURATION_IDT_MS - df['MEDIAN_DURATION_EYELINK_'+variant+'_MS']
+        values = differences.groupby(df.PARTICIPANT_ID).median().reindex(counts.index)
+        ax.plot(x, values, marker='o', ms=4, lw=1, label=label, color=color)
+    ax.axhline(0, color='black', lw=1, ls='--')
+    ax.set_xticks(x, [f'{int(pid):02d}' for pid in counts.index], fontsize=8)
+    ax.set_xlabel('Participant')
+    ax.set_ylabel('Median paired difference in trial-median duration [ms]')
+    ax.legend(frameon=False)
+    save(fig, output, 'results_eyelink_duration_differences')
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Generate separate thesis Results figures from saved CSVs."
     )
     parser.add_argument(
-        "--output", type=Path, default=ROOT / "figures_results"
+        "--output", type=Path, default=ROOT / "figures" / "results"
     )
     parser.add_argument(
         "--fixation-summary", type=Path,
@@ -98,7 +180,12 @@ def main():
         "--gmm-dir", type=Path,
         help="Completed GMM run_... folder; latest completed run by default."
     )
+    parser.add_argument('--eyelink-dir', type=Path, help='Completed EyeLink comparison run containing paired_trials.csv.')
+    parser.add_argument('--skip-eyelink', action='store_true', help='Generate only the original eleven AOI figures.')
     args = parser.parse_args()
+    if args.skip_eyelink and args.eyelink_dir:
+        parser.error('--skip-eyelink cannot be combined with --eyelink-dir.')
+    eye = None if args.skip_eyelink else load_eyelink(args.eyelink_dir)
 
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
@@ -348,6 +435,9 @@ def main():
     ax.set_ylim(0, 1.06)
     ax.legend(frameon=False)
     save(fig, args.output, "results_stability_ari")
+
+    if eye is not None:
+        plot_eyelink(eye, args.output)
 
     print(f"\nFinished. Upload the PDFs from:\n{args.output}")
 

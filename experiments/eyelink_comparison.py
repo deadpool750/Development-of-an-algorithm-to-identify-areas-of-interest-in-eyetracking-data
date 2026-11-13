@@ -1,209 +1,256 @@
-"""Compare I-DT fixations exported by this project against published EyeLink events.
+"""Descriptive comparison of saved I-DT fixations and published EyeLink events.
 
-Put this file and eyelink_reference_fixations.csv in your project root.
-First generate the project's fixation files, e.g.: python -m src.pipeline
-Then:
-    python eyelink_comparison.py --participant 01
-    python eyelink_comparison.py --all
-
-Reference CSV is extracted from the original article's supplementary
-1-s2.0-S000169182300118X-mmc2.xlsx (fixations sheet).
-
-IMPORTANT: Reference events have no start/end timestamps. We compare per-trial
-counts, duration distributions, and participant summaries; we do NOT claim
-one-to-one event matching, precision, recall, F1, or detection accuracy.
+Run from the project root:
+    python experiments/eyelink_comparison.py --all
+Requires numpy, pandas and matplotlib. No fixation detector is rerun.
+Missing trials are excluded, never interpreted as zero detected events.
+No event matching, detection accuracy, precision, recall or F1 is calculated.
 """
 from __future__ import annotations
 
 import argparse
-import csv
-from collections import defaultdict
+import hashlib
+import json
+import platform
+import re
+from datetime import datetime, timezone
 from pathlib import Path
-from statistics import mean, median
+
+import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+KEYS = ["PARTICIPANT_ID", "TRIAL_INDEX"]
 
 
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        raise FileNotFoundError(f"Brak pliku: {path}")
-    with path.open("r", encoding="utf-8-sig", newline="") as file:
-        return list(csv.DictReader(file))
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def write_csv(path: Path, rows: list[dict], columns: list[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=columns)
-        writer.writeheader()
-        writer.writerows(rows)
+def normalize_stimulus(value):
+    # Preserve case: it can affect rendered stimulus geometry.
+    return str(value).strip().replace("′", "'").replace("’", "'")
 
 
-def normalize_stimulus(value: object) -> str:
-    return str(value if value is not None else "").strip().replace("′", "'").replace("’", "'").lower()
+def load_table(path, reference=False, participant=None):
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    df.columns = df.columns.str.strip()
+    duration = "CURRENT_FIX_DURATION" if reference else "DURATION_MS"
+    stimulus = "STIMULUS" if reference else "TrialTextShown"
+    needed = {"TRIAL_INDEX", duration, stimulus}
+    if reference:
+        needed.add("PARTICIPANT_ID")
+    if needed - set(df):
+        raise ValueError(f"{path}: missing columns {sorted(needed - set(df))}")
+    if participant is not None:
+        if "PARTICIPANT_ID" in df:
+            ids = pd.to_numeric(df.PARTICIPANT_ID, errors="raise")
+            if not ids.eq(participant).all():
+                raise ValueError(f"{path}: participant IDs disagree with filename")
+        df["PARTICIPANT_ID"] = participant
+    for key in KEYS:
+        values = pd.to_numeric(df[key], errors="raise")
+        if not (np.isfinite(values) & (values > 0) & (values % 1 == 0)).all():
+            raise ValueError(f"{path}: invalid {key}")
+        df[key] = values.astype(int)
+    event_id = "CURRENT_FIX_INDEX" if reference else "FIXATION_ID"
+    if event_id in df:
+        ids = pd.to_numeric(df[event_id], errors="coerce")
+        if not (np.isfinite(ids) & (ids >= 0) & (ids % 1 == 0)).all():
+            raise ValueError(f"{path}: invalid {event_id}")
+        df[event_id] = ids
+        if df.duplicated(KEYS + [event_id]).any():
+            raise ValueError(f"{path}: duplicate event identifiers")
+    df["DURATION"] = pd.to_numeric(df[duration], errors="coerce")
+    df["TEXT"] = df[stimulus].map(normalize_stimulus)
+    return df
 
 
-def extract_grouped(rows: list[dict], column: str, participant: int | None = None) -> dict[int, list[dict]]:
-    groups = defaultdict(list)
-    for r in rows:
-        if participant is not None and int(r["PARTICIPANT_ID"]) != participant:
-            continue
-        groups[int(r["TRIAL_INDEX"])].append(r)
-    return dict(groups)
+def compare_tables(reference, idt, threshold=100.0):
+    ref_groups = dict(tuple(reference.groupby(KEYS)))
+    idt_groups = dict(tuple(idt.groupby(KEYS)))
+    rows = []
+    for key in sorted(set(ref_groups) | set(idt_groups)):
+        ref, detected = ref_groups.get(key), idt_groups.get(key)
+        row = dict(zip(KEYS, key))
+        row.update(STATUS="included", REASON="", N_EYELINK_ALL=np.nan,
+                   N_EYELINK_FILTERED=np.nan, N_IDT=np.nan,
+                   MEDIAN_DURATION_EYELINK_ALL_MS=np.nan,
+                   MEDIAN_DURATION_EYELINK_FILTERED_MS=np.nan,
+                   MEDIAN_DURATION_IDT_MS=np.nan,
+                   N_IDT_BELOW_THRESHOLD=np.nan, STIMULUS_EYELINK="", STIMULUS_IDT="")
+        reasons = []
+        for name, group in (("EYELINK", ref), ("IDT", detected)):
+            if group is None:
+                reasons.append(f"missing_{name.lower()}_trial")
+                continue
+            texts = group.TEXT.unique()
+            row[f"STIMULUS_{name}"] = " | ".join(texts)
+            if len(texts) != 1 or not texts[0]:
+                reasons.append(f"missing_or_ambiguous_{name.lower()}_stimulus")
+            if not (np.isfinite(group.DURATION) & group.DURATION.gt(0)).all():
+                reasons.append(f"invalid_{name.lower()}_duration")
+        if not reasons and ref.TEXT.iloc[0] != detected.TEXT.iloc[0]:
+            reasons.append("stimulus_mismatch")
+        if reasons:
+            row.update(STATUS="excluded", REASON=";".join(reasons))
+        else:
+            filtered = ref.loc[ref.DURATION >= threshold, "DURATION"]
+            row.update(N_EYELINK_ALL=len(ref), N_EYELINK_FILTERED=len(filtered),
+                       N_IDT=len(detected),
+                       MEDIAN_DURATION_EYELINK_ALL_MS=ref.DURATION.median(),
+                       MEDIAN_DURATION_EYELINK_FILTERED_MS=filtered.median(),
+                       MEDIAN_DURATION_IDT_MS=detected.DURATION.median(),
+                       N_IDT_BELOW_THRESHOLD=int(detected.DURATION.lt(threshold).sum()))
+        rows.append(row)
+    return pd.DataFrame(rows)
 
 
-def as_number(value: object) -> float:
-    return float(value)
+def summarize(paired):
+    rows = []
+    for participant, group in paired.groupby("PARTICIPANT_ID"):
+        for variant in ("ALL", "FILTERED"):
+            ref = group[f"N_EYELINK_{variant}"]
+            diff = group.N_IDT - ref
+            duration = group.MEDIAN_DURATION_IDT_MS - group[f"MEDIAN_DURATION_EYELINK_{variant}_MS"]
+            rows.append(dict(PARTICIPANT_ID=participant, REFERENCE_VARIANT=variant,
+                N_PAIRED_TRIALS=len(group), N_EYELINK=int(ref.sum()), N_IDT=int(group.N_IDT.sum()),
+                MEAN_COUNT_DIFFERENCE=diff.mean(), MEDIAN_COUNT_DIFFERENCE=diff.median(),
+                MEAN_ABSOLUTE_COUNT_DIFFERENCE=diff.abs().mean(),
+                DELTA_COUNT_PERCENT=100 * diff.sum() / ref.sum() if ref.sum() else np.nan,
+                N_DURATION_PAIRS=int(duration.notna().sum()),
+                MEDIAN_TRIAL_MEDIAN_DURATION_DIFFERENCE_MS=duration.median()))
+    return pd.DataFrame(rows)
 
 
-def make_plot(per_trial: list[dict], output_dir: Path, participant_id: str) -> None:
-    try:
-        import matplotlib.pyplot as plt
-    except ImportError:
-        print("Matplotlib nie jest zainstalowany — raport CSV został zapisany bez wykresu.")
-        return
-    ref = [r["N_EYELINK"] for r in per_trial]
-    idt = [r["N_IDT"] for r in per_trial]
-    plt.figure(figsize=(7, 6))
-    plt.scatter(ref, idt, alpha=0.7)
-    maximum = max([1] + ref + idt)
-    plt.plot([0, maximum], [0, maximum], linestyle="--")
-    plt.xlabel("Liczba fiksacji: EyeLink")
-    plt.ylabel("Liczba fiksacji: I-DT")
-    plt.title(f"Uczestnik {participant_id}: liczba fiksacji na trial")
-    plt.grid(alpha=0.2)
-    plt.tight_layout()
-    plot_path = output_dir / f"{participant_id}_counts_scatter.png"
-    plt.savefig(plot_path, dpi=160)
-    plt.close()
-    print(f"Zapisano wykres: {plot_path}")
-
-    plt.figure(figsize=(12, 4))
-    plt.bar([r["TRIAL_INDEX"] for r in per_trial], [r["DIFF_IDT_MINUS_EYELINK"] for r in per_trial])
-    plt.axhline(0, linestyle="--")
-    plt.xlabel("TRIAL_INDEX")
-    plt.ylabel("I-DT - EyeLink (liczba fiksacji)")
-    plt.title(f"Uczestnik {participant_id}: różnica dla poszczególnych triali")
-    plt.tight_layout()
-    plot_path = output_dir / f"{participant_id}_counts_difference.png"
-    plt.savefig(plot_path, dpi=160)
-    plt.close()
-    print(f"Zapisano wykres: {plot_path}")
+def make_plots(paired, out, threshold):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 11, "pdf.fonttype": 42})
+    for variant in ("ALL", "FILTERED"):
+        suffix = "all" if variant == "ALL" else "filtered"
+        label = "EyeLink (all events)" if variant == "ALL" else f"EyeLink (duration >= {threshold:g} ms)"
+        for metric in ("counts", "durations"):
+            if metric == "counts":
+                x, y = paired[f"N_EYELINK_{variant}"], paired.N_IDT
+                xlabel, ylabel = f"{label}: fixation count", "I-DT: fixation count"
+            else:
+                x, y = paired[f"MEDIAN_DURATION_EYELINK_{variant}_MS"], paired.MEDIAN_DURATION_IDT_MS
+                xlabel, ylabel = f"{label}: trial median duration [ms]", "I-DT: trial median duration [ms]"
+            valid = np.isfinite(x) & np.isfinite(y)
+            fig, ax = plt.subplots(figsize=(6.5, 5.5), layout="constrained")
+            ax.scatter(x[valid], y[valid], s=12, alpha=.3, color="#0072B2", edgecolors="none")
+            limit = max(1, float(x[valid].max()) if valid.any() else 1,
+                        float(y[valid].max()) if valid.any() else 1) * 1.05
+            ax.plot([0, limit], [0, limit], "--", color="0.4", lw=1)
+            ax.set(xlabel=xlabel, ylabel=ylabel, xlim=(0, limit), ylim=(0, limit))
+            ax.set_aspect("equal", adjustable="box")
+            ax.set_title(f"One point per paired trial (n={int(valid.sum())})", fontsize=10)
+            for ext in ("pdf", "png"):
+                fig.savefig(out / f"eyelink_{suffix}_{metric}.{ext}", dpi=300)
+            plt.close(fig)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Porównanie detekcji I-DT z EyeLink Data Viewer")
-    source = parser.add_mutually_exclusive_group()
-    source.add_argument("--participant", default="01", help="Numer uczestnika, np. 01")
-    source.add_argument("--all", action="store_true", help="Wszyscy uczestnicy z wygenerowanymi CSV")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    select = parser.add_mutually_exclusive_group()
+    select.add_argument("--participant", type=int)
+    select.add_argument("--all", action="store_true", help="Use the union of reference and saved participant IDs")
     parser.add_argument("--reference", type=Path, default=ROOT / "eyelink_reference_fixations.csv")
     parser.add_argument("--fixations-root", type=Path, default=ROOT / "output")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "output" / "eyelink_comparison")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "results" / "eyelink_comparison")
+    parser.add_argument("--min-duration-ms", type=float, default=100.0,
+                        help="Filter EyeLink only; saved I-DT events remain unchanged")
     args = parser.parse_args()
-
-    ref_rows = read_csv(args.reference)
-    for needed in ("PARTICIPANT_ID", "TRIAL_INDEX", "CURRENT_FIX_DURATION", "CURRENT_FIX_X", "CURRENT_FIX_Y"):
-        if not ref_rows or needed not in ref_rows[0]:
-            parser.error(f"Nieprawidłowy plik referencyjny (brak kolumny: {needed})")
-
-    if args.all:
-        available = sorted(args.fixations_root.glob("[0-9][0-9]/[0-9][0-9]_fixations.csv"))
-        participants = [int(p.parent.name) for p in available]
-    else:
-        participants = [int(args.participant)]
-    if not participants:
-        parser.error("Nie znaleziono plików wynikowych *_fixations.csv; uruchom najpierw pipeline.")
-
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    summaries = []
-    trial_report = []
-    for participant in participants:
-        participant_id = f"{participant:02d}"
-        fixation_file = args.fixations_root / participant_id / f"{participant_id}_fixations.csv"
-        if not fixation_file.exists():
-            print(f"Pominięto {participant_id}: brak {fixation_file}")
+    if not np.isfinite(args.min_duration_ms) or args.min_duration_ms <= 0:
+        parser.error("--min-duration-ms must be finite and positive")
+    reference = load_table(args.reference, reference=True)
+    found = {}
+    for path in sorted(args.fixations_root.glob("*/*_fixations.csv")):
+        match = re.fullmatch(r"(\d+)_fixations\.csv", path.name)
+        if not match or not path.parent.name.isdigit():
             continue
-        idt_rows = read_csv(fixation_file)
-        if idt_rows:
-            for needed in ("TRIAL_INDEX", "DURATION_MS", "FIXATION_X", "FIXATION_Y"):
-                if needed not in idt_rows[0]:
-                    raise ValueError(f"{fixation_file}: brak wymaganej kolumny {needed}")
-        ref_trial = extract_grouped(ref_rows, "TRIAL_INDEX", participant)
-        idt_trial = extract_grouped(idt_rows, "TRIAL_INDEX")
-        trial_ids = sorted(set(ref_trial) | set(idt_trial))
-        if not ref_trial:
-            print(f"Pominięto {participant_id}: brak danych w publikacji")
+        pid = int(match[1])
+        if pid != int(path.parent.name) or pid in found:
+            raise ValueError(f"Ambiguous participant fixation file: {path}")
+        found[pid] = path
+    participants = sorted(set(reference.PARTICIPANT_ID) | set(found)) if args.all else [args.participant if args.participant is not None else 1]
+    if any(pid <= 0 for pid in participants):
+        parser.error("Participant IDs must be positive")
+    reference = reference[reference.PARTICIPANT_ID.isin(participants)]
+    inputs, tables, missing = [], [], []
+    for pid in participants:
+        if pid not in found:
+            missing.append(pid)
             continue
-        report = []
-        mismatches = 0
-        for trial in trial_ids:
-            ref = ref_trial.get(trial, [])
-            idt = idt_trial.get(trial, [])
-            rdur = [as_number(v["CURRENT_FIX_DURATION"]) for v in ref]
-            idur = [as_number(v["DURATION_MS"]) for v in idt]
-            ref_stimulus = ref[0].get("STIMULUS", "") if ref else ""
-            idt_stimulus = idt[0].get("TrialTextShown", "") if idt else ""
-            stimulus_match = (normalize_stimulus(ref_stimulus) == normalize_stimulus(idt_stimulus)) if ref and idt else False
-            if ref and idt and not stimulus_match:
-                mismatches += 1
-            row = {
-                "PARTICIPANT_ID": participant_id,
-                "TRIAL_INDEX": trial,
-                "STIMULUS_EYELINK": ref_stimulus,
-                "STIMULUS_IDT": idt_stimulus,
-                "STIMULUS_MATCH": stimulus_match,
-                "N_EYELINK": len(ref),
-                "N_IDT": len(idt),
-                "DIFF_IDT_MINUS_EYELINK": len(idt) - len(ref),
-                "MEDIAN_DURATION_EYELINK_MS": median(rdur) if rdur else "",
-                "MEDIAN_DURATION_IDT_MS": median(idur) if idur else "",
-                "N_EYELINK_UNDER_100MS": sum(t < 100 for t in rdur),
-            }
-            report.append(row)
-            trial_report.append(row)
+        path = found[pid]
+        tables.append(load_table(path, participant=pid))
+        inputs.append(dict(participant=int(pid), path=str(path.resolve()), sha256=digest(path)))
+    idt = pd.concat(tables, ignore_index=True) if tables else pd.DataFrame(columns=KEYS + ["DURATION", "TEXT"])
+    report = compare_tables(reference, idt, args.min_duration_ms)
+    if report.empty:
+        parser.error("No trials found for the selected participants")
+    out = args.output_dir / datetime.now(timezone.utc).strftime("run_%Y%m%dT%H%M%S_%fZ")
+    out.mkdir(parents=True, exist_ok=False)
+    metadata = dict(completed=False, created_utc=datetime.now(timezone.utc).isoformat(),
+        reference=dict(path=str(args.reference.resolve()), sha256=digest(args.reference)),
+        inputs=inputs, missing_idt_participants=[int(p) for p in missing],
+        selected_participants=[int(p) for p in participants], threshold_ms=args.min_duration_ms,
+        python=platform.python_version(), pandas=pd.__version__, numpy=np.__version__,
+        script_sha256=digest(__file__),
+        matching="Participant and trial IDs plus exact trimmed stimulus with normalized apostrophes; case preserved",
+        missing_trial_policy="Exclude: absence in an event table does not establish zero events")
+    meta_path = out / "metadata.json"
+    meta_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    report.to_csv(out / "trial_audit.csv", index=False)
+    paired = report[report.STATUS.eq("included")].copy()
+    report[report.STATUS.eq("excluded")].to_csv(out / "excluded_trials.csv", index=False)
+    if paired.empty:
+        parser.exit(2, f"No eligible paired trials. Inspect {out / 'trial_audit.csv'}\n")
+    for variant in ("ALL", "FILTERED"):
+        paired[f"COUNT_DIFFERENCE_{variant}"] = paired.N_IDT - paired[f"N_EYELINK_{variant}"]
+    paired.to_csv(out / "paired_trials.csv", index=False)
+    summary = summarize(paired)
+    summary.to_csv(out / "participant_summary.csv", index=False)
+    make_plots(paired, out, args.min_duration_ms)
+    below = int(paired.N_IDT_BELOW_THRESHOLD.sum())
+    report_text = f"""# I-DT and EyeLink descriptive comparison
 
-        ref_durs = [float(r["CURRENT_FIX_DURATION"]) for rows in ref_trial.values() for r in rows]
-        idt_durs = [float(r["DURATION_MS"]) for rows in idt_trial.values() for r in rows]
-        nref, nidt = len(ref_durs), len(idt_durs)
-        comparable = [r for r in report if r["N_EYELINK"] and r["N_IDT"]]
-        summary = {
-            "PARTICIPANT_ID": participant_id,
-            "N_TRIALS_EYELINK": len(ref_trial),
-            "N_TRIALS_IDT": len(idt_trial),
-            "N_EYELINK": nref,
-            "N_IDT": nidt,
-            "DELTA_N": nidt - nref,
-            "DELTA_N_PERCENT_VS_EYELINK": round(100*(nidt/nref - 1), 3) if nref else "",
-            "MEDIAN_DURATION_EYELINK_MS": median(ref_durs),
-            "MEDIAN_DURATION_IDT_MS": median(idt_durs) if idt_durs else "",
-            "N_TRIALS_IDT_MORE": sum(r["DIFF_IDT_MINUS_EYELINK"] > 0 for r in report),
-            "N_TRIALS_EQUAL": sum(r["DIFF_IDT_MINUS_EYELINK"] == 0 for r in report),
-            "N_TRIALS_IDT_LESS": sum(r["DIFF_IDT_MINUS_EYELINK"] < 0 for r in report),
-            "MEAN_ABSOLUTE_COUNT_DIFF_PER_TRIAL": round(mean(abs(r["DIFF_IDT_MINUS_EYELINK"]) for r in report), 3),
-            "STIMULUS_MISMATCHES": mismatches,
-        }
-        summaries.append(summary)
-        print(f"\nUczestnik {participant_id}: EyeLink={nref}, I-DT={nidt} "
-              f"(różnica={nidt-nref:+d}, {summary['DELTA_N_PERCENT_VS_EYELINK']}%).")
-        print(f"Mediana czasu fiksacji: EyeLink={summary['MEDIAN_DURATION_EYELINK_MS']} ms, "
-              f"I-DT={summary['MEDIAN_DURATION_IDT_MS']} ms")
-        if mismatches:
-            print(f"UWAGA: {mismatches} triali ma różne etykiety bodźców!")
-        if not args.all:
-            make_plot(report, args.output_dir, participant_id)
+Included trials: {len(paired)}. Excluded observed trials: {len(report)-len(paired)}.
+Participants with eligible pairs: {paired.PARTICIPANT_ID.nunique()}.
+Missing I-DT participant files: {missing}.
+Saved I-DT events below the selected threshold: {below}.
 
-    if not summaries:
-        parser.error("Nie udało się porównać żadnego uczestnika.")
-    columns_trial = list(trial_report[0])
-    columns_summary = list(summaries[0])
-    path_trial = args.output_dir / "eyelink_vs_idt_per_trial.csv"
-    path_summary = args.output_dir / "eyelink_vs_idt_summary.csv"
-    write_csv(path_trial, trial_report, columns_trial)
-    write_csv(path_summary, summaries, columns_summary)
-    print(f"Zapisano: {path_trial}\nZapisano: {path_summary}")
-    print("Uwaga: bez czasów rozpoczęcia fiksacji w EyeLink nie można obliczyć precyzji/czułości detekcji pojedynczych zdarzeń.")
-    return 0
+Both reference variants use exactly the same included trial cohort.
+ALL retains all reference events. FILTERED retains EyeLink durations >= {args.min_duration_ms:g} ms.
+I-DT events are never filtered or recomputed. A zero FILTERED count is genuine
+because it is calculated from an observed, nonempty EyeLink trial.
+Its duration median is undefined and omitted from duration comparisons.
+
+Missing trials and mismatched, missing or ambiguous stimuli are excluded.
+Any invalid duration excludes the entire trial. Trials absent from both event
+tables cannot be identified without an independent trial manifest.
+This is a complete-case comparison and may not represent excluded trials.
+
+Count differences are I-DT minus EyeLink. Participant duration differences
+are medians of paired differences between trial medians, not pooled event medians.
+Each plot point is a trial; trials within a participant are not independent.
+No inferential significance tests are performed.
+
+EyeLink is a reference detector, not ground truth. Duration filtering does not
+equate the detectors' other settings. No event-level matching, accuracy,
+precision, recall or F1 is available without reference event timestamps.
+"""
+    (out / "REPORT.md").write_text(report_text, encoding="utf-8")
+    metadata.update(completed=True, included_trials=len(paired), excluded_trials=len(report)-len(paired),
+                    included_participants=int(paired.PARTICIPANT_ID.nunique()), idt_below_threshold=below)
+    meta_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    print(f"Included trials: {len(paired)}; excluded trials: {len(report)-len(paired)}")
+    if below:
+        print("WARNING: saved I-DT events below the comparison threshold; inspect detector settings.")
+    print(f"Saved CSV reports, metadata and 4 separate PDF/PNG figures to:\n{out}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

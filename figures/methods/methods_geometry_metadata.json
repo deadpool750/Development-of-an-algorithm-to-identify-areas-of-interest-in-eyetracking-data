@@ -1,0 +1,34 @@
+{
+  "participant": 1,
+  "trial": 1,
+  "stimulus": "unir",
+  "fixation_file": "C:\\Users\\tomek\\PycharmProjects\\Development-of-an-algorithm-to-identify-areas-of-interest-in-eyetracking-data\\output\\01\\01_fixations.csv",
+  "fixation_sha256": "073d5a9ad4bbc124c9dfa1335f8677f2f2b6561f5f2bb4a45e586d0f5a9def15",
+  "geometry_script": "C:\\Users\\tomek\\PycharmProjects\\Development-of-an-algorithm-to-identify-areas-of-interest-in-eyetracking-data\\experiments\\validate_geometric_aoi.py",
+  "geometry_sha256": "4ccc4d79c24f4306f227eb0c595b9cdcf2efa228f9f6518b6c0de606c2020fc1",
+  "font": "C:\\WINDOWS\\Fonts\\verdana.ttf",
+  "font_description": "Windows Verdana",
+  "font_family": "Verdana",
+  "font_size_px": 53,
+  "dpi_assumption": 96,
+  "group_size": 1,
+  "vertical_tolerance_per_side": 30,
+  "finite_fixations": 12,
+  "omitted_nonfinite": 0,
+  "eligible_zero": 4,
+  "eligible_expanded": 11,
+  "text_bbox": [
+    909,
+    580,
+    1011,
+    620
+  ],
+  "x_limits": [
+    727.7633928571428,
+    1191.7633928571427
+  ],
+  "y_limits": [
+    745.0,
+    455.0
+  ]
+}
