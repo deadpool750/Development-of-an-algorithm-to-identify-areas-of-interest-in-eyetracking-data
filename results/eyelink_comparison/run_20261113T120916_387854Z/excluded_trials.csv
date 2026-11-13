@@ -1,0 +1,8 @@
+PARTICIPANT_ID,TRIAL_INDEX,STATUS,REASON,N_EYELINK_ALL,N_EYELINK_FILTERED,N_IDT,MEDIAN_DURATION_EYELINK_ALL_MS,MEDIAN_DURATION_EYELINK_FILTERED_MS,MEDIAN_DURATION_IDT_MS,N_IDT_BELOW_THRESHOLD,STIMULUS_EYELINK,STIMULUS_IDT
+12,24,excluded,invalid_eyelink_duration,,,,,,,,boulangerie,boulangerie
+18,5,excluded,invalid_eyelink_duration,,,,,,,,astucieux,astucieux
+26,61,excluded,invalid_eyelink_duration,,,,,,,,16259874317,16259874317
+26,73,excluded,invalid_eyelink_duration,,,,,,,,7524,7524
+27,32,excluded,invalid_eyelink_duration,,,,,,,,23'914'856'297,23'914'856'297
+36,90,excluded,invalid_eyelink_duration,,,,,,,,97'483'261,97'483'261
+36,95,excluded,invalid_eyelink_duration,,,,,,,,6'178'249'358,6'178'249'358
