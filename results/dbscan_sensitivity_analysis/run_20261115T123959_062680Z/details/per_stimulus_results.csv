@@ -1,0 +1,2593 @@
+﻿FAMILY,STIMULUS_TYPE,LENGTH,STIMULUS,SIMULATION,MIN_SAMPLES,EPS_PX,GROUP_SIZE,AOI_COUNT_RATIO
+words,word,short,unir,1,2,15,1,0.3541666666666667
+words,word,short,unir,1,2,15,2,0.7083333333333334
+words,word,short,unir,1,2,15,3,0.7083333333333334
+words,word,long,fréquemment,1,2,15,1,0.14646464646464646
+words,word,long,fréquemment,1,2,15,2,0.2685185185185185
+words,word,long,fréquemment,1,2,15,3,0.4027777777777778
+words,word,long,limonade,1,2,15,1,0.2361111111111111
+words,word,long,limonade,1,2,15,2,0.4722222222222222
+words,word,long,limonade,1,2,15,3,0.6296296296296295
+words,word,long,franchir,1,2,15,1,0.18055555555555555
+words,word,long,franchir,1,2,15,2,0.3611111111111111
+words,word,long,franchir,1,2,15,3,0.48148148148148145
+words,word,long,carrelage,1,2,15,1,0.19135802469135801
+words,word,long,carrelage,1,2,15,2,0.34444444444444444
+words,word,long,carrelage,1,2,15,3,0.5740740740740741
+words,word,long,participer,1,2,15,1,0.16666666666666666
+words,word,long,participer,1,2,15,2,0.3333333333333333
+words,word,long,participer,1,2,15,3,0.4166666666666667
+words,word,short,saga,1,2,15,1,0.3194444444444444
+words,word,short,saga,1,2,15,2,0.6388888888888888
+words,word,short,saga,1,2,15,3,0.6388888888888888
+words,word,short,aula,1,2,15,1,0.4097222222222222
+words,word,short,aula,1,2,15,2,0.8194444444444444
+words,word,short,aula,1,2,15,3,0.8194444444444444
+words,word,short,écho,1,2,15,1,0.2916666666666667
+words,word,short,écho,1,2,15,2,0.5833333333333334
+words,word,short,écho,1,2,15,3,0.5833333333333334
+words,word,long,caoutchouc,1,2,15,1,0.17777777777777778
+words,word,long,caoutchouc,1,2,15,2,0.35555555555555557
+words,word,long,caoutchouc,1,2,15,3,0.4444444444444444
+words,word,short,iris,1,2,15,1,0.2847222222222222
+words,word,short,iris,1,2,15,2,0.5694444444444444
+words,word,short,iris,1,2,15,3,0.5694444444444444
+words,word,short,user,1,2,15,1,0.3263888888888889
+words,word,short,user,1,2,15,2,0.6527777777777778
+words,word,short,user,1,2,15,3,0.6527777777777778
+words,word,long,impatient,1,2,15,1,0.1882716049382716
+words,word,long,impatient,1,2,15,2,0.33888888888888885
+words,word,long,impatient,1,2,15,3,0.5648148148148148
+words,word,long,boulangerie,1,2,15,1,0.17929292929292928
+words,word,long,boulangerie,1,2,15,2,0.32870370370370366
+words,word,long,boulangerie,1,2,15,3,0.4930555555555556
+words,word,short,amer,1,2,15,1,0.3958333333333333
+words,word,short,amer,1,2,15,2,0.7916666666666666
+words,word,short,amer,1,2,15,3,0.7916666666666666
+words,word,long,baptiser,1,2,15,1,0.2361111111111111
+words,word,long,baptiser,1,2,15,2,0.4722222222222222
+words,word,long,baptiser,1,2,15,3,0.6296296296296295
+words,word,short,fuir,1,2,15,1,0.2986111111111111
+words,word,short,fuir,1,2,15,2,0.5972222222222222
+words,word,short,fuir,1,2,15,3,0.5972222222222222
+words,word,short,très,1,2,15,1,0.2916666666666667
+words,word,short,très,1,2,15,2,0.5833333333333334
+words,word,short,très,1,2,15,3,0.5833333333333334
+words,word,short,déjà,1,2,15,1,0.3263888888888889
+words,word,short,déjà,1,2,15,2,0.6527777777777778
+words,word,short,déjà,1,2,15,3,0.6527777777777778
+words,word,short,brut,1,2,15,1,0.3194444444444444
+words,word,short,brut,1,2,15,2,0.6388888888888888
+words,word,short,brut,1,2,15,3,0.6388888888888888
+words,word,long,astucieux,1,2,15,1,0.21296296296296294
+words,word,long,astucieux,1,2,15,2,0.38333333333333336
+words,word,long,astucieux,1,2,15,3,0.6388888888888888
+words,word,long,dorénavant,1,2,15,1,0.20277777777777778
+words,word,long,dorénavant,1,2,15,2,0.40555555555555556
+words,word,long,dorénavant,1,2,15,3,0.5069444444444444
+words,word,short,être,1,2,15,1,0.3194444444444444
+words,word,short,être,1,2,15,2,0.6388888888888888
+words,word,short,être,1,2,15,3,0.6388888888888888
+words,word,long,questionner,1,2,15,1,0.1515151515151515
+words,word,long,questionner,1,2,15,2,0.2777777777777778
+words,word,long,questionner,1,2,15,3,0.4166666666666667
+words,pseudoword,long,carriloge,1,2,15,1,0.22839506172839505
+words,pseudoword,long,carriloge,1,2,15,2,0.41111111111111115
+words,pseudoword,long,carriloge,1,2,15,3,0.6851851851851851
+words,pseudoword,long,quimmévrant,1,2,15,1,0.26515151515151514
+words,pseudoword,long,quimmévrant,1,2,15,2,0.4861111111111111
+words,pseudoword,long,quimmévrant,1,2,15,3,0.7291666666666666
+words,pseudoword,long,birtajicer,1,2,15,1,0.34444444444444444
+words,pseudoword,long,birtajicer,1,2,15,2,0.6888888888888889
+words,pseudoword,long,birtajicer,1,2,15,3,0.8611111111111112
+words,pseudoword,short,zago,1,2,15,1,0.3333333333333333
+words,pseudoword,short,zago,1,2,15,2,0.6666666666666666
+words,pseudoword,short,zago,1,2,15,3,0.6666666666666666
+words,pseudoword,long,pondaser,1,2,15,1,0.2951388888888889
+words,pseudoword,long,pondaser,1,2,15,2,0.5902777777777778
+words,pseudoword,long,pondaser,1,2,15,3,0.787037037037037
+words,pseudoword,short,ujar,1,2,15,1,0.3680555555555556
+words,pseudoword,short,ujar,1,2,15,2,0.7361111111111112
+words,pseudoword,short,ujar,1,2,15,3,0.7361111111111112
+words,pseudoword,long,frinchar,1,2,15,1,0.2743055555555556
+words,pseudoword,long,frinchar,1,2,15,2,0.5486111111111112
+words,pseudoword,long,frinchar,1,2,15,3,0.7314814814814814
+words,pseudoword,short,fabu,1,2,15,1,0.3263888888888889
+words,pseudoword,short,fabu,1,2,15,2,0.6527777777777778
+words,pseudoword,short,fabu,1,2,15,3,0.6527777777777778
+words,pseudoword,long,daurinfarue,1,2,15,1,0.3055555555555556
+words,pseudoword,long,daurinfarue,1,2,15,2,0.5601851851851852
+words,pseudoword,long,daurinfarue,1,2,15,3,0.8402777777777778
+words,pseudoword,short,isan,1,2,15,1,0.3333333333333333
+words,pseudoword,short,isan,1,2,15,2,0.6666666666666666
+words,pseudoword,short,isan,1,2,15,3,0.6666666666666666
+words,pseudoword,short,oufé,1,2,15,1,0.3888888888888889
+words,pseudoword,short,oufé,1,2,15,2,0.7777777777777778
+words,pseudoword,short,oufé,1,2,15,3,0.7777777777777778
+words,pseudoword,short,stau,1,2,15,1,0.3194444444444444
+words,pseudoword,short,stau,1,2,15,2,0.6388888888888888
+words,pseudoword,short,stau,1,2,15,3,0.6388888888888888
+words,pseudoword,long,ostéciant,1,2,15,1,0.25308641975308643
+words,pseudoword,long,ostéciant,1,2,15,2,0.4555555555555555
+words,pseudoword,long,ostéciant,1,2,15,3,0.7592592592592592
+words,pseudoword,short,udre,1,2,15,1,0.375
+words,pseudoword,short,udre,1,2,15,2,0.75
+words,pseudoword,short,udre,1,2,15,3,0.75
+words,pseudoword,short,inor,1,2,15,1,0.3263888888888889
+words,pseudoword,short,inor,1,2,15,2,0.6527777777777778
+words,pseudoword,short,inor,1,2,15,3,0.6527777777777778
+words,pseudoword,short,iqué,1,2,15,1,0.3680555555555556
+words,pseudoword,short,iqué,1,2,15,2,0.7361111111111112
+words,pseudoword,short,iqué,1,2,15,3,0.7361111111111112
+words,pseudoword,short,muar,1,2,15,1,0.3819444444444444
+words,pseudoword,short,muar,1,2,15,2,0.7638888888888888
+words,pseudoword,short,muar,1,2,15,3,0.7638888888888888
+words,pseudoword,long,tulanévont,1,2,15,1,0.30000000000000004
+words,pseudoword,long,tulanévont,1,2,15,2,0.6000000000000001
+words,pseudoword,long,tulanévont,1,2,15,3,0.75
+words,pseudoword,long,pouitcheau,1,2,15,1,0.25833333333333336
+words,pseudoword,long,pouitcheau,1,2,15,2,0.5166666666666667
+words,pseudoword,long,pouitcheau,1,2,15,3,0.6458333333333334
+words,pseudoword,long,outigieux,1,2,15,1,0.22530864197530864
+words,pseudoword,long,outigieux,1,2,15,2,0.40555555555555556
+words,pseudoword,long,outigieux,1,2,15,3,0.6759259259259259
+words,pseudoword,short,érul,1,2,15,1,0.4097222222222222
+words,pseudoword,short,érul,1,2,15,2,0.8194444444444444
+words,pseudoword,short,érul,1,2,15,3,0.8194444444444444
+words,pseudoword,short,spac,1,2,15,1,0.3472222222222222
+words,pseudoword,short,spac,1,2,15,2,0.6944444444444444
+words,pseudoword,short,spac,1,2,15,3,0.6944444444444444
+words,pseudoword,long,lomanube,1,2,15,1,0.3402777777777778
+words,pseudoword,long,lomanube,1,2,15,2,0.6805555555555556
+words,pseudoword,long,lomanube,1,2,15,3,0.9074074074074073
+words,pseudoword,long,pannesquier,1,2,15,1,0.23484848484848486
+words,pseudoword,long,pannesquier,1,2,15,2,0.4305555555555556
+words,pseudoword,long,pannesquier,1,2,15,3,0.6458333333333334
+numerals,separator,short,2’497,1,2,15,1,0.5833333333333334
+numerals,separator,short,2’497,1,2,15,2,1.1666666666666667
+numerals,separator,short,2’497,1,2,15,3,1.1666666666666667
+numerals,separator,short,4'976,1,2,15,1,0.7361111111111112
+numerals,separator,short,4'976,1,2,15,2,1.4722222222222223
+numerals,separator,short,4'976,1,2,15,3,1.4722222222222223
+numerals,separator,long,857'491'326,1,2,15,1,0.6790123456790123
+numerals,separator,long,857'491'326,1,2,15,2,1.2222222222222223
+numerals,separator,long,857'491'326,1,2,15,3,2.0370370370370368
+numerals,separator,long,2'137'954’867,1,2,15,1,0.6777777777777777
+numerals,separator,long,2'137'954’867,1,2,15,2,1.3555555555555554
+numerals,separator,long,2'137'954’867,1,2,15,3,1.6944444444444444
+numerals,no separator,short,6124,1,2,15,1,0.5555555555555556
+numerals,no separator,short,6124,1,2,15,2,1.1111111111111112
+numerals,no separator,short,6124,1,2,15,3,1.1111111111111112
+numerals,separator,short,7'849,1,2,15,1,0.5833333333333334
+numerals,separator,short,7'849,1,2,15,2,1.1666666666666667
+numerals,separator,short,7'849,1,2,15,3,1.1666666666666667
+numerals,separator,long,19'582'743,1,2,15,1,0.7291666666666666
+numerals,separator,long,19'582'743,1,2,15,2,1.4583333333333333
+numerals,separator,long,19'582'743,1,2,15,3,1.9444444444444444
+numerals,separator,long,39'681'742'538,1,2,15,1,0.6893939393939393
+numerals,separator,long,39'681'742'538,1,2,15,2,1.2638888888888888
+numerals,separator,long,39'681'742'538,1,2,15,3,1.8958333333333333
+numerals,no separator,long,8627514359,1,2,15,1,0.7861111111111111
+numerals,no separator,long,8627514359,1,2,15,2,1.5722222222222222
+numerals,no separator,long,8627514359,1,2,15,3,1.9652777777777777
+numerals,no separator,long,4863167295,1,2,15,1,0.7944444444444445
+numerals,no separator,long,4863167295,1,2,15,2,1.588888888888889
+numerals,no separator,long,4863167295,1,2,15,3,1.9861111111111112
+numerals,separator,short,9'736,1,2,15,1,0.625
+numerals,separator,short,9'736,1,2,15,2,1.25
+numerals,separator,short,9'736,1,2,15,3,1.25
+numerals,separator,long,6'178'249’358,1,2,15,1,0.6805555555555556
+numerals,separator,long,6'178'249’358,1,2,15,2,1.3611111111111112
+numerals,separator,long,6'178'249’358,1,2,15,3,1.7013888888888888
+numerals,no separator,long,37862951462,1,2,15,1,0.8232323232323232
+numerals,no separator,long,37862951462,1,2,15,2,1.5092592592592593
+numerals,no separator,long,37862951462,1,2,15,3,2.263888888888889
+numerals,separator,long,82'745'961'354,1,2,15,1,0.7222222222222222
+numerals,separator,long,82'745'961'354,1,2,15,2,1.324074074074074
+numerals,separator,long,82'745'961'354,1,2,15,3,1.9861111111111112
+numerals,no separator,short,9351,1,2,15,1,0.5138888888888888
+numerals,no separator,short,9351,1,2,15,2,1.0277777777777777
+numerals,no separator,short,9351,1,2,15,3,1.0277777777777777
+numerals,no separator,long,175928346,1,2,15,1,0.7962962962962963
+numerals,no separator,long,175928346,1,2,15,2,1.4333333333333333
+numerals,no separator,long,175928346,1,2,15,3,2.388888888888889
+numerals,no separator,short,4579,1,2,15,1,0.6458333333333334
+numerals,no separator,short,4579,1,2,15,2,1.2916666666666667
+numerals,no separator,short,4579,1,2,15,3,1.2916666666666667
+numerals,no separator,long,57468391,1,2,15,1,0.7743055555555556
+numerals,no separator,long,57468391,1,2,15,2,1.5486111111111112
+numerals,no separator,long,57468391,1,2,15,3,2.064814814814815
+numerals,no separator,long,3158963472,1,2,15,1,0.8361111111111111
+numerals,no separator,long,3158963472,1,2,15,2,1.6722222222222223
+numerals,no separator,long,3158963472,1,2,15,3,2.0902777777777777
+numerals,no separator,short,5862,1,2,15,1,0.6319444444444444
+numerals,no separator,short,5862,1,2,15,2,1.2638888888888888
+numerals,no separator,short,5862,1,2,15,3,1.2638888888888888
+numerals,separator,long,7’849’125’463,1,2,15,1,0.7
+numerals,separator,long,7’849’125’463,1,2,15,2,1.4
+numerals,separator,long,7’849’125’463,1,2,15,3,1.75
+numerals,separator,long,536'287'419,1,2,15,1,0.6604938271604939
+numerals,separator,long,536'287'419,1,2,15,2,1.1888888888888889
+numerals,separator,long,536'287'419,1,2,15,3,1.9814814814814814
+numerals,no separator,long,938426157,1,2,15,1,0.7808641975308642
+numerals,no separator,long,938426157,1,2,15,2,1.4055555555555557
+numerals,no separator,long,938426157,1,2,15,3,2.3425925925925926
+numerals,no separator,short,3127,1,2,15,1,0.5694444444444444
+numerals,no separator,short,3127,1,2,15,2,1.1388888888888888
+numerals,no separator,short,3127,1,2,15,3,1.1388888888888888
+numerals,separator,long,43'829'516,1,2,15,1,0.6631944444444444
+numerals,separator,long,43'829'516,1,2,15,2,1.3263888888888888
+numerals,separator,long,43'829'516,1,2,15,3,1.7685185185185184
+numerals,no separator,short,3748,1,2,15,1,0.5625
+numerals,no separator,short,3748,1,2,15,2,1.125
+numerals,no separator,short,3748,1,2,15,3,1.125
+numerals,no separator,short,8597,1,2,15,1,0.6319444444444444
+numerals,no separator,short,8597,1,2,15,2,1.2638888888888888
+numerals,no separator,short,8597,1,2,15,3,1.2638888888888888
+numerals,separator,long,327'569'184,1,2,15,1,0.6111111111111112
+numerals,separator,long,327'569'184,1,2,15,2,1.1
+numerals,separator,long,327'569'184,1,2,15,3,1.8333333333333333
+numerals,no separator,long,24739165,1,2,15,1,0.7569444444444444
+numerals,no separator,long,24739165,1,2,15,2,1.5138888888888888
+numerals,no separator,long,24739165,1,2,15,3,2.0185185185185186
+numerals,no separator,short,6925,1,2,15,1,0.5763888888888888
+numerals,no separator,short,6925,1,2,15,2,1.1527777777777777
+numerals,no separator,short,6925,1,2,15,3,1.1527777777777777
+numerals,separator,long,23'914'856'297,1,2,15,1,0.7070707070707071
+numerals,separator,long,23'914'856'297,1,2,15,2,1.2962962962962963
+numerals,separator,long,23'914'856'297,1,2,15,3,1.9444444444444444
+numerals,separator,short,2'391,1,2,15,1,0.5
+numerals,separator,short,2'391,1,2,15,2,1.0
+numerals,separator,short,2'391,1,2,15,3,1.0
+numerals,no separator,long,624731958,1,2,15,1,0.7932098765432098
+numerals,no separator,long,624731958,1,2,15,2,1.4277777777777778
+numerals,no separator,long,624731958,1,2,15,3,2.3796296296296298
+numerals,separator,short,6'578,1,2,15,1,0.6597222222222222
+numerals,separator,short,6'578,1,2,15,2,1.3194444444444444
+numerals,separator,short,6'578,1,2,15,3,1.3194444444444444
+numerals,no separator,long,16259874317,1,2,15,1,0.7777777777777778
+numerals,no separator,long,16259874317,1,2,15,2,1.425925925925926
+numerals,no separator,long,16259874317,1,2,15,3,2.138888888888889
+numerals,separator,short,1'549,1,2,15,1,0.5902777777777778
+numerals,separator,short,1'549,1,2,15,2,1.1805555555555556
+numerals,separator,short,1'549,1,2,15,3,1.1805555555555556
+numerals,no separator,short,7524,1,2,15,1,0.5138888888888888
+numerals,no separator,short,7524,1,2,15,2,1.0277777777777777
+numerals,no separator,short,7524,1,2,15,3,1.0277777777777777
+numerals,separator,short,6'814,1,2,15,1,0.5555555555555556
+numerals,separator,short,6'814,1,2,15,2,1.1111111111111112
+numerals,separator,short,6'814,1,2,15,3,1.1111111111111112
+numerals,separator,long,97'483'261,1,2,15,1,0.6805555555555556
+numerals,separator,long,97'483'261,1,2,15,2,1.3611111111111112
+numerals,separator,long,97'483'261,1,2,15,3,1.8148148148148147
+numerals,separator,short,5'482,1,2,15,1,0.6388888888888888
+numerals,separator,short,5'482,1,2,15,2,1.2777777777777777
+numerals,separator,short,5'482,1,2,15,3,1.2777777777777777
+numerals,no separator,short,1293,1,2,15,1,0.5555555555555556
+numerals,no separator,short,1293,1,2,15,2,1.1111111111111112
+numerals,no separator,short,1293,1,2,15,3,1.1111111111111112
+numerals,separator,short,3'165,1,2,15,1,0.5902777777777778
+numerals,separator,short,3'165,1,2,15,2,1.1805555555555556
+numerals,separator,short,3'165,1,2,15,3,1.1805555555555556
+numerals,no separator,short,2638,1,2,15,1,0.4652777777777778
+numerals,no separator,short,2638,1,2,15,2,0.9305555555555556
+numerals,no separator,short,2638,1,2,15,3,0.9305555555555556
+numerals,no separator,short,1362,1,2,15,1,0.5069444444444444
+numerals,no separator,short,1362,1,2,15,2,1.0138888888888888
+numerals,no separator,short,1362,1,2,15,3,1.0138888888888888
+numerals,no separator,long,97654328164,1,2,15,1,0.8131313131313131
+numerals,no separator,long,97654328164,1,2,15,2,1.4907407407407407
+numerals,no separator,long,97654328164,1,2,15,3,2.236111111111111
+numerals,separator,short,8'743,1,2,15,1,0.6111111111111112
+numerals,separator,short,8'743,1,2,15,2,1.2222222222222223
+numerals,separator,short,8'743,1,2,15,3,1.2222222222222223
+numerals,separator,short,3’618,1,2,15,1,0.5902777777777778
+numerals,separator,short,3’618,1,2,15,2,1.1805555555555556
+numerals,separator,short,3’618,1,2,15,3,1.1805555555555556
+numerals,no separator,long,76951238,1,2,15,1,0.7777777777777778
+numerals,no separator,long,76951238,1,2,15,2,1.5555555555555556
+numerals,no separator,long,76951238,1,2,15,3,2.0740740740740744
+words,word,short,unir,2,2,20,1,0.3263888888888889
+words,word,short,unir,2,2,20,2,0.6527777777777778
+words,word,short,unir,2,2,20,3,0.6527777777777778
+words,word,long,fréquemment,2,2,20,1,0.1590909090909091
+words,word,long,fréquemment,2,2,20,2,0.2916666666666667
+words,word,long,fréquemment,2,2,20,3,0.4375
+words,word,long,limonade,2,2,20,1,0.2465277777777778
+words,word,long,limonade,2,2,20,2,0.4930555555555556
+words,word,long,limonade,2,2,20,3,0.6574074074074073
+words,word,long,franchir,2,2,20,1,0.20833333333333334
+words,word,long,franchir,2,2,20,2,0.4166666666666667
+words,word,long,franchir,2,2,20,3,0.5555555555555556
+words,word,long,carrelage,2,2,20,1,0.19444444444444445
+words,word,long,carrelage,2,2,20,2,0.35
+words,word,long,carrelage,2,2,20,3,0.5833333333333334
+words,word,long,participer,2,2,20,1,0.18888888888888888
+words,word,long,participer,2,2,20,2,0.37777777777777777
+words,word,long,participer,2,2,20,3,0.4722222222222222
+words,word,short,saga,2,2,20,1,0.3263888888888889
+words,word,short,saga,2,2,20,2,0.6527777777777778
+words,word,short,saga,2,2,20,3,0.6527777777777778
+words,word,short,aula,2,2,20,1,0.375
+words,word,short,aula,2,2,20,2,0.75
+words,word,short,aula,2,2,20,3,0.75
+words,word,short,écho,2,2,20,1,0.2916666666666667
+words,word,short,écho,2,2,20,2,0.5833333333333334
+words,word,short,écho,2,2,20,3,0.5833333333333334
+words,word,long,caoutchouc,2,2,20,1,0.19166666666666668
+words,word,long,caoutchouc,2,2,20,2,0.38333333333333336
+words,word,long,caoutchouc,2,2,20,3,0.4791666666666667
+words,word,short,iris,2,2,20,1,0.2777777777777778
+words,word,short,iris,2,2,20,2,0.5555555555555556
+words,word,short,iris,2,2,20,3,0.5555555555555556
+words,word,short,user,2,2,20,1,0.2916666666666667
+words,word,short,user,2,2,20,2,0.5833333333333334
+words,word,short,user,2,2,20,3,0.5833333333333334
+words,word,long,impatient,2,2,20,1,0.21296296296296294
+words,word,long,impatient,2,2,20,2,0.38333333333333336
+words,word,long,impatient,2,2,20,3,0.6388888888888888
+words,word,long,boulangerie,2,2,20,1,0.17676767676767677
+words,word,long,boulangerie,2,2,20,2,0.32407407407407407
+words,word,long,boulangerie,2,2,20,3,0.4861111111111111
+words,word,short,amer,2,2,20,1,0.3958333333333333
+words,word,short,amer,2,2,20,2,0.7916666666666666
+words,word,short,amer,2,2,20,3,0.7916666666666666
+words,word,long,baptiser,2,2,20,1,0.2465277777777778
+words,word,long,baptiser,2,2,20,2,0.4930555555555556
+words,word,long,baptiser,2,2,20,3,0.6574074074074073
+words,word,short,fuir,2,2,20,1,0.2708333333333333
+words,word,short,fuir,2,2,20,2,0.5416666666666666
+words,word,short,fuir,2,2,20,3,0.5416666666666666
+words,word,short,très,2,2,20,1,0.2847222222222222
+words,word,short,très,2,2,20,2,0.5694444444444444
+words,word,short,très,2,2,20,3,0.5694444444444444
+words,word,short,déjà,2,2,20,1,0.3055555555555556
+words,word,short,déjà,2,2,20,2,0.6111111111111112
+words,word,short,déjà,2,2,20,3,0.6111111111111112
+words,word,short,brut,2,2,20,1,0.2847222222222222
+words,word,short,brut,2,2,20,2,0.5694444444444444
+words,word,short,brut,2,2,20,3,0.5694444444444444
+words,word,long,astucieux,2,2,20,1,0.20987654320987653
+words,word,long,astucieux,2,2,20,2,0.37777777777777777
+words,word,long,astucieux,2,2,20,3,0.6296296296296295
+words,word,long,dorénavant,2,2,20,1,0.2
+words,word,long,dorénavant,2,2,20,2,0.4
+words,word,long,dorénavant,2,2,20,3,0.5
+words,word,short,être,2,2,20,1,0.2916666666666667
+words,word,short,être,2,2,20,2,0.5833333333333334
+words,word,short,être,2,2,20,3,0.5833333333333334
+words,word,long,questionner,2,2,20,1,0.15404040404040406
+words,word,long,questionner,2,2,20,2,0.2824074074074074
+words,word,long,questionner,2,2,20,3,0.4236111111111111
+words,pseudoword,long,carriloge,2,2,20,1,0.22530864197530864
+words,pseudoword,long,carriloge,2,2,20,2,0.40555555555555556
+words,pseudoword,long,carriloge,2,2,20,3,0.6759259259259259
+words,pseudoword,long,quimmévrant,2,2,20,1,0.2828282828282828
+words,pseudoword,long,quimmévrant,2,2,20,2,0.5185185185185186
+words,pseudoword,long,quimmévrant,2,2,20,3,0.7777777777777778
+words,pseudoword,long,birtajicer,2,2,20,1,0.33055555555555555
+words,pseudoword,long,birtajicer,2,2,20,2,0.6611111111111111
+words,pseudoword,long,birtajicer,2,2,20,3,0.8263888888888888
+words,pseudoword,short,zago,2,2,20,1,0.3333333333333333
+words,pseudoword,short,zago,2,2,20,2,0.6666666666666666
+words,pseudoword,short,zago,2,2,20,3,0.6666666666666666
+words,pseudoword,long,pondaser,2,2,20,1,0.3055555555555556
+words,pseudoword,long,pondaser,2,2,20,2,0.6111111111111112
+words,pseudoword,long,pondaser,2,2,20,3,0.8148148148148148
+words,pseudoword,short,ujar,2,2,20,1,0.3333333333333333
+words,pseudoword,short,ujar,2,2,20,2,0.6666666666666666
+words,pseudoword,short,ujar,2,2,20,3,0.6666666666666666
+words,pseudoword,long,frinchar,2,2,20,1,0.2777777777777778
+words,pseudoword,long,frinchar,2,2,20,2,0.5555555555555556
+words,pseudoword,long,frinchar,2,2,20,3,0.7407407407407407
+words,pseudoword,short,fabu,2,2,20,1,0.3055555555555556
+words,pseudoword,short,fabu,2,2,20,2,0.6111111111111112
+words,pseudoword,short,fabu,2,2,20,3,0.6111111111111112
+words,pseudoword,long,daurinfarue,2,2,20,1,0.29545454545454547
+words,pseudoword,long,daurinfarue,2,2,20,2,0.5416666666666666
+words,pseudoword,long,daurinfarue,2,2,20,3,0.8125
+words,pseudoword,short,isan,2,2,20,1,0.2916666666666667
+words,pseudoword,short,isan,2,2,20,2,0.5833333333333334
+words,pseudoword,short,isan,2,2,20,3,0.5833333333333334
+words,pseudoword,short,oufé,2,2,20,1,0.3611111111111111
+words,pseudoword,short,oufé,2,2,20,2,0.7222222222222222
+words,pseudoword,short,oufé,2,2,20,3,0.7222222222222222
+words,pseudoword,short,stau,2,2,20,1,0.3055555555555556
+words,pseudoword,short,stau,2,2,20,2,0.6111111111111112
+words,pseudoword,short,stau,2,2,20,3,0.6111111111111112
+words,pseudoword,long,ostéciant,2,2,20,1,0.2561728395061728
+words,pseudoword,long,ostéciant,2,2,20,2,0.46111111111111114
+words,pseudoword,long,ostéciant,2,2,20,3,0.7685185185185185
+words,pseudoword,short,udre,2,2,20,1,0.3888888888888889
+words,pseudoword,short,udre,2,2,20,2,0.7777777777777778
+words,pseudoword,short,udre,2,2,20,3,0.7777777777777778
+words,pseudoword,short,inor,2,2,20,1,0.3263888888888889
+words,pseudoword,short,inor,2,2,20,2,0.6527777777777778
+words,pseudoword,short,inor,2,2,20,3,0.6527777777777778
+words,pseudoword,short,iqué,2,2,20,1,0.3958333333333333
+words,pseudoword,short,iqué,2,2,20,2,0.7916666666666666
+words,pseudoword,short,iqué,2,2,20,3,0.7916666666666666
+words,pseudoword,short,muar,2,2,20,1,0.3680555555555556
+words,pseudoword,short,muar,2,2,20,2,0.7361111111111112
+words,pseudoword,short,muar,2,2,20,3,0.7361111111111112
+words,pseudoword,long,tulanévont,2,2,20,1,0.2972222222222223
+words,pseudoword,long,tulanévont,2,2,20,2,0.5944444444444446
+words,pseudoword,long,tulanévont,2,2,20,3,0.7430555555555556
+words,pseudoword,long,pouitcheau,2,2,20,1,0.26666666666666666
+words,pseudoword,long,pouitcheau,2,2,20,2,0.5333333333333333
+words,pseudoword,long,pouitcheau,2,2,20,3,0.6666666666666666
+words,pseudoword,long,outigieux,2,2,20,1,0.21604938271604937
+words,pseudoword,long,outigieux,2,2,20,2,0.3888888888888889
+words,pseudoword,long,outigieux,2,2,20,3,0.6481481481481481
+words,pseudoword,short,érul,2,2,20,1,0.3819444444444444
+words,pseudoword,short,érul,2,2,20,2,0.7638888888888888
+words,pseudoword,short,érul,2,2,20,3,0.7638888888888888
+words,pseudoword,short,spac,2,2,20,1,0.3472222222222222
+words,pseudoword,short,spac,2,2,20,2,0.6944444444444444
+words,pseudoword,short,spac,2,2,20,3,0.6944444444444444
+words,pseudoword,long,lomanube,2,2,20,1,0.3368055555555556
+words,pseudoword,long,lomanube,2,2,20,2,0.6736111111111112
+words,pseudoword,long,lomanube,2,2,20,3,0.8981481481481483
+words,pseudoword,long,pannesquier,2,2,20,1,0.255050505050505
+words,pseudoword,long,pannesquier,2,2,20,2,0.46759259259259256
+words,pseudoword,long,pannesquier,2,2,20,3,0.7013888888888888
+numerals,separator,short,2’497,2,2,20,1,0.5347222222222222
+numerals,separator,short,2’497,2,2,20,2,1.0694444444444444
+numerals,separator,short,2’497,2,2,20,3,1.0694444444444444
+numerals,separator,short,4'976,2,2,20,1,0.5694444444444444
+numerals,separator,short,4'976,2,2,20,2,1.1388888888888888
+numerals,separator,short,4'976,2,2,20,3,1.1388888888888888
+numerals,separator,long,857'491'326,2,2,20,1,0.6049382716049383
+numerals,separator,long,857'491'326,2,2,20,2,1.088888888888889
+numerals,separator,long,857'491'326,2,2,20,3,1.8148148148148147
+numerals,separator,long,2'137'954’867,2,2,20,1,0.6111111111111112
+numerals,separator,long,2'137'954’867,2,2,20,2,1.2222222222222223
+numerals,separator,long,2'137'954’867,2,2,20,3,1.5277777777777777
+numerals,no separator,short,6124,2,2,20,1,0.4930555555555556
+numerals,no separator,short,6124,2,2,20,2,0.9861111111111112
+numerals,no separator,short,6124,2,2,20,3,0.9861111111111112
+numerals,separator,short,7'849,2,2,20,1,0.5347222222222222
+numerals,separator,short,7'849,2,2,20,2,1.0694444444444444
+numerals,separator,short,7'849,2,2,20,3,1.0694444444444444
+numerals,separator,long,19'582'743,2,2,20,1,0.5902777777777778
+numerals,separator,long,19'582'743,2,2,20,2,1.1805555555555556
+numerals,separator,long,19'582'743,2,2,20,3,1.574074074074074
+numerals,separator,long,39'681'742'538,2,2,20,1,0.6186868686868687
+numerals,separator,long,39'681'742'538,2,2,20,2,1.1342592592592593
+numerals,separator,long,39'681'742'538,2,2,20,3,1.7013888888888888
+numerals,no separator,long,8627514359,2,2,20,1,0.5888888888888889
+numerals,no separator,long,8627514359,2,2,20,2,1.1777777777777778
+numerals,no separator,long,8627514359,2,2,20,3,1.4722222222222223
+numerals,no separator,long,4863167295,2,2,20,1,0.5416666666666666
+numerals,no separator,long,4863167295,2,2,20,2,1.0833333333333333
+numerals,no separator,long,4863167295,2,2,20,3,1.3541666666666667
+numerals,separator,short,9'736,2,2,20,1,0.5
+numerals,separator,short,9'736,2,2,20,2,1.0
+numerals,separator,short,9'736,2,2,20,3,1.0
+numerals,separator,long,6'178'249’358,2,2,20,1,0.5916666666666667
+numerals,separator,long,6'178'249’358,2,2,20,2,1.1833333333333333
+numerals,separator,long,6'178'249’358,2,2,20,3,1.4791666666666667
+numerals,no separator,long,37862951462,2,2,20,1,0.6085858585858586
+numerals,no separator,long,37862951462,2,2,20,2,1.1157407407407407
+numerals,no separator,long,37862951462,2,2,20,3,1.6736111111111112
+numerals,separator,long,82'745'961'354,2,2,20,1,0.6161616161616161
+numerals,separator,long,82'745'961'354,2,2,20,2,1.1296296296296295
+numerals,separator,long,82'745'961'354,2,2,20,3,1.6944444444444444
+numerals,no separator,short,9351,2,2,20,1,0.4583333333333333
+numerals,no separator,short,9351,2,2,20,2,0.9166666666666666
+numerals,no separator,short,9351,2,2,20,3,0.9166666666666666
+numerals,no separator,long,175928346,2,2,20,1,0.537037037037037
+numerals,no separator,long,175928346,2,2,20,2,0.9666666666666666
+numerals,no separator,long,175928346,2,2,20,3,1.6111111111111112
+numerals,no separator,short,4579,2,2,20,1,0.5416666666666666
+numerals,no separator,short,4579,2,2,20,2,1.0833333333333333
+numerals,no separator,short,4579,2,2,20,3,1.0833333333333333
+numerals,no separator,long,57468391,2,2,20,1,0.5208333333333334
+numerals,no separator,long,57468391,2,2,20,2,1.0416666666666667
+numerals,no separator,long,57468391,2,2,20,3,1.3888888888888888
+numerals,no separator,long,3158963472,2,2,20,1,0.5666666666666667
+numerals,no separator,long,3158963472,2,2,20,2,1.1333333333333333
+numerals,no separator,long,3158963472,2,2,20,3,1.4166666666666667
+numerals,no separator,short,5862,2,2,20,1,0.5208333333333334
+numerals,no separator,short,5862,2,2,20,2,1.0416666666666667
+numerals,no separator,short,5862,2,2,20,3,1.0416666666666667
+numerals,separator,long,7’849’125’463,2,2,20,1,0.575
+numerals,separator,long,7’849’125’463,2,2,20,2,1.15
+numerals,separator,long,7’849’125’463,2,2,20,3,1.4375
+numerals,separator,long,536'287'419,2,2,20,1,0.5740740740740741
+numerals,separator,long,536'287'419,2,2,20,2,1.0333333333333334
+numerals,separator,long,536'287'419,2,2,20,3,1.7222222222222223
+numerals,no separator,long,938426157,2,2,20,1,0.5246913580246914
+numerals,no separator,long,938426157,2,2,20,2,0.9444444444444444
+numerals,no separator,long,938426157,2,2,20,3,1.574074074074074
+numerals,no separator,short,3127,2,2,20,1,0.4861111111111111
+numerals,no separator,short,3127,2,2,20,2,0.9722222222222222
+numerals,no separator,short,3127,2,2,20,3,0.9722222222222222
+numerals,separator,long,43'829'516,2,2,20,1,0.5729166666666666
+numerals,separator,long,43'829'516,2,2,20,2,1.1458333333333333
+numerals,separator,long,43'829'516,2,2,20,3,1.5277777777777777
+numerals,no separator,short,3748,2,2,20,1,0.4513888888888889
+numerals,no separator,short,3748,2,2,20,2,0.9027777777777778
+numerals,no separator,short,3748,2,2,20,3,0.9027777777777778
+numerals,no separator,short,8597,2,2,20,1,0.5208333333333334
+numerals,no separator,short,8597,2,2,20,2,1.0416666666666667
+numerals,no separator,short,8597,2,2,20,3,1.0416666666666667
+numerals,separator,long,327'569'184,2,2,20,1,0.5432098765432098
+numerals,separator,long,327'569'184,2,2,20,2,0.9777777777777779
+numerals,separator,long,327'569'184,2,2,20,3,1.6296296296296295
+numerals,no separator,long,24739165,2,2,20,1,0.5486111111111112
+numerals,no separator,long,24739165,2,2,20,2,1.0972222222222223
+numerals,no separator,long,24739165,2,2,20,3,1.4629629629629628
+numerals,no separator,short,6925,2,2,20,1,0.4513888888888889
+numerals,no separator,short,6925,2,2,20,2,0.9027777777777778
+numerals,no separator,short,6925,2,2,20,3,0.9027777777777778
+numerals,separator,long,23'914'856'297,2,2,20,1,0.6161616161616161
+numerals,separator,long,23'914'856'297,2,2,20,2,1.1296296296296295
+numerals,separator,long,23'914'856'297,2,2,20,3,1.6944444444444444
+numerals,separator,short,2'391,2,2,20,1,0.4375
+numerals,separator,short,2'391,2,2,20,2,0.875
+numerals,separator,short,2'391,2,2,20,3,0.875
+numerals,no separator,long,624731958,2,2,20,1,0.595679012345679
+numerals,no separator,long,624731958,2,2,20,2,1.0722222222222222
+numerals,no separator,long,624731958,2,2,20,3,1.787037037037037
+numerals,separator,short,6'578,2,2,20,1,0.5902777777777778
+numerals,separator,short,6'578,2,2,20,2,1.1805555555555556
+numerals,separator,short,6'578,2,2,20,3,1.1805555555555556
+numerals,no separator,long,16259874317,2,2,20,1,0.5454545454545454
+numerals,no separator,long,16259874317,2,2,20,2,1.0
+numerals,no separator,long,16259874317,2,2,20,3,1.5
+numerals,separator,short,1'549,2,2,20,1,0.4930555555555556
+numerals,separator,short,1'549,2,2,20,2,0.9861111111111112
+numerals,separator,short,1'549,2,2,20,3,0.9861111111111112
+numerals,no separator,short,7524,2,2,20,1,0.4236111111111111
+numerals,no separator,short,7524,2,2,20,2,0.8472222222222222
+numerals,no separator,short,7524,2,2,20,3,0.8472222222222222
+numerals,separator,short,6'814,2,2,20,1,0.5416666666666666
+numerals,separator,short,6'814,2,2,20,2,1.0833333333333333
+numerals,separator,short,6'814,2,2,20,3,1.0833333333333333
+numerals,separator,long,97'483'261,2,2,20,1,0.5694444444444444
+numerals,separator,long,97'483'261,2,2,20,2,1.1388888888888888
+numerals,separator,long,97'483'261,2,2,20,3,1.5185185185185184
+numerals,separator,short,5'482,2,2,20,1,0.5347222222222222
+numerals,separator,short,5'482,2,2,20,2,1.0694444444444444
+numerals,separator,short,5'482,2,2,20,3,1.0694444444444444
+numerals,no separator,short,1293,2,2,20,1,0.4791666666666667
+numerals,no separator,short,1293,2,2,20,2,0.9583333333333334
+numerals,no separator,short,1293,2,2,20,3,0.9583333333333334
+numerals,separator,short,3'165,2,2,20,1,0.5555555555555556
+numerals,separator,short,3'165,2,2,20,2,1.1111111111111112
+numerals,separator,short,3'165,2,2,20,3,1.1111111111111112
+numerals,no separator,short,2638,2,2,20,1,0.4236111111111111
+numerals,no separator,short,2638,2,2,20,2,0.8472222222222222
+numerals,no separator,short,2638,2,2,20,3,0.8472222222222222
+numerals,no separator,short,1362,2,2,20,1,0.4444444444444444
+numerals,no separator,short,1362,2,2,20,2,0.8888888888888888
+numerals,no separator,short,1362,2,2,20,3,0.8888888888888888
+numerals,no separator,long,97654328164,2,2,20,1,0.601010101010101
+numerals,no separator,long,97654328164,2,2,20,2,1.1018518518518519
+numerals,no separator,long,97654328164,2,2,20,3,1.6527777777777777
+numerals,separator,short,8'743,2,2,20,1,0.5694444444444444
+numerals,separator,short,8'743,2,2,20,2,1.1388888888888888
+numerals,separator,short,8'743,2,2,20,3,1.1388888888888888
+numerals,separator,short,3’618,2,2,20,1,0.5069444444444444
+numerals,separator,short,3’618,2,2,20,2,1.0138888888888888
+numerals,separator,short,3’618,2,2,20,3,1.0138888888888888
+numerals,no separator,long,76951238,2,2,20,1,0.5694444444444444
+numerals,no separator,long,76951238,2,2,20,2,1.1388888888888888
+numerals,no separator,long,76951238,2,2,20,3,1.5185185185185184
+words,word,short,unir,3,2,25,1,0.3055555555555556
+words,word,short,unir,3,2,25,2,0.6111111111111112
+words,word,short,unir,3,2,25,3,0.6111111111111112
+words,word,long,fréquemment,3,2,25,1,0.16666666666666666
+words,word,long,fréquemment,3,2,25,2,0.3055555555555556
+words,word,long,fréquemment,3,2,25,3,0.4583333333333333
+words,word,long,limonade,3,2,25,1,0.2361111111111111
+words,word,long,limonade,3,2,25,2,0.4722222222222222
+words,word,long,limonade,3,2,25,3,0.6296296296296295
+words,word,long,franchir,3,2,25,1,0.21180555555555555
+words,word,long,franchir,3,2,25,2,0.4236111111111111
+words,word,long,franchir,3,2,25,3,0.5648148148148148
+words,word,long,carrelage,3,2,25,1,0.19135802469135801
+words,word,long,carrelage,3,2,25,2,0.34444444444444444
+words,word,long,carrelage,3,2,25,3,0.574074074074074
+words,word,long,participer,3,2,25,1,0.18333333333333335
+words,word,long,participer,3,2,25,2,0.3666666666666667
+words,word,long,participer,3,2,25,3,0.4583333333333333
+words,word,short,saga,3,2,25,1,0.3263888888888889
+words,word,short,saga,3,2,25,2,0.6527777777777778
+words,word,short,saga,3,2,25,3,0.6527777777777778
+words,word,short,aula,3,2,25,1,0.3263888888888889
+words,word,short,aula,3,2,25,2,0.6527777777777778
+words,word,short,aula,3,2,25,3,0.6527777777777778
+words,word,short,écho,3,2,25,1,0.2708333333333333
+words,word,short,écho,3,2,25,2,0.5416666666666666
+words,word,short,écho,3,2,25,3,0.5416666666666666
+words,word,long,caoutchouc,3,2,25,1,0.20277777777777778
+words,word,long,caoutchouc,3,2,25,2,0.40555555555555556
+words,word,long,caoutchouc,3,2,25,3,0.5069444444444444
+words,word,short,iris,3,2,25,1,0.2708333333333333
+words,word,short,iris,3,2,25,2,0.5416666666666666
+words,word,short,iris,3,2,25,3,0.5416666666666666
+words,word,short,user,3,2,25,1,0.2708333333333333
+words,word,short,user,3,2,25,2,0.5416666666666666
+words,word,short,user,3,2,25,3,0.5416666666666666
+words,word,long,impatient,3,2,25,1,0.19753086419753085
+words,word,long,impatient,3,2,25,2,0.35555555555555557
+words,word,long,impatient,3,2,25,3,0.5925925925925926
+words,word,long,boulangerie,3,2,25,1,0.1818181818181818
+words,word,long,boulangerie,3,2,25,2,0.3333333333333333
+words,word,long,boulangerie,3,2,25,3,0.5
+words,word,short,amer,3,2,25,1,0.3472222222222222
+words,word,short,amer,3,2,25,2,0.6944444444444444
+words,word,short,amer,3,2,25,3,0.6944444444444444
+words,word,long,baptiser,3,2,25,1,0.2152777777777778
+words,word,long,baptiser,3,2,25,2,0.4305555555555556
+words,word,long,baptiser,3,2,25,3,0.574074074074074
+words,word,short,fuir,3,2,25,1,0.25
+words,word,short,fuir,3,2,25,2,0.5
+words,word,short,fuir,3,2,25,3,0.5
+words,word,short,très,3,2,25,1,0.2708333333333333
+words,word,short,très,3,2,25,2,0.5416666666666666
+words,word,short,très,3,2,25,3,0.5416666666666666
+words,word,short,déjà,3,2,25,1,0.2638888888888889
+words,word,short,déjà,3,2,25,2,0.5277777777777778
+words,word,short,déjà,3,2,25,3,0.5277777777777778
+words,word,short,brut,3,2,25,1,0.2569444444444444
+words,word,short,brut,3,2,25,2,0.5138888888888888
+words,word,short,brut,3,2,25,3,0.5138888888888888
+words,word,long,astucieux,3,2,25,1,0.2037037037037037
+words,word,long,astucieux,3,2,25,2,0.3666666666666667
+words,word,long,astucieux,3,2,25,3,0.6111111111111112
+words,word,long,dorénavant,3,2,25,1,0.20555555555555557
+words,word,long,dorénavant,3,2,25,2,0.41111111111111115
+words,word,long,dorénavant,3,2,25,3,0.5138888888888888
+words,word,short,être,3,2,25,1,0.2708333333333333
+words,word,short,être,3,2,25,2,0.5416666666666666
+words,word,short,être,3,2,25,3,0.5416666666666666
+words,word,long,questionner,3,2,25,1,0.16414141414141414
+words,word,long,questionner,3,2,25,2,0.30092592592592593
+words,word,long,questionner,3,2,25,3,0.4513888888888889
+words,pseudoword,long,carriloge,3,2,25,1,0.22839506172839505
+words,pseudoword,long,carriloge,3,2,25,2,0.41111111111111115
+words,pseudoword,long,carriloge,3,2,25,3,0.6851851851851851
+words,pseudoword,long,quimmévrant,3,2,25,1,0.2727272727272727
+words,pseudoword,long,quimmévrant,3,2,25,2,0.5
+words,pseudoword,long,quimmévrant,3,2,25,3,0.75
+words,pseudoword,long,birtajicer,3,2,25,1,0.29444444444444445
+words,pseudoword,long,birtajicer,3,2,25,2,0.5888888888888889
+words,pseudoword,long,birtajicer,3,2,25,3,0.7361111111111112
+words,pseudoword,short,zago,3,2,25,1,0.3194444444444444
+words,pseudoword,short,zago,3,2,25,2,0.6388888888888888
+words,pseudoword,short,zago,3,2,25,3,0.6388888888888888
+words,pseudoword,long,pondaser,3,2,25,1,0.2673611111111111
+words,pseudoword,long,pondaser,3,2,25,2,0.5347222222222222
+words,pseudoword,long,pondaser,3,2,25,3,0.7129629629629629
+words,pseudoword,short,ujar,3,2,25,1,0.3055555555555556
+words,pseudoword,short,ujar,3,2,25,2,0.6111111111111112
+words,pseudoword,short,ujar,3,2,25,3,0.6111111111111112
+words,pseudoword,long,frinchar,3,2,25,1,0.2708333333333333
+words,pseudoword,long,frinchar,3,2,25,2,0.5416666666666666
+words,pseudoword,long,frinchar,3,2,25,3,0.7222222222222222
+words,pseudoword,short,fabu,3,2,25,1,0.2916666666666667
+words,pseudoword,short,fabu,3,2,25,2,0.5833333333333334
+words,pseudoword,short,fabu,3,2,25,3,0.5833333333333334
+words,pseudoword,long,daurinfarue,3,2,25,1,0.28787878787878785
+words,pseudoword,long,daurinfarue,3,2,25,2,0.5277777777777778
+words,pseudoword,long,daurinfarue,3,2,25,3,0.7916666666666666
+words,pseudoword,short,isan,3,2,25,1,0.2777777777777778
+words,pseudoword,short,isan,3,2,25,2,0.5555555555555556
+words,pseudoword,short,isan,3,2,25,3,0.5555555555555556
+words,pseudoword,short,oufé,3,2,25,1,0.3333333333333333
+words,pseudoword,short,oufé,3,2,25,2,0.6666666666666666
+words,pseudoword,short,oufé,3,2,25,3,0.6666666666666666
+words,pseudoword,short,stau,3,2,25,1,0.2777777777777778
+words,pseudoword,short,stau,3,2,25,2,0.5555555555555556
+words,pseudoword,short,stau,3,2,25,3,0.5555555555555556
+words,pseudoword,long,ostéciant,3,2,25,1,0.24074074074074073
+words,pseudoword,long,ostéciant,3,2,25,2,0.43333333333333335
+words,pseudoword,long,ostéciant,3,2,25,3,0.7222222222222222
+words,pseudoword,short,udre,3,2,25,1,0.3402777777777778
+words,pseudoword,short,udre,3,2,25,2,0.6805555555555556
+words,pseudoword,short,udre,3,2,25,3,0.6805555555555556
+words,pseudoword,short,inor,3,2,25,1,0.2777777777777778
+words,pseudoword,short,inor,3,2,25,2,0.5555555555555556
+words,pseudoword,short,inor,3,2,25,3,0.5555555555555556
+words,pseudoword,short,iqué,3,2,25,1,0.375
+words,pseudoword,short,iqué,3,2,25,2,0.75
+words,pseudoword,short,iqué,3,2,25,3,0.75
+words,pseudoword,short,muar,3,2,25,1,0.3472222222222222
+words,pseudoword,short,muar,3,2,25,2,0.6944444444444444
+words,pseudoword,short,muar,3,2,25,3,0.6944444444444444
+words,pseudoword,long,tulanévont,3,2,25,1,0.2888888888888889
+words,pseudoword,long,tulanévont,3,2,25,2,0.5777777777777778
+words,pseudoword,long,tulanévont,3,2,25,3,0.7222222222222222
+words,pseudoword,long,pouitcheau,3,2,25,1,0.25555555555555554
+words,pseudoword,long,pouitcheau,3,2,25,2,0.5111111111111111
+words,pseudoword,long,pouitcheau,3,2,25,3,0.6388888888888888
+words,pseudoword,long,outigieux,3,2,25,1,0.20987654320987653
+words,pseudoword,long,outigieux,3,2,25,2,0.37777777777777777
+words,pseudoword,long,outigieux,3,2,25,3,0.6296296296296295
+words,pseudoword,short,érul,3,2,25,1,0.3263888888888889
+words,pseudoword,short,érul,3,2,25,2,0.6527777777777778
+words,pseudoword,short,érul,3,2,25,3,0.6527777777777778
+words,pseudoword,short,spac,3,2,25,1,0.2777777777777778
+words,pseudoword,short,spac,3,2,25,2,0.5555555555555556
+words,pseudoword,short,spac,3,2,25,3,0.5555555555555556
+words,pseudoword,long,lomanube,3,2,25,1,0.3125
+words,pseudoword,long,lomanube,3,2,25,2,0.625
+words,pseudoword,long,lomanube,3,2,25,3,0.8333333333333334
+words,pseudoword,long,pannesquier,3,2,25,1,0.27525252525252525
+words,pseudoword,long,pannesquier,3,2,25,2,0.5046296296296297
+words,pseudoword,long,pannesquier,3,2,25,3,0.7569444444444444
+numerals,separator,short,2’497,3,2,25,1,0.4236111111111111
+numerals,separator,short,2’497,3,2,25,2,0.8472222222222222
+numerals,separator,short,2’497,3,2,25,3,0.8472222222222222
+numerals,separator,short,4'976,3,2,25,1,0.4652777777777778
+numerals,separator,short,4'976,3,2,25,2,0.9305555555555556
+numerals,separator,short,4'976,3,2,25,3,0.9305555555555556
+numerals,separator,long,857'491'326,3,2,25,1,0.5030864197530864
+numerals,separator,long,857'491'326,3,2,25,2,0.9055555555555556
+numerals,separator,long,857'491'326,3,2,25,3,1.5092592592592593
+numerals,separator,long,2'137'954’867,3,2,25,1,0.5138888888888888
+numerals,separator,long,2'137'954’867,3,2,25,2,1.0277777777777777
+numerals,separator,long,2'137'954’867,3,2,25,3,1.2847222222222223
+numerals,no separator,short,6124,3,2,25,1,0.3958333333333333
+numerals,no separator,short,6124,3,2,25,2,0.7916666666666666
+numerals,no separator,short,6124,3,2,25,3,0.7916666666666666
+numerals,separator,short,7'849,3,2,25,1,0.4583333333333333
+numerals,separator,short,7'849,3,2,25,2,0.9166666666666666
+numerals,separator,short,7'849,3,2,25,3,0.9166666666666666
+numerals,separator,long,19'582'743,3,2,25,1,0.4583333333333333
+numerals,separator,long,19'582'743,3,2,25,2,0.9166666666666666
+numerals,separator,long,19'582'743,3,2,25,3,1.2222222222222223
+numerals,separator,long,39'681'742'538,3,2,25,1,0.5151515151515151
+numerals,separator,long,39'681'742'538,3,2,25,2,0.9444444444444444
+numerals,separator,long,39'681'742'538,3,2,25,3,1.4166666666666667
+numerals,no separator,long,8627514359,3,2,25,1,0.4527777777777778
+numerals,no separator,long,8627514359,3,2,25,2,0.9055555555555556
+numerals,no separator,long,8627514359,3,2,25,3,1.1319444444444444
+numerals,no separator,long,4863167295,3,2,25,1,0.34444444444444444
+numerals,no separator,long,4863167295,3,2,25,2,0.6888888888888889
+numerals,no separator,long,4863167295,3,2,25,3,0.8611111111111112
+numerals,separator,short,9'736,3,2,25,1,0.4513888888888889
+numerals,separator,short,9'736,3,2,25,2,0.9027777777777778
+numerals,separator,short,9'736,3,2,25,3,0.9027777777777778
+numerals,separator,long,6'178'249’358,3,2,25,1,0.5027777777777778
+numerals,separator,long,6'178'249’358,3,2,25,2,1.0055555555555555
+numerals,separator,long,6'178'249’358,3,2,25,3,1.2569444444444444
+numerals,no separator,long,37862951462,3,2,25,1,0.40404040404040403
+numerals,no separator,long,37862951462,3,2,25,2,0.7407407407407408
+numerals,no separator,long,37862951462,3,2,25,3,1.1111111111111112
+numerals,separator,long,82'745'961'354,3,2,25,1,0.5025252525252525
+numerals,separator,long,82'745'961'354,3,2,25,2,0.9212962962962963
+numerals,separator,long,82'745'961'354,3,2,25,3,1.3819444444444444
+numerals,no separator,short,9351,3,2,25,1,0.4097222222222222
+numerals,no separator,short,9351,3,2,25,2,0.8194444444444444
+numerals,no separator,short,9351,3,2,25,3,0.8194444444444444
+numerals,no separator,long,175928346,3,2,25,1,0.3950617283950617
+numerals,no separator,long,175928346,3,2,25,2,0.7111111111111111
+numerals,no separator,long,175928346,3,2,25,3,1.1851851851851851
+numerals,no separator,short,4579,3,2,25,1,0.4097222222222222
+numerals,no separator,short,4579,3,2,25,2,0.8194444444444444
+numerals,no separator,short,4579,3,2,25,3,0.8194444444444444
+numerals,no separator,long,57468391,3,2,25,1,0.3576388888888889
+numerals,no separator,long,57468391,3,2,25,2,0.7152777777777778
+numerals,no separator,long,57468391,3,2,25,3,0.9537037037037037
+numerals,no separator,long,3158963472,3,2,25,1,0.3805555555555556
+numerals,no separator,long,3158963472,3,2,25,2,0.7611111111111112
+numerals,no separator,long,3158963472,3,2,25,3,0.9513888888888888
+numerals,no separator,short,5862,3,2,25,1,0.4097222222222222
+numerals,no separator,short,5862,3,2,25,2,0.8194444444444444
+numerals,no separator,short,5862,3,2,25,3,0.8194444444444444
+numerals,separator,long,7’849’125’463,3,2,25,1,0.49166666666666664
+numerals,separator,long,7’849’125’463,3,2,25,2,0.9833333333333333
+numerals,separator,long,7’849’125’463,3,2,25,3,1.2291666666666667
+numerals,separator,long,536'287'419,3,2,25,1,0.48765432098765427
+numerals,separator,long,536'287'419,3,2,25,2,0.8777777777777778
+numerals,separator,long,536'287'419,3,2,25,3,1.4629629629629628
+numerals,no separator,long,938426157,3,2,25,1,0.345679012345679
+numerals,no separator,long,938426157,3,2,25,2,0.6222222222222222
+numerals,no separator,long,938426157,3,2,25,3,1.037037037037037
+numerals,no separator,short,3127,3,2,25,1,0.4097222222222222
+numerals,no separator,short,3127,3,2,25,2,0.8194444444444444
+numerals,no separator,short,3127,3,2,25,3,0.8194444444444444
+numerals,separator,long,43'829'516,3,2,25,1,0.4826388888888889
+numerals,separator,long,43'829'516,3,2,25,2,0.9652777777777778
+numerals,separator,long,43'829'516,3,2,25,3,1.2870370370370372
+numerals,no separator,short,3748,3,2,25,1,0.3680555555555556
+numerals,no separator,short,3748,3,2,25,2,0.7361111111111112
+numerals,no separator,short,3748,3,2,25,3,0.7361111111111112
+numerals,no separator,short,8597,3,2,25,1,0.4652777777777778
+numerals,no separator,short,8597,3,2,25,2,0.9305555555555556
+numerals,no separator,short,8597,3,2,25,3,0.9305555555555556
+numerals,separator,long,327'569'184,3,2,25,1,0.46913580246913583
+numerals,separator,long,327'569'184,3,2,25,2,0.8444444444444444
+numerals,separator,long,327'569'184,3,2,25,3,1.4074074074074074
+numerals,no separator,long,24739165,3,2,25,1,0.4097222222222222
+numerals,no separator,long,24739165,3,2,25,2,0.8194444444444444
+numerals,no separator,long,24739165,3,2,25,3,1.0925925925925926
+numerals,no separator,short,6925,3,2,25,1,0.3888888888888889
+numerals,no separator,short,6925,3,2,25,2,0.7777777777777778
+numerals,no separator,short,6925,3,2,25,3,0.7777777777777778
+numerals,separator,long,23'914'856'297,3,2,25,1,0.5277777777777778
+numerals,separator,long,23'914'856'297,3,2,25,2,0.9675925925925927
+numerals,separator,long,23'914'856'297,3,2,25,3,1.4513888888888888
+numerals,separator,short,2'391,3,2,25,1,0.3958333333333333
+numerals,separator,short,2'391,3,2,25,2,0.7916666666666666
+numerals,separator,short,2'391,3,2,25,3,0.7916666666666666
+numerals,no separator,long,624731958,3,2,25,1,0.41358024691358025
+numerals,no separator,long,624731958,3,2,25,2,0.7444444444444445
+numerals,no separator,long,624731958,3,2,25,3,1.2407407407407407
+numerals,separator,short,6'578,3,2,25,1,0.4861111111111111
+numerals,separator,short,6'578,3,2,25,2,0.9722222222222222
+numerals,separator,short,6'578,3,2,25,3,0.9722222222222222
+numerals,no separator,long,16259874317,3,2,25,1,0.3914141414141414
+numerals,no separator,long,16259874317,3,2,25,2,0.7175925925925926
+numerals,no separator,long,16259874317,3,2,25,3,1.0763888888888888
+numerals,separator,short,1'549,3,2,25,1,0.4305555555555556
+numerals,separator,short,1'549,3,2,25,2,0.8611111111111112
+numerals,separator,short,1'549,3,2,25,3,0.8611111111111112
+numerals,no separator,short,7524,3,2,25,1,0.3680555555555556
+numerals,no separator,short,7524,3,2,25,2,0.7361111111111112
+numerals,no separator,short,7524,3,2,25,3,0.7361111111111112
+numerals,separator,short,6'814,3,2,25,1,0.4375
+numerals,separator,short,6'814,3,2,25,2,0.875
+numerals,separator,short,6'814,3,2,25,3,0.875
+numerals,separator,long,97'483'261,3,2,25,1,0.4583333333333333
+numerals,separator,long,97'483'261,3,2,25,2,0.9166666666666666
+numerals,separator,long,97'483'261,3,2,25,3,1.2222222222222223
+numerals,separator,short,5'482,3,2,25,1,0.4583333333333333
+numerals,separator,short,5'482,3,2,25,2,0.9166666666666666
+numerals,separator,short,5'482,3,2,25,3,0.9166666666666666
+numerals,no separator,short,1293,3,2,25,1,0.4166666666666667
+numerals,no separator,short,1293,3,2,25,2,0.8333333333333334
+numerals,no separator,short,1293,3,2,25,3,0.8333333333333334
+numerals,separator,short,3'165,3,2,25,1,0.4861111111111111
+numerals,separator,short,3'165,3,2,25,2,0.9722222222222222
+numerals,separator,short,3'165,3,2,25,3,0.9722222222222222
+numerals,no separator,short,2638,3,2,25,1,0.3680555555555556
+numerals,no separator,short,2638,3,2,25,2,0.7361111111111112
+numerals,no separator,short,2638,3,2,25,3,0.7361111111111112
+numerals,no separator,short,1362,3,2,25,1,0.3611111111111111
+numerals,no separator,short,1362,3,2,25,2,0.7222222222222222
+numerals,no separator,short,1362,3,2,25,3,0.7222222222222222
+numerals,no separator,long,97654328164,3,2,25,1,0.4292929292929293
+numerals,no separator,long,97654328164,3,2,25,2,0.787037037037037
+numerals,no separator,long,97654328164,3,2,25,3,1.1805555555555556
+numerals,separator,short,8'743,3,2,25,1,0.5138888888888888
+numerals,separator,short,8'743,3,2,25,2,1.0277777777777777
+numerals,separator,short,8'743,3,2,25,3,1.0277777777777777
+numerals,separator,short,3’618,3,2,25,1,0.4027777777777778
+numerals,separator,short,3’618,3,2,25,2,0.8055555555555556
+numerals,separator,short,3’618,3,2,25,3,0.8055555555555556
+numerals,no separator,long,76951238,3,2,25,1,0.40625
+numerals,no separator,long,76951238,3,2,25,2,0.8125
+numerals,no separator,long,76951238,3,2,25,3,1.0833333333333333
+words,word,short,unir,4,3,15,1,0.1736111111111111
+words,word,short,unir,4,3,15,2,0.3472222222222222
+words,word,short,unir,4,3,15,3,0.3472222222222222
+words,word,long,fréquemment,4,3,15,1,0.03787878787878788
+words,word,long,fréquemment,4,3,15,2,0.06944444444444445
+words,word,long,fréquemment,4,3,15,3,0.10416666666666667
+words,word,long,limonade,4,3,15,1,0.07291666666666667
+words,word,long,limonade,4,3,15,2,0.14583333333333334
+words,word,long,limonade,4,3,15,3,0.19444444444444445
+words,word,long,franchir,4,3,15,1,0.07291666666666667
+words,word,long,franchir,4,3,15,2,0.14583333333333334
+words,word,long,franchir,4,3,15,3,0.19444444444444445
+words,word,long,carrelage,4,3,15,1,0.06481481481481481
+words,word,long,carrelage,4,3,15,2,0.11666666666666667
+words,word,long,carrelage,4,3,15,3,0.19444444444444445
+words,word,long,participer,4,3,15,1,0.05
+words,word,long,participer,4,3,15,2,0.1
+words,word,long,participer,4,3,15,3,0.125
+words,word,short,saga,4,3,15,1,0.18055555555555555
+words,word,short,saga,4,3,15,2,0.3611111111111111
+words,word,short,saga,4,3,15,3,0.3611111111111111
+words,word,short,aula,4,3,15,1,0.18055555555555555
+words,word,short,aula,4,3,15,2,0.3611111111111111
+words,word,short,aula,4,3,15,3,0.3611111111111111
+words,word,short,écho,4,3,15,1,0.1388888888888889
+words,word,short,écho,4,3,15,2,0.2777777777777778
+words,word,short,écho,4,3,15,3,0.2777777777777778
+words,word,long,caoutchouc,4,3,15,1,0.052777777777777785
+words,word,long,caoutchouc,4,3,15,2,0.10555555555555557
+words,word,long,caoutchouc,4,3,15,3,0.13194444444444445
+words,word,short,iris,4,3,15,1,0.19444444444444445
+words,word,short,iris,4,3,15,2,0.3888888888888889
+words,word,short,iris,4,3,15,3,0.3888888888888889
+words,word,short,user,4,3,15,1,0.18055555555555555
+words,word,short,user,4,3,15,2,0.3611111111111111
+words,word,short,user,4,3,15,3,0.3611111111111111
+words,word,long,impatient,4,3,15,1,0.06790123456790123
+words,word,long,impatient,4,3,15,2,0.12222222222222223
+words,word,long,impatient,4,3,15,3,0.2037037037037037
+words,word,long,boulangerie,4,3,15,1,0.03282828282828283
+words,word,long,boulangerie,4,3,15,2,0.06018518518518518
+words,word,long,boulangerie,4,3,15,3,0.09027777777777778
+words,word,short,amer,4,3,15,1,0.10416666666666667
+words,word,short,amer,4,3,15,2,0.20833333333333334
+words,word,short,amer,4,3,15,3,0.20833333333333334
+words,word,long,baptiser,4,3,15,1,0.09027777777777778
+words,word,long,baptiser,4,3,15,2,0.18055555555555555
+words,word,long,baptiser,4,3,15,3,0.24074074074074073
+words,word,short,fuir,4,3,15,1,0.1388888888888889
+words,word,short,fuir,4,3,15,2,0.2777777777777778
+words,word,short,fuir,4,3,15,3,0.2777777777777778
+words,word,short,très,4,3,15,1,0.14583333333333334
+words,word,short,très,4,3,15,2,0.2916666666666667
+words,word,short,très,4,3,15,3,0.2916666666666667
+words,word,short,déjà,4,3,15,1,0.1527777777777778
+words,word,short,déjà,4,3,15,2,0.3055555555555556
+words,word,short,déjà,4,3,15,3,0.3055555555555556
+words,word,short,brut,4,3,15,1,0.11805555555555555
+words,word,short,brut,4,3,15,2,0.2361111111111111
+words,word,short,brut,4,3,15,3,0.2361111111111111
+words,word,long,astucieux,4,3,15,1,0.07098765432098765
+words,word,long,astucieux,4,3,15,2,0.1277777777777778
+words,word,long,astucieux,4,3,15,3,0.21296296296296294
+words,word,long,dorénavant,4,3,15,1,0.027777777777777776
+words,word,long,dorénavant,4,3,15,2,0.05555555555555555
+words,word,long,dorénavant,4,3,15,3,0.06944444444444445
+words,word,short,être,4,3,15,1,0.1736111111111111
+words,word,short,être,4,3,15,2,0.3472222222222222
+words,word,short,être,4,3,15,3,0.3472222222222222
+words,word,long,questionner,4,3,15,1,0.03787878787878788
+words,word,long,questionner,4,3,15,2,0.06944444444444445
+words,word,long,questionner,4,3,15,3,0.10416666666666667
+words,pseudoword,long,carriloge,4,3,15,1,0.09876543209876543
+words,pseudoword,long,carriloge,4,3,15,2,0.17777777777777778
+words,pseudoword,long,carriloge,4,3,15,3,0.2962962962962963
+words,pseudoword,long,quimmévrant,4,3,15,1,0.0606060606060606
+words,pseudoword,long,quimmévrant,4,3,15,2,0.1111111111111111
+words,pseudoword,long,quimmévrant,4,3,15,3,0.16666666666666666
+words,pseudoword,long,birtajicer,4,3,15,1,0.1111111111111111
+words,pseudoword,long,birtajicer,4,3,15,2,0.2222222222222222
+words,pseudoword,long,birtajicer,4,3,15,3,0.2777777777777778
+words,pseudoword,short,zago,4,3,15,1,0.19444444444444445
+words,pseudoword,short,zago,4,3,15,2,0.3888888888888889
+words,pseudoword,short,zago,4,3,15,3,0.3888888888888889
+words,pseudoword,long,pondaser,4,3,15,1,0.10069444444444445
+words,pseudoword,long,pondaser,4,3,15,2,0.2013888888888889
+words,pseudoword,long,pondaser,4,3,15,3,0.2685185185185185
+words,pseudoword,short,ujar,4,3,15,1,0.16666666666666666
+words,pseudoword,short,ujar,4,3,15,2,0.3333333333333333
+words,pseudoword,short,ujar,4,3,15,3,0.3333333333333333
+words,pseudoword,long,frinchar,4,3,15,1,0.1111111111111111
+words,pseudoword,long,frinchar,4,3,15,2,0.2222222222222222
+words,pseudoword,long,frinchar,4,3,15,3,0.2962962962962963
+words,pseudoword,short,fabu,4,3,15,1,0.1875
+words,pseudoword,short,fabu,4,3,15,2,0.375
+words,pseudoword,short,fabu,4,3,15,3,0.375
+words,pseudoword,long,daurinfarue,4,3,15,1,0.11616161616161616
+words,pseudoword,long,daurinfarue,4,3,15,2,0.21296296296296294
+words,pseudoword,long,daurinfarue,4,3,15,3,0.3194444444444444
+words,pseudoword,short,isan,4,3,15,1,0.1597222222222222
+words,pseudoword,short,isan,4,3,15,2,0.3194444444444444
+words,pseudoword,short,isan,4,3,15,3,0.3194444444444444
+words,pseudoword,short,oufé,4,3,15,1,0.1875
+words,pseudoword,short,oufé,4,3,15,2,0.375
+words,pseudoword,short,oufé,4,3,15,3,0.375
+words,pseudoword,short,stau,4,3,15,1,0.22916666666666666
+words,pseudoword,short,stau,4,3,15,2,0.4583333333333333
+words,pseudoword,short,stau,4,3,15,3,0.4583333333333333
+words,pseudoword,long,ostéciant,4,3,15,1,0.1111111111111111
+words,pseudoword,long,ostéciant,4,3,15,2,0.2
+words,pseudoword,long,ostéciant,4,3,15,3,0.3333333333333333
+words,pseudoword,short,udre,4,3,15,1,0.1597222222222222
+words,pseudoword,short,udre,4,3,15,2,0.3194444444444444
+words,pseudoword,short,udre,4,3,15,3,0.3194444444444444
+words,pseudoword,short,inor,4,3,15,1,0.1875
+words,pseudoword,short,inor,4,3,15,2,0.375
+words,pseudoword,short,inor,4,3,15,3,0.375
+words,pseudoword,short,iqué,4,3,15,1,0.14583333333333334
+words,pseudoword,short,iqué,4,3,15,2,0.2916666666666667
+words,pseudoword,short,iqué,4,3,15,3,0.2916666666666667
+words,pseudoword,short,muar,4,3,15,1,0.14583333333333334
+words,pseudoword,short,muar,4,3,15,2,0.2916666666666667
+words,pseudoword,short,muar,4,3,15,3,0.2916666666666667
+words,pseudoword,long,tulanévont,4,3,15,1,0.1
+words,pseudoword,long,tulanévont,4,3,15,2,0.2
+words,pseudoword,long,tulanévont,4,3,15,3,0.25
+words,pseudoword,long,pouitcheau,4,3,15,1,0.10833333333333334
+words,pseudoword,long,pouitcheau,4,3,15,2,0.21666666666666667
+words,pseudoword,long,pouitcheau,4,3,15,3,0.2708333333333333
+words,pseudoword,long,outigieux,4,3,15,1,0.0617283950617284
+words,pseudoword,long,outigieux,4,3,15,2,0.1111111111111111
+words,pseudoword,long,outigieux,4,3,15,3,0.18518518518518517
+words,pseudoword,short,érul,4,3,15,1,0.1527777777777778
+words,pseudoword,short,érul,4,3,15,2,0.3055555555555556
+words,pseudoword,short,érul,4,3,15,3,0.3055555555555556
+words,pseudoword,short,spac,4,3,15,1,0.1597222222222222
+words,pseudoword,short,spac,4,3,15,2,0.3194444444444444
+words,pseudoword,short,spac,4,3,15,3,0.3194444444444444
+words,pseudoword,long,lomanube,4,3,15,1,0.13541666666666666
+words,pseudoword,long,lomanube,4,3,15,2,0.2708333333333333
+words,pseudoword,long,lomanube,4,3,15,3,0.3611111111111111
+words,pseudoword,long,pannesquier,4,3,15,1,0.06818181818181818
+words,pseudoword,long,pannesquier,4,3,15,2,0.125
+words,pseudoword,long,pannesquier,4,3,15,3,0.1875
+numerals,separator,short,2’497,4,3,15,1,0.3194444444444444
+numerals,separator,short,2’497,4,3,15,2,0.6388888888888888
+numerals,separator,short,2’497,4,3,15,3,0.6388888888888888
+numerals,separator,short,4'976,4,3,15,1,0.3611111111111111
+numerals,separator,short,4'976,4,3,15,2,0.7222222222222222
+numerals,separator,short,4'976,4,3,15,3,0.7222222222222222
+numerals,separator,long,857'491'326,4,3,15,1,0.32407407407407407
+numerals,separator,long,857'491'326,4,3,15,2,0.5833333333333334
+numerals,separator,long,857'491'326,4,3,15,3,0.9722222222222222
+numerals,separator,long,2'137'954’867,4,3,15,1,0.30000000000000004
+numerals,separator,long,2'137'954’867,4,3,15,2,0.6000000000000001
+numerals,separator,long,2'137'954’867,4,3,15,3,0.75
+numerals,no separator,short,6124,4,3,15,1,0.3194444444444444
+numerals,no separator,short,6124,4,3,15,2,0.6388888888888888
+numerals,no separator,short,6124,4,3,15,3,0.6388888888888888
+numerals,separator,short,7'849,4,3,15,1,0.3263888888888889
+numerals,separator,short,7'849,4,3,15,2,0.6527777777777778
+numerals,separator,short,7'849,4,3,15,3,0.6527777777777778
+numerals,separator,long,19'582'743,4,3,15,1,0.3819444444444444
+numerals,separator,long,19'582'743,4,3,15,2,0.7638888888888888
+numerals,separator,long,19'582'743,4,3,15,3,1.0185185185185184
+numerals,separator,long,39'681'742'538,4,3,15,1,0.3181818181818182
+numerals,separator,long,39'681'742'538,4,3,15,2,0.5833333333333334
+numerals,separator,long,39'681'742'538,4,3,15,3,0.875
+numerals,no separator,long,8627514359,4,3,15,1,0.4694444444444444
+numerals,no separator,long,8627514359,4,3,15,2,0.9388888888888888
+numerals,no separator,long,8627514359,4,3,15,3,1.1736111111111112
+numerals,no separator,long,4863167295,4,3,15,1,0.4861111111111111
+numerals,no separator,long,4863167295,4,3,15,2,0.9722222222222222
+numerals,no separator,long,4863167295,4,3,15,3,1.2152777777777777
+numerals,separator,short,9'736,4,3,15,1,0.2361111111111111
+numerals,separator,short,9'736,4,3,15,2,0.4722222222222222
+numerals,separator,short,9'736,4,3,15,3,0.4722222222222222
+numerals,separator,long,6'178'249’358,4,3,15,1,0.3416666666666667
+numerals,separator,long,6'178'249’358,4,3,15,2,0.6833333333333333
+numerals,separator,long,6'178'249’358,4,3,15,3,0.8541666666666666
+numerals,no separator,long,37862951462,4,3,15,1,0.51010101010101
+numerals,no separator,long,37862951462,4,3,15,2,0.9351851851851851
+numerals,no separator,long,37862951462,4,3,15,3,1.4027777777777777
+numerals,separator,long,82'745'961'354,4,3,15,1,0.3686868686868687
+numerals,separator,long,82'745'961'354,4,3,15,2,0.6759259259259259
+numerals,separator,long,82'745'961'354,4,3,15,3,1.0138888888888888
+numerals,no separator,short,9351,4,3,15,1,0.2569444444444444
+numerals,no separator,short,9351,4,3,15,2,0.5138888888888888
+numerals,no separator,short,9351,4,3,15,3,0.5138888888888888
+numerals,no separator,long,175928346,4,3,15,1,0.4722222222222222
+numerals,no separator,long,175928346,4,3,15,2,0.8500000000000001
+numerals,no separator,long,175928346,4,3,15,3,1.4166666666666667
+numerals,no separator,short,4579,4,3,15,1,0.3472222222222222
+numerals,no separator,short,4579,4,3,15,2,0.6944444444444444
+numerals,no separator,short,4579,4,3,15,3,0.6944444444444444
+numerals,no separator,long,57468391,4,3,15,1,0.5243055555555556
+numerals,no separator,long,57468391,4,3,15,2,1.0486111111111112
+numerals,no separator,long,57468391,4,3,15,3,1.3981481481481481
+numerals,no separator,long,3158963472,4,3,15,1,0.5222222222222223
+numerals,no separator,long,3158963472,4,3,15,2,1.0444444444444445
+numerals,no separator,long,3158963472,4,3,15,3,1.3055555555555556
+numerals,no separator,short,5862,4,3,15,1,0.4097222222222222
+numerals,no separator,short,5862,4,3,15,2,0.8194444444444444
+numerals,no separator,short,5862,4,3,15,3,0.8194444444444444
+numerals,separator,long,7’849’125’463,4,3,15,1,0.3222222222222222
+numerals,separator,long,7’849’125’463,4,3,15,2,0.6444444444444444
+numerals,separator,long,7’849’125’463,4,3,15,3,0.8055555555555556
+numerals,separator,long,536'287'419,4,3,15,1,0.3055555555555556
+numerals,separator,long,536'287'419,4,3,15,2,0.55
+numerals,separator,long,536'287'419,4,3,15,3,0.9166666666666666
+numerals,no separator,long,938426157,4,3,15,1,0.5154320987654321
+numerals,no separator,long,938426157,4,3,15,2,0.9277777777777777
+numerals,no separator,long,938426157,4,3,15,3,1.5462962962962965
+numerals,no separator,short,3127,4,3,15,1,0.2777777777777778
+numerals,no separator,short,3127,4,3,15,2,0.5555555555555556
+numerals,no separator,short,3127,4,3,15,3,0.5555555555555556
+numerals,separator,long,43'829'516,4,3,15,1,0.2986111111111111
+numerals,separator,long,43'829'516,4,3,15,2,0.5972222222222222
+numerals,separator,long,43'829'516,4,3,15,3,0.7962962962962963
+numerals,no separator,short,3748,4,3,15,1,0.3472222222222222
+numerals,no separator,short,3748,4,3,15,2,0.6944444444444444
+numerals,no separator,short,3748,4,3,15,3,0.6944444444444444
+numerals,no separator,short,8597,4,3,15,1,0.3333333333333333
+numerals,no separator,short,8597,4,3,15,2,0.6666666666666666
+numerals,no separator,short,8597,4,3,15,3,0.6666666666666666
+numerals,separator,long,327'569'184,4,3,15,1,0.29320987654320985
+numerals,separator,long,327'569'184,4,3,15,2,0.5277777777777778
+numerals,separator,long,327'569'184,4,3,15,3,0.8796296296296297
+numerals,no separator,long,24739165,4,3,15,1,0.4444444444444444
+numerals,no separator,long,24739165,4,3,15,2,0.8888888888888888
+numerals,no separator,long,24739165,4,3,15,3,1.1851851851851851
+numerals,no separator,short,6925,4,3,15,1,0.3263888888888889
+numerals,no separator,short,6925,4,3,15,2,0.6527777777777778
+numerals,no separator,short,6925,4,3,15,3,0.6527777777777778
+numerals,separator,long,23'914'856'297,4,3,15,1,0.3181818181818182
+numerals,separator,long,23'914'856'297,4,3,15,2,0.5833333333333334
+numerals,separator,long,23'914'856'297,4,3,15,3,0.875
+numerals,separator,short,2'391,4,3,15,1,0.3055555555555556
+numerals,separator,short,2'391,4,3,15,2,0.6111111111111112
+numerals,separator,short,2'391,4,3,15,3,0.6111111111111112
+numerals,no separator,long,624731958,4,3,15,1,0.4506172839506173
+numerals,no separator,long,624731958,4,3,15,2,0.8111111111111111
+numerals,no separator,long,624731958,4,3,15,3,1.3518518518518519
+numerals,separator,short,6'578,4,3,15,1,0.3333333333333333
+numerals,separator,short,6'578,4,3,15,2,0.6666666666666666
+numerals,separator,short,6'578,4,3,15,3,0.6666666666666666
+numerals,no separator,long,16259874317,4,3,15,1,0.4873737373737373
+numerals,no separator,long,16259874317,4,3,15,2,0.8935185185185185
+numerals,no separator,long,16259874317,4,3,15,3,1.3402777777777777
+numerals,separator,short,1'549,4,3,15,1,0.3125
+numerals,separator,short,1'549,4,3,15,2,0.625
+numerals,separator,short,1'549,4,3,15,3,0.625
+numerals,no separator,short,7524,4,3,15,1,0.2916666666666667
+numerals,no separator,short,7524,4,3,15,2,0.5833333333333334
+numerals,no separator,short,7524,4,3,15,3,0.5833333333333334
+numerals,separator,short,6'814,4,3,15,1,0.2916666666666667
+numerals,separator,short,6'814,4,3,15,2,0.5833333333333334
+numerals,separator,short,6'814,4,3,15,3,0.5833333333333334
+numerals,separator,long,97'483'261,4,3,15,1,0.3125
+numerals,separator,long,97'483'261,4,3,15,2,0.625
+numerals,separator,long,97'483'261,4,3,15,3,0.8333333333333334
+numerals,separator,short,5'482,4,3,15,1,0.3125
+numerals,separator,short,5'482,4,3,15,2,0.625
+numerals,separator,short,5'482,4,3,15,3,0.625
+numerals,no separator,short,1293,4,3,15,1,0.2638888888888889
+numerals,no separator,short,1293,4,3,15,2,0.5277777777777778
+numerals,no separator,short,1293,4,3,15,3,0.5277777777777778
+numerals,separator,short,3'165,4,3,15,1,0.3055555555555556
+numerals,separator,short,3'165,4,3,15,2,0.6111111111111112
+numerals,separator,short,3'165,4,3,15,3,0.6111111111111112
+numerals,no separator,short,2638,4,3,15,1,0.2361111111111111
+numerals,no separator,short,2638,4,3,15,2,0.4722222222222222
+numerals,no separator,short,2638,4,3,15,3,0.4722222222222222
+numerals,no separator,short,1362,4,3,15,1,0.3055555555555556
+numerals,no separator,short,1362,4,3,15,2,0.6111111111111112
+numerals,no separator,short,1362,4,3,15,3,0.6111111111111112
+numerals,no separator,long,97654328164,4,3,15,1,0.4747474747474747
+numerals,no separator,long,97654328164,4,3,15,2,0.8703703703703703
+numerals,no separator,long,97654328164,4,3,15,3,1.3055555555555556
+numerals,separator,short,8'743,4,3,15,1,0.3263888888888889
+numerals,separator,short,8'743,4,3,15,2,0.6527777777777778
+numerals,separator,short,8'743,4,3,15,3,0.6527777777777778
+numerals,separator,short,3’618,4,3,15,1,0.3125
+numerals,separator,short,3’618,4,3,15,2,0.625
+numerals,separator,short,3’618,4,3,15,3,0.625
+numerals,no separator,long,76951238,4,3,15,1,0.4895833333333333
+numerals,no separator,long,76951238,4,3,15,2,0.9791666666666666
+numerals,no separator,long,76951238,4,3,15,3,1.3055555555555556
+words,word,short,unir,5,3,20,1,0.2361111111111111
+words,word,short,unir,5,3,20,2,0.4722222222222222
+words,word,short,unir,5,3,20,3,0.4722222222222222
+words,word,long,fréquemment,5,3,20,1,0.0606060606060606
+words,word,long,fréquemment,5,3,20,2,0.1111111111111111
+words,word,long,fréquemment,5,3,20,3,0.16666666666666666
+words,word,long,limonade,5,3,20,1,0.08680555555555555
+words,word,long,limonade,5,3,20,2,0.1736111111111111
+words,word,long,limonade,5,3,20,3,0.23148148148148145
+words,word,long,franchir,5,3,20,1,0.08680555555555555
+words,word,long,franchir,5,3,20,2,0.1736111111111111
+words,word,long,franchir,5,3,20,3,0.23148148148148145
+words,word,long,carrelage,5,3,20,1,0.08024691358024691
+words,word,long,carrelage,5,3,20,2,0.14444444444444446
+words,word,long,carrelage,5,3,20,3,0.24074074074074073
+words,word,long,participer,5,3,20,1,0.07222222222222223
+words,word,long,participer,5,3,20,2,0.14444444444444446
+words,word,long,participer,5,3,20,3,0.18055555555555555
+words,word,short,saga,5,3,20,1,0.2013888888888889
+words,word,short,saga,5,3,20,2,0.4027777777777778
+words,word,short,saga,5,3,20,3,0.4027777777777778
+words,word,short,aula,5,3,20,1,0.2152777777777778
+words,word,short,aula,5,3,20,2,0.4305555555555556
+words,word,short,aula,5,3,20,3,0.4305555555555556
+words,word,short,écho,5,3,20,1,0.1527777777777778
+words,word,short,écho,5,3,20,2,0.3055555555555556
+words,word,short,écho,5,3,20,3,0.3055555555555556
+words,word,long,caoutchouc,5,3,20,1,0.0638888888888889
+words,word,long,caoutchouc,5,3,20,2,0.1277777777777778
+words,word,long,caoutchouc,5,3,20,3,0.1597222222222222
+words,word,short,iris,5,3,20,1,0.19444444444444445
+words,word,short,iris,5,3,20,2,0.3888888888888889
+words,word,short,iris,5,3,20,3,0.3888888888888889
+words,word,short,user,5,3,20,1,0.19444444444444445
+words,word,short,user,5,3,20,2,0.3888888888888889
+words,word,short,user,5,3,20,3,0.3888888888888889
+words,word,long,impatient,5,3,20,1,0.08024691358024691
+words,word,long,impatient,5,3,20,2,0.14444444444444446
+words,word,long,impatient,5,3,20,3,0.24074074074074073
+words,word,long,boulangerie,5,3,20,1,0.04797979797979798
+words,word,long,boulangerie,5,3,20,2,0.08796296296296297
+words,word,long,boulangerie,5,3,20,3,0.13194444444444445
+words,word,short,amer,5,3,20,1,0.1736111111111111
+words,word,short,amer,5,3,20,2,0.3472222222222222
+words,word,short,amer,5,3,20,3,0.3472222222222222
+words,word,long,baptiser,5,3,20,1,0.1111111111111111
+words,word,long,baptiser,5,3,20,2,0.2222222222222222
+words,word,long,baptiser,5,3,20,3,0.2962962962962963
+words,word,short,fuir,5,3,20,1,0.1875
+words,word,short,fuir,5,3,20,2,0.375
+words,word,short,fuir,5,3,20,3,0.375
+words,word,short,très,5,3,20,1,0.1597222222222222
+words,word,short,très,5,3,20,2,0.3194444444444444
+words,word,short,très,5,3,20,3,0.3194444444444444
+words,word,short,déjà,5,3,20,1,0.2222222222222222
+words,word,short,déjà,5,3,20,2,0.4444444444444444
+words,word,short,déjà,5,3,20,3,0.4444444444444444
+words,word,short,brut,5,3,20,1,0.16666666666666666
+words,word,short,brut,5,3,20,2,0.3333333333333333
+words,word,short,brut,5,3,20,3,0.3333333333333333
+words,word,long,astucieux,5,3,20,1,0.08950617283950617
+words,word,long,astucieux,5,3,20,2,0.16111111111111112
+words,word,long,astucieux,5,3,20,3,0.2685185185185185
+words,word,long,dorénavant,5,3,20,1,0.058333333333333334
+words,word,long,dorénavant,5,3,20,2,0.11666666666666667
+words,word,long,dorénavant,5,3,20,3,0.14583333333333334
+words,word,short,être,5,3,20,1,0.2222222222222222
+words,word,short,être,5,3,20,2,0.4444444444444444
+words,word,short,être,5,3,20,3,0.4444444444444444
+words,word,long,questionner,5,3,20,1,0.05555555555555555
+words,word,long,questionner,5,3,20,2,0.10185185185185185
+words,word,long,questionner,5,3,20,3,0.1527777777777778
+words,pseudoword,long,carriloge,5,3,20,1,0.10493827160493827
+words,pseudoword,long,carriloge,5,3,20,2,0.1888888888888889
+words,pseudoword,long,carriloge,5,3,20,3,0.31481481481481477
+words,pseudoword,long,quimmévrant,5,3,20,1,0.09343434343434344
+words,pseudoword,long,quimmévrant,5,3,20,2,0.17129629629629628
+words,pseudoword,long,quimmévrant,5,3,20,3,0.2569444444444444
+words,pseudoword,long,birtajicer,5,3,20,1,0.1638888888888889
+words,pseudoword,long,birtajicer,5,3,20,2,0.3277777777777778
+words,pseudoword,long,birtajicer,5,3,20,3,0.4097222222222222
+words,pseudoword,short,zago,5,3,20,1,0.2152777777777778
+words,pseudoword,short,zago,5,3,20,2,0.4305555555555556
+words,pseudoword,short,zago,5,3,20,3,0.4305555555555556
+words,pseudoword,long,pondaser,5,3,20,1,0.1423611111111111
+words,pseudoword,long,pondaser,5,3,20,2,0.2847222222222222
+words,pseudoword,long,pondaser,5,3,20,3,0.3796296296296296
+words,pseudoword,short,ujar,5,3,20,1,0.2152777777777778
+words,pseudoword,short,ujar,5,3,20,2,0.4305555555555556
+words,pseudoword,short,ujar,5,3,20,3,0.4305555555555556
+words,pseudoword,long,frinchar,5,3,20,1,0.1284722222222222
+words,pseudoword,long,frinchar,5,3,20,2,0.2569444444444444
+words,pseudoword,long,frinchar,5,3,20,3,0.34259259259259256
+words,pseudoword,short,fabu,5,3,20,1,0.2013888888888889
+words,pseudoword,short,fabu,5,3,20,2,0.4027777777777778
+words,pseudoword,short,fabu,5,3,20,3,0.4027777777777778
+words,pseudoword,long,daurinfarue,5,3,20,1,0.14646464646464646
+words,pseudoword,long,daurinfarue,5,3,20,2,0.2685185185185185
+words,pseudoword,long,daurinfarue,5,3,20,3,0.4027777777777778
+words,pseudoword,short,isan,5,3,20,1,0.20833333333333334
+words,pseudoword,short,isan,5,3,20,2,0.4166666666666667
+words,pseudoword,short,isan,5,3,20,3,0.4166666666666667
+words,pseudoword,short,oufé,5,3,20,1,0.22916666666666666
+words,pseudoword,short,oufé,5,3,20,2,0.4583333333333333
+words,pseudoword,short,oufé,5,3,20,3,0.4583333333333333
+words,pseudoword,short,stau,5,3,20,1,0.22916666666666666
+words,pseudoword,short,stau,5,3,20,2,0.4583333333333333
+words,pseudoword,short,stau,5,3,20,3,0.4583333333333333
+words,pseudoword,long,ostéciant,5,3,20,1,0.1234567901234568
+words,pseudoword,long,ostéciant,5,3,20,2,0.2222222222222222
+words,pseudoword,long,ostéciant,5,3,20,3,0.37037037037037035
+words,pseudoword,short,udre,5,3,20,1,0.20833333333333334
+words,pseudoword,short,udre,5,3,20,2,0.4166666666666667
+words,pseudoword,short,udre,5,3,20,3,0.4166666666666667
+words,pseudoword,short,inor,5,3,20,1,0.2222222222222222
+words,pseudoword,short,inor,5,3,20,2,0.4444444444444444
+words,pseudoword,short,inor,5,3,20,3,0.4444444444444444
+words,pseudoword,short,iqué,5,3,20,1,0.20833333333333334
+words,pseudoword,short,iqué,5,3,20,2,0.4166666666666667
+words,pseudoword,short,iqué,5,3,20,3,0.4166666666666667
+words,pseudoword,short,muar,5,3,20,1,0.18055555555555555
+words,pseudoword,short,muar,5,3,20,2,0.3611111111111111
+words,pseudoword,short,muar,5,3,20,3,0.3611111111111111
+words,pseudoword,long,tulanévont,5,3,20,1,0.1416666666666667
+words,pseudoword,long,tulanévont,5,3,20,2,0.2833333333333334
+words,pseudoword,long,tulanévont,5,3,20,3,0.3541666666666667
+words,pseudoword,long,pouitcheau,5,3,20,1,0.13333333333333333
+words,pseudoword,long,pouitcheau,5,3,20,2,0.26666666666666666
+words,pseudoword,long,pouitcheau,5,3,20,3,0.3333333333333333
+words,pseudoword,long,outigieux,5,3,20,1,0.1111111111111111
+words,pseudoword,long,outigieux,5,3,20,2,0.2
+words,pseudoword,long,outigieux,5,3,20,3,0.3333333333333333
+words,pseudoword,short,érul,5,3,20,1,0.1736111111111111
+words,pseudoword,short,érul,5,3,20,2,0.3472222222222222
+words,pseudoword,short,érul,5,3,20,3,0.3472222222222222
+words,pseudoword,short,spac,5,3,20,1,0.19444444444444445
+words,pseudoword,short,spac,5,3,20,2,0.3888888888888889
+words,pseudoword,short,spac,5,3,20,3,0.3888888888888889
+words,pseudoword,long,lomanube,5,3,20,1,0.1736111111111111
+words,pseudoword,long,lomanube,5,3,20,2,0.3472222222222222
+words,pseudoword,long,lomanube,5,3,20,3,0.4629629629629629
+words,pseudoword,long,pannesquier,5,3,20,1,0.08838383838383838
+words,pseudoword,long,pannesquier,5,3,20,2,0.16203703703703703
+words,pseudoword,long,pannesquier,5,3,20,3,0.24305555555555555
+numerals,separator,short,2’497,5,3,20,1,0.3263888888888889
+numerals,separator,short,2’497,5,3,20,2,0.6527777777777778
+numerals,separator,short,2’497,5,3,20,3,0.6527777777777778
+numerals,separator,short,4'976,5,3,20,1,0.4097222222222222
+numerals,separator,short,4'976,5,3,20,2,0.8194444444444444
+numerals,separator,short,4'976,5,3,20,3,0.8194444444444444
+numerals,separator,long,857'491'326,5,3,20,1,0.37037037037037035
+numerals,separator,long,857'491'326,5,3,20,2,0.6666666666666666
+numerals,separator,long,857'491'326,5,3,20,3,1.1111111111111112
+numerals,separator,long,2'137'954’867,5,3,20,1,0.3472222222222222
+numerals,separator,long,2'137'954’867,5,3,20,2,0.6944444444444444
+numerals,separator,long,2'137'954’867,5,3,20,3,0.8680555555555556
+numerals,no separator,short,6124,5,3,20,1,0.3194444444444444
+numerals,no separator,short,6124,5,3,20,2,0.6388888888888888
+numerals,no separator,short,6124,5,3,20,3,0.6388888888888888
+numerals,separator,short,7'849,5,3,20,1,0.3819444444444444
+numerals,separator,short,7'849,5,3,20,2,0.7638888888888888
+numerals,separator,short,7'849,5,3,20,3,0.7638888888888888
+numerals,separator,long,19'582'743,5,3,20,1,0.3715277777777778
+numerals,separator,long,19'582'743,5,3,20,2,0.7430555555555556
+numerals,separator,long,19'582'743,5,3,20,3,0.9907407407407407
+numerals,separator,long,39'681'742'538,5,3,20,1,0.3611111111111111
+numerals,separator,long,39'681'742'538,5,3,20,2,0.662037037037037
+numerals,separator,long,39'681'742'538,5,3,20,3,0.9930555555555556
+numerals,no separator,long,8627514359,5,3,20,1,0.42500000000000004
+numerals,no separator,long,8627514359,5,3,20,2,0.8500000000000001
+numerals,no separator,long,8627514359,5,3,20,3,1.0625
+numerals,no separator,long,4863167295,5,3,20,1,0.4166666666666667
+numerals,no separator,long,4863167295,5,3,20,2,0.8333333333333334
+numerals,no separator,long,4863167295,5,3,20,3,1.0416666666666667
+numerals,separator,short,9'736,5,3,20,1,0.3055555555555556
+numerals,separator,short,9'736,5,3,20,2,0.6111111111111112
+numerals,separator,short,9'736,5,3,20,3,0.6111111111111112
+numerals,separator,long,6'178'249’358,5,3,20,1,0.3666666666666667
+numerals,separator,long,6'178'249’358,5,3,20,2,0.7333333333333334
+numerals,separator,long,6'178'249’358,5,3,20,3,0.9166666666666666
+numerals,no separator,long,37862951462,5,3,20,1,0.41919191919191917
+numerals,no separator,long,37862951462,5,3,20,2,0.7685185185185186
+numerals,no separator,long,37862951462,5,3,20,3,1.1527777777777777
+numerals,separator,long,82'745'961'354,5,3,20,1,0.3914141414141414
+numerals,separator,long,82'745'961'354,5,3,20,2,0.7175925925925926
+numerals,separator,long,82'745'961'354,5,3,20,3,1.0763888888888888
+numerals,no separator,short,9351,5,3,20,1,0.2847222222222222
+numerals,no separator,short,9351,5,3,20,2,0.5694444444444444
+numerals,no separator,short,9351,5,3,20,3,0.5694444444444444
+numerals,no separator,long,175928346,5,3,20,1,0.38580246913580246
+numerals,no separator,long,175928346,5,3,20,2,0.6944444444444444
+numerals,no separator,long,175928346,5,3,20,3,1.1574074074074074
+numerals,no separator,short,4579,5,3,20,1,0.3263888888888889
+numerals,no separator,short,4579,5,3,20,2,0.6527777777777778
+numerals,no separator,short,4579,5,3,20,3,0.6527777777777778
+numerals,no separator,long,57468391,5,3,20,1,0.4131944444444444
+numerals,no separator,long,57468391,5,3,20,2,0.8263888888888888
+numerals,no separator,long,57468391,5,3,20,3,1.1018518518518519
+numerals,no separator,long,3158963472,5,3,20,1,0.43333333333333335
+numerals,no separator,long,3158963472,5,3,20,2,0.8666666666666667
+numerals,no separator,long,3158963472,5,3,20,3,1.0833333333333333
+numerals,no separator,short,5862,5,3,20,1,0.3611111111111111
+numerals,no separator,short,5862,5,3,20,2,0.7222222222222222
+numerals,no separator,short,5862,5,3,20,3,0.7222222222222222
+numerals,separator,long,7’849’125’463,5,3,20,1,0.34444444444444444
+numerals,separator,long,7’849’125’463,5,3,20,2,0.6888888888888889
+numerals,separator,long,7’849’125’463,5,3,20,3,0.8611111111111112
+numerals,separator,long,536'287'419,5,3,20,1,0.35493827160493824
+numerals,separator,long,536'287'419,5,3,20,2,0.6388888888888888
+numerals,separator,long,536'287'419,5,3,20,3,1.0648148148148149
+numerals,no separator,long,938426157,5,3,20,1,0.4166666666666667
+numerals,no separator,long,938426157,5,3,20,2,0.75
+numerals,no separator,long,938426157,5,3,20,3,1.25
+numerals,no separator,short,3127,5,3,20,1,0.3263888888888889
+numerals,no separator,short,3127,5,3,20,2,0.6527777777777778
+numerals,no separator,short,3127,5,3,20,3,0.6527777777777778
+numerals,separator,long,43'829'516,5,3,20,1,0.3263888888888889
+numerals,separator,long,43'829'516,5,3,20,2,0.6527777777777778
+numerals,separator,long,43'829'516,5,3,20,3,0.8703703703703703
+numerals,no separator,short,3748,5,3,20,1,0.3541666666666667
+numerals,no separator,short,3748,5,3,20,2,0.7083333333333334
+numerals,no separator,short,3748,5,3,20,3,0.7083333333333334
+numerals,no separator,short,8597,5,3,20,1,0.3333333333333333
+numerals,no separator,short,8597,5,3,20,2,0.6666666666666666
+numerals,no separator,short,8597,5,3,20,3,0.6666666666666666
+numerals,separator,long,327'569'184,5,3,20,1,0.3333333333333333
+numerals,separator,long,327'569'184,5,3,20,2,0.6000000000000001
+numerals,separator,long,327'569'184,5,3,20,3,1.0
+numerals,no separator,long,24739165,5,3,20,1,0.4201388888888889
+numerals,no separator,long,24739165,5,3,20,2,0.8402777777777778
+numerals,no separator,long,24739165,5,3,20,3,1.1203703703703705
+numerals,no separator,short,6925,5,3,20,1,0.3541666666666667
+numerals,no separator,short,6925,5,3,20,2,0.7083333333333334
+numerals,no separator,short,6925,5,3,20,3,0.7083333333333334
+numerals,separator,long,23'914'856'297,5,3,20,1,0.3712121212121212
+numerals,separator,long,23'914'856'297,5,3,20,2,0.6805555555555556
+numerals,separator,long,23'914'856'297,5,3,20,3,1.0208333333333333
+numerals,separator,short,2'391,5,3,20,1,0.2916666666666667
+numerals,separator,short,2'391,5,3,20,2,0.5833333333333334
+numerals,separator,short,2'391,5,3,20,3,0.5833333333333334
+numerals,no separator,long,624731958,5,3,20,1,0.404320987654321
+numerals,no separator,long,624731958,5,3,20,2,0.7277777777777777
+numerals,no separator,long,624731958,5,3,20,3,1.2129629629629628
+numerals,separator,short,6'578,5,3,20,1,0.3611111111111111
+numerals,separator,short,6'578,5,3,20,2,0.7222222222222222
+numerals,separator,short,6'578,5,3,20,3,0.7222222222222222
+numerals,no separator,long,16259874317,5,3,20,1,0.41414141414141414
+numerals,no separator,long,16259874317,5,3,20,2,0.7592592592592592
+numerals,no separator,long,16259874317,5,3,20,3,1.1388888888888888
+numerals,separator,short,1'549,5,3,20,1,0.3263888888888889
+numerals,separator,short,1'549,5,3,20,2,0.6527777777777778
+numerals,separator,short,1'549,5,3,20,3,0.6527777777777778
+numerals,no separator,short,7524,5,3,20,1,0.3055555555555556
+numerals,no separator,short,7524,5,3,20,2,0.6111111111111112
+numerals,no separator,short,7524,5,3,20,3,0.6111111111111112
+numerals,separator,short,6'814,5,3,20,1,0.2986111111111111
+numerals,separator,short,6'814,5,3,20,2,0.5972222222222222
+numerals,separator,short,6'814,5,3,20,3,0.5972222222222222
+numerals,separator,long,97'483'261,5,3,20,1,0.3472222222222222
+numerals,separator,long,97'483'261,5,3,20,2,0.6944444444444444
+numerals,separator,long,97'483'261,5,3,20,3,0.925925925925926
+numerals,separator,short,5'482,5,3,20,1,0.3333333333333333
+numerals,separator,short,5'482,5,3,20,2,0.6666666666666666
+numerals,separator,short,5'482,5,3,20,3,0.6666666666666666
+numerals,no separator,short,1293,5,3,20,1,0.3055555555555556
+numerals,no separator,short,1293,5,3,20,2,0.6111111111111112
+numerals,no separator,short,1293,5,3,20,3,0.6111111111111112
+numerals,separator,short,3'165,5,3,20,1,0.3472222222222222
+numerals,separator,short,3'165,5,3,20,2,0.6944444444444444
+numerals,separator,short,3'165,5,3,20,3,0.6944444444444444
+numerals,no separator,short,2638,5,3,20,1,0.2638888888888889
+numerals,no separator,short,2638,5,3,20,2,0.5277777777777778
+numerals,no separator,short,2638,5,3,20,3,0.5277777777777778
+numerals,no separator,short,1362,5,3,20,1,0.2986111111111111
+numerals,no separator,short,1362,5,3,20,2,0.5972222222222222
+numerals,no separator,short,1362,5,3,20,3,0.5972222222222222
+numerals,no separator,long,97654328164,5,3,20,1,0.4116161616161616
+numerals,no separator,long,97654328164,5,3,20,2,0.7546296296296297
+numerals,no separator,long,97654328164,5,3,20,3,1.1319444444444444
+numerals,separator,short,8'743,5,3,20,1,0.3611111111111111
+numerals,separator,short,8'743,5,3,20,2,0.7222222222222222
+numerals,separator,short,8'743,5,3,20,3,0.7222222222222222
+numerals,separator,short,3’618,5,3,20,1,0.3263888888888889
+numerals,separator,short,3’618,5,3,20,2,0.6527777777777778
+numerals,separator,short,3’618,5,3,20,3,0.6527777777777778
+numerals,no separator,long,76951238,5,3,20,1,0.3958333333333333
+numerals,no separator,long,76951238,5,3,20,2,0.7916666666666666
+numerals,no separator,long,76951238,5,3,20,3,1.0555555555555556
+words,word,short,unir,6,3,25,1,0.25
+words,word,short,unir,6,3,25,2,0.5
+words,word,short,unir,6,3,25,3,0.5
+words,word,long,fréquemment,6,3,25,1,0.07323232323232323
+words,word,long,fréquemment,6,3,25,2,0.13425925925925924
+words,word,long,fréquemment,6,3,25,3,0.2013888888888889
+words,word,long,limonade,6,3,25,1,0.125
+words,word,long,limonade,6,3,25,2,0.25
+words,word,long,limonade,6,3,25,3,0.3333333333333333
+words,word,long,franchir,6,3,25,1,0.09375
+words,word,long,franchir,6,3,25,2,0.1875
+words,word,long,franchir,6,3,25,3,0.25
+words,word,long,carrelage,6,3,25,1,0.09259259259259259
+words,word,long,carrelage,6,3,25,2,0.16666666666666666
+words,word,long,carrelage,6,3,25,3,0.2777777777777778
+words,word,long,participer,6,3,25,1,0.08333333333333333
+words,word,long,participer,6,3,25,2,0.16666666666666666
+words,word,long,participer,6,3,25,3,0.20833333333333334
+words,word,short,saga,6,3,25,1,0.2222222222222222
+words,word,short,saga,6,3,25,2,0.4444444444444444
+words,word,short,saga,6,3,25,3,0.4444444444444444
+words,word,short,aula,6,3,25,1,0.22916666666666666
+words,word,short,aula,6,3,25,2,0.4583333333333333
+words,word,short,aula,6,3,25,3,0.4583333333333333
+words,word,short,écho,6,3,25,1,0.16666666666666666
+words,word,short,écho,6,3,25,2,0.3333333333333333
+words,word,short,écho,6,3,25,3,0.3333333333333333
+words,word,long,caoutchouc,6,3,25,1,0.07500000000000001
+words,word,long,caoutchouc,6,3,25,2,0.15000000000000002
+words,word,long,caoutchouc,6,3,25,3,0.1875
+words,word,short,iris,6,3,25,1,0.2013888888888889
+words,word,short,iris,6,3,25,2,0.4027777777777778
+words,word,short,iris,6,3,25,3,0.4027777777777778
+words,word,short,user,6,3,25,1,0.20833333333333334
+words,word,short,user,6,3,25,2,0.4166666666666667
+words,word,short,user,6,3,25,3,0.4166666666666667
+words,word,long,impatient,6,3,25,1,0.08950617283950617
+words,word,long,impatient,6,3,25,2,0.16111111111111112
+words,word,long,impatient,6,3,25,3,0.2685185185185185
+words,word,long,boulangerie,6,3,25,1,0.05808080808080808
+words,word,long,boulangerie,6,3,25,2,0.10648148148148147
+words,word,long,boulangerie,6,3,25,3,0.1597222222222222
+words,word,short,amer,6,3,25,1,0.2152777777777778
+words,word,short,amer,6,3,25,2,0.4305555555555556
+words,word,short,amer,6,3,25,3,0.4305555555555556
+words,word,long,baptiser,6,3,25,1,0.13541666666666666
+words,word,long,baptiser,6,3,25,2,0.2708333333333333
+words,word,long,baptiser,6,3,25,3,0.3611111111111111
+words,word,short,fuir,6,3,25,1,0.19444444444444445
+words,word,short,fuir,6,3,25,2,0.3888888888888889
+words,word,short,fuir,6,3,25,3,0.3888888888888889
+words,word,short,très,6,3,25,1,0.1875
+words,word,short,très,6,3,25,2,0.375
+words,word,short,très,6,3,25,3,0.375
+words,word,short,déjà,6,3,25,1,0.2222222222222222
+words,word,short,déjà,6,3,25,2,0.4444444444444444
+words,word,short,déjà,6,3,25,3,0.4444444444444444
+words,word,short,brut,6,3,25,1,0.19444444444444445
+words,word,short,brut,6,3,25,2,0.3888888888888889
+words,word,short,brut,6,3,25,3,0.3888888888888889
+words,word,long,astucieux,6,3,25,1,0.10185185185185185
+words,word,long,astucieux,6,3,25,2,0.18333333333333335
+words,word,long,astucieux,6,3,25,3,0.3055555555555556
+words,word,long,dorénavant,6,3,25,1,0.07500000000000001
+words,word,long,dorénavant,6,3,25,2,0.15000000000000002
+words,word,long,dorénavant,6,3,25,3,0.1875
+words,word,short,être,6,3,25,1,0.2222222222222222
+words,word,short,être,6,3,25,2,0.4444444444444444
+words,word,short,être,6,3,25,3,0.4444444444444444
+words,word,long,questionner,6,3,25,1,0.06818181818181818
+words,word,long,questionner,6,3,25,2,0.125
+words,word,long,questionner,6,3,25,3,0.1875
+words,pseudoword,long,carriloge,6,3,25,1,0.12962962962962962
+words,pseudoword,long,carriloge,6,3,25,2,0.23333333333333334
+words,pseudoword,long,carriloge,6,3,25,3,0.3888888888888889
+words,pseudoword,long,quimmévrant,6,3,25,1,0.10606060606060606
+words,pseudoword,long,quimmévrant,6,3,25,2,0.19444444444444445
+words,pseudoword,long,quimmévrant,6,3,25,3,0.2916666666666667
+words,pseudoword,long,birtajicer,6,3,25,1,0.16944444444444445
+words,pseudoword,long,birtajicer,6,3,25,2,0.3388888888888889
+words,pseudoword,long,birtajicer,6,3,25,3,0.4236111111111111
+words,pseudoword,short,zago,6,3,25,1,0.22916666666666666
+words,pseudoword,short,zago,6,3,25,2,0.4583333333333333
+words,pseudoword,short,zago,6,3,25,3,0.4583333333333333
+words,pseudoword,long,pondaser,6,3,25,1,0.14930555555555555
+words,pseudoword,long,pondaser,6,3,25,2,0.2986111111111111
+words,pseudoword,long,pondaser,6,3,25,3,0.39814814814814814
+words,pseudoword,short,ujar,6,3,25,1,0.2013888888888889
+words,pseudoword,short,ujar,6,3,25,2,0.4027777777777778
+words,pseudoword,short,ujar,6,3,25,3,0.4027777777777778
+words,pseudoword,long,frinchar,6,3,25,1,0.1423611111111111
+words,pseudoword,long,frinchar,6,3,25,2,0.2847222222222222
+words,pseudoword,long,frinchar,6,3,25,3,0.3796296296296296
+words,pseudoword,short,fabu,6,3,25,1,0.22916666666666666
+words,pseudoword,short,fabu,6,3,25,2,0.4583333333333333
+words,pseudoword,short,fabu,6,3,25,3,0.4583333333333333
+words,pseudoword,long,daurinfarue,6,3,25,1,0.1590909090909091
+words,pseudoword,long,daurinfarue,6,3,25,2,0.2916666666666667
+words,pseudoword,long,daurinfarue,6,3,25,3,0.4375
+words,pseudoword,short,isan,6,3,25,1,0.22916666666666666
+words,pseudoword,short,isan,6,3,25,2,0.4583333333333333
+words,pseudoword,short,isan,6,3,25,3,0.4583333333333333
+words,pseudoword,short,oufé,6,3,25,1,0.22916666666666666
+words,pseudoword,short,oufé,6,3,25,2,0.4583333333333333
+words,pseudoword,short,oufé,6,3,25,3,0.4583333333333333
+words,pseudoword,short,stau,6,3,25,1,0.2222222222222222
+words,pseudoword,short,stau,6,3,25,2,0.4444444444444444
+words,pseudoword,short,stau,6,3,25,3,0.4444444444444444
+words,pseudoword,long,ostéciant,6,3,25,1,0.12962962962962962
+words,pseudoword,long,ostéciant,6,3,25,2,0.23333333333333334
+words,pseudoword,long,ostéciant,6,3,25,3,0.3888888888888889
+words,pseudoword,short,udre,6,3,25,1,0.2222222222222222
+words,pseudoword,short,udre,6,3,25,2,0.4444444444444444
+words,pseudoword,short,udre,6,3,25,3,0.4444444444444444
+words,pseudoword,short,inor,6,3,25,1,0.22916666666666666
+words,pseudoword,short,inor,6,3,25,2,0.4583333333333333
+words,pseudoword,short,inor,6,3,25,3,0.4583333333333333
+words,pseudoword,short,iqué,6,3,25,1,0.25
+words,pseudoword,short,iqué,6,3,25,2,0.5
+words,pseudoword,short,iqué,6,3,25,3,0.5
+words,pseudoword,short,muar,6,3,25,1,0.19444444444444445
+words,pseudoword,short,muar,6,3,25,2,0.3888888888888889
+words,pseudoword,short,muar,6,3,25,3,0.3888888888888889
+words,pseudoword,long,tulanévont,6,3,25,1,0.14722222222222225
+words,pseudoword,long,tulanévont,6,3,25,2,0.2944444444444445
+words,pseudoword,long,tulanévont,6,3,25,3,0.3680555555555556
+words,pseudoword,long,pouitcheau,6,3,25,1,0.14722222222222223
+words,pseudoword,long,pouitcheau,6,3,25,2,0.29444444444444445
+words,pseudoword,long,pouitcheau,6,3,25,3,0.3680555555555556
+words,pseudoword,long,outigieux,6,3,25,1,0.1234567901234568
+words,pseudoword,long,outigieux,6,3,25,2,0.2222222222222222
+words,pseudoword,long,outigieux,6,3,25,3,0.37037037037037035
+words,pseudoword,short,érul,6,3,25,1,0.20833333333333334
+words,pseudoword,short,érul,6,3,25,2,0.4166666666666667
+words,pseudoword,short,érul,6,3,25,3,0.4166666666666667
+words,pseudoword,short,spac,6,3,25,1,0.2361111111111111
+words,pseudoword,short,spac,6,3,25,2,0.4722222222222222
+words,pseudoword,short,spac,6,3,25,3,0.4722222222222222
+words,pseudoword,long,lomanube,6,3,25,1,0.19444444444444445
+words,pseudoword,long,lomanube,6,3,25,2,0.3888888888888889
+words,pseudoword,long,lomanube,6,3,25,3,0.5185185185185185
+words,pseudoword,long,pannesquier,6,3,25,1,0.10101010101010101
+words,pseudoword,long,pannesquier,6,3,25,2,0.18518518518518517
+words,pseudoword,long,pannesquier,6,3,25,3,0.2777777777777778
+numerals,separator,short,2’497,6,3,25,1,0.3333333333333333
+numerals,separator,short,2’497,6,3,25,2,0.6666666666666666
+numerals,separator,short,2’497,6,3,25,3,0.6666666666666666
+numerals,separator,short,4'976,6,3,25,1,0.375
+numerals,separator,short,4'976,6,3,25,2,0.75
+numerals,separator,short,4'976,6,3,25,3,0.75
+numerals,separator,long,857'491'326,6,3,25,1,0.35802469135802467
+numerals,separator,long,857'491'326,6,3,25,2,0.6444444444444444
+numerals,separator,long,857'491'326,6,3,25,3,1.074074074074074
+numerals,separator,long,2'137'954’867,6,3,25,1,0.3361111111111111
+numerals,separator,long,2'137'954’867,6,3,25,2,0.6722222222222222
+numerals,separator,long,2'137'954’867,6,3,25,3,0.8402777777777778
+numerals,no separator,short,6124,6,3,25,1,0.2916666666666667
+numerals,no separator,short,6124,6,3,25,2,0.5833333333333334
+numerals,no separator,short,6124,6,3,25,3,0.5833333333333334
+numerals,separator,short,7'849,6,3,25,1,0.3611111111111111
+numerals,separator,short,7'849,6,3,25,2,0.7222222222222222
+numerals,separator,short,7'849,6,3,25,3,0.7222222222222222
+numerals,separator,long,19'582'743,6,3,25,1,0.3402777777777778
+numerals,separator,long,19'582'743,6,3,25,2,0.6805555555555556
+numerals,separator,long,19'582'743,6,3,25,3,0.9074074074074073
+numerals,separator,long,39'681'742'538,6,3,25,1,0.34595959595959597
+numerals,separator,long,39'681'742'538,6,3,25,2,0.6342592592592592
+numerals,separator,long,39'681'742'538,6,3,25,3,0.9513888888888888
+numerals,no separator,long,8627514359,6,3,25,1,0.3611111111111111
+numerals,no separator,long,8627514359,6,3,25,2,0.7222222222222222
+numerals,no separator,long,8627514359,6,3,25,3,0.9027777777777778
+numerals,no separator,long,4863167295,6,3,25,1,0.29444444444444445
+numerals,no separator,long,4863167295,6,3,25,2,0.5888888888888889
+numerals,no separator,long,4863167295,6,3,25,3,0.7361111111111112
+numerals,separator,short,9'736,6,3,25,1,0.3263888888888889
+numerals,separator,short,9'736,6,3,25,2,0.6527777777777778
+numerals,separator,short,9'736,6,3,25,3,0.6527777777777778
+numerals,separator,long,6'178'249’358,6,3,25,1,0.3805555555555556
+numerals,separator,long,6'178'249’358,6,3,25,2,0.7611111111111112
+numerals,separator,long,6'178'249’358,6,3,25,3,0.9513888888888888
+numerals,no separator,long,37862951462,6,3,25,1,0.31565656565656564
+numerals,no separator,long,37862951462,6,3,25,2,0.5787037037037037
+numerals,no separator,long,37862951462,6,3,25,3,0.8680555555555556
+numerals,separator,long,82'745'961'354,6,3,25,1,0.3611111111111111
+numerals,separator,long,82'745'961'354,6,3,25,2,0.662037037037037
+numerals,separator,long,82'745'961'354,6,3,25,3,0.9930555555555556
+numerals,no separator,short,9351,6,3,25,1,0.2847222222222222
+numerals,no separator,short,9351,6,3,25,2,0.5694444444444444
+numerals,no separator,short,9351,6,3,25,3,0.5694444444444444
+numerals,no separator,long,175928346,6,3,25,1,0.3117283950617284
+numerals,no separator,long,175928346,6,3,25,2,0.5611111111111111
+numerals,no separator,long,175928346,6,3,25,3,0.9351851851851851
+numerals,no separator,short,4579,6,3,25,1,0.3055555555555556
+numerals,no separator,short,4579,6,3,25,2,0.6111111111111112
+numerals,no separator,short,4579,6,3,25,3,0.6111111111111112
+numerals,no separator,long,57468391,6,3,25,1,0.3125
+numerals,no separator,long,57468391,6,3,25,2,0.625
+numerals,no separator,long,57468391,6,3,25,3,0.8333333333333334
+numerals,no separator,long,3158963472,6,3,25,1,0.2972222222222222
+numerals,no separator,long,3158963472,6,3,25,2,0.5944444444444444
+numerals,no separator,long,3158963472,6,3,25,3,0.7430555555555556
+numerals,no separator,short,5862,6,3,25,1,0.3333333333333333
+numerals,no separator,short,5862,6,3,25,2,0.6666666666666666
+numerals,no separator,short,5862,6,3,25,3,0.6666666666666666
+numerals,separator,long,7’849’125’463,6,3,25,1,0.3472222222222222
+numerals,separator,long,7’849’125’463,6,3,25,2,0.6944444444444444
+numerals,separator,long,7’849’125’463,6,3,25,3,0.8680555555555556
+numerals,separator,long,536'287'419,6,3,25,1,0.3333333333333333
+numerals,separator,long,536'287'419,6,3,25,2,0.6000000000000001
+numerals,separator,long,536'287'419,6,3,25,3,1.0
+numerals,no separator,long,938426157,6,3,25,1,0.2993827160493827
+numerals,no separator,long,938426157,6,3,25,2,0.5388888888888889
+numerals,no separator,long,938426157,6,3,25,3,0.898148148148148
+numerals,no separator,short,3127,6,3,25,1,0.3125
+numerals,no separator,short,3127,6,3,25,2,0.625
+numerals,no separator,short,3127,6,3,25,3,0.625
+numerals,separator,long,43'829'516,6,3,25,1,0.3229166666666667
+numerals,separator,long,43'829'516,6,3,25,2,0.6458333333333334
+numerals,separator,long,43'829'516,6,3,25,3,0.8611111111111112
+numerals,no separator,short,3748,6,3,25,1,0.3055555555555556
+numerals,no separator,short,3748,6,3,25,2,0.6111111111111112
+numerals,no separator,short,3748,6,3,25,3,0.6111111111111112
+numerals,no separator,short,8597,6,3,25,1,0.3333333333333333
+numerals,no separator,short,8597,6,3,25,2,0.6666666666666666
+numerals,no separator,short,8597,6,3,25,3,0.6666666666666666
+numerals,separator,long,327'569'184,6,3,25,1,0.3333333333333333
+numerals,separator,long,327'569'184,6,3,25,2,0.6000000000000001
+numerals,separator,long,327'569'184,6,3,25,3,1.0
+numerals,no separator,long,24739165,6,3,25,1,0.3229166666666667
+numerals,no separator,long,24739165,6,3,25,2,0.6458333333333334
+numerals,no separator,long,24739165,6,3,25,3,0.8611111111111112
+numerals,no separator,short,6925,6,3,25,1,0.3333333333333333
+numerals,no separator,short,6925,6,3,25,2,0.6666666666666666
+numerals,no separator,short,6925,6,3,25,3,0.6666666666666666
+numerals,separator,long,23'914'856'297,6,3,25,1,0.36616161616161613
+numerals,separator,long,23'914'856'297,6,3,25,2,0.6712962962962963
+numerals,separator,long,23'914'856'297,6,3,25,3,1.0069444444444444
+numerals,separator,short,2'391,6,3,25,1,0.2847222222222222
+numerals,separator,short,2'391,6,3,25,2,0.5694444444444444
+numerals,separator,short,2'391,6,3,25,3,0.5694444444444444
+numerals,no separator,long,624731958,6,3,25,1,0.3333333333333333
+numerals,no separator,long,624731958,6,3,25,2,0.6000000000000001
+numerals,no separator,long,624731958,6,3,25,3,1.0
+numerals,separator,short,6'578,6,3,25,1,0.3541666666666667
+numerals,separator,short,6'578,6,3,25,2,0.7083333333333334
+numerals,separator,short,6'578,6,3,25,3,0.7083333333333334
+numerals,no separator,long,16259874317,6,3,25,1,0.3333333333333333
+numerals,no separator,long,16259874317,6,3,25,2,0.6111111111111112
+numerals,no separator,long,16259874317,6,3,25,3,0.9166666666666666
+numerals,separator,short,1'549,6,3,25,1,0.3263888888888889
+numerals,separator,short,1'549,6,3,25,2,0.6527777777777778
+numerals,separator,short,1'549,6,3,25,3,0.6527777777777778
+numerals,no separator,short,7524,6,3,25,1,0.3263888888888889
+numerals,no separator,short,7524,6,3,25,2,0.6527777777777778
+numerals,no separator,short,7524,6,3,25,3,0.6527777777777778
+numerals,separator,short,6'814,6,3,25,1,0.3055555555555556
+numerals,separator,short,6'814,6,3,25,2,0.6111111111111112
+numerals,separator,short,6'814,6,3,25,3,0.6111111111111112
+numerals,separator,long,97'483'261,6,3,25,1,0.3298611111111111
+numerals,separator,long,97'483'261,6,3,25,2,0.6597222222222222
+numerals,separator,long,97'483'261,6,3,25,3,0.8796296296296295
+numerals,separator,short,5'482,6,3,25,1,0.3541666666666667
+numerals,separator,short,5'482,6,3,25,2,0.7083333333333334
+numerals,separator,short,5'482,6,3,25,3,0.7083333333333334
+numerals,no separator,short,1293,6,3,25,1,0.2847222222222222
+numerals,no separator,short,1293,6,3,25,2,0.5694444444444444
+numerals,no separator,short,1293,6,3,25,3,0.5694444444444444
+numerals,separator,short,3'165,6,3,25,1,0.3680555555555556
+numerals,separator,short,3'165,6,3,25,2,0.7361111111111112
+numerals,separator,short,3'165,6,3,25,3,0.7361111111111112
+numerals,no separator,short,2638,6,3,25,1,0.2847222222222222
+numerals,no separator,short,2638,6,3,25,2,0.5694444444444444
+numerals,no separator,short,2638,6,3,25,3,0.5694444444444444
+numerals,no separator,short,1362,6,3,25,1,0.2777777777777778
+numerals,no separator,short,1362,6,3,25,2,0.5555555555555556
+numerals,no separator,short,1362,6,3,25,3,0.5555555555555556
+numerals,no separator,long,97654328164,6,3,25,1,0.34090909090909094
+numerals,no separator,long,97654328164,6,3,25,2,0.625
+numerals,no separator,long,97654328164,6,3,25,3,0.9375
+numerals,separator,short,8'743,6,3,25,1,0.375
+numerals,separator,short,8'743,6,3,25,2,0.75
+numerals,separator,short,8'743,6,3,25,3,0.75
+numerals,separator,short,3’618,6,3,25,1,0.2916666666666667
+numerals,separator,short,3’618,6,3,25,2,0.5833333333333334
+numerals,separator,short,3’618,6,3,25,3,0.5833333333333334
+numerals,no separator,long,76951238,6,3,25,1,0.3159722222222222
+numerals,no separator,long,76951238,6,3,25,2,0.6319444444444444
+numerals,no separator,long,76951238,6,3,25,3,0.8425925925925926
+words,word,short,unir,7,4,15,1,0.09722222222222222
+words,word,short,unir,7,4,15,2,0.19444444444444445
+words,word,short,unir,7,4,15,3,0.19444444444444445
+words,word,long,fréquemment,7,4,15,1,0.01515151515151515
+words,word,long,fréquemment,7,4,15,2,0.027777777777777776
+words,word,long,fréquemment,7,4,15,3,0.041666666666666664
+words,word,long,limonade,7,4,15,1,0.017361111111111112
+words,word,long,limonade,7,4,15,2,0.034722222222222224
+words,word,long,limonade,7,4,15,3,0.046296296296296294
+words,word,long,franchir,7,4,15,1,0.013888888888888888
+words,word,long,franchir,7,4,15,2,0.027777777777777776
+words,word,long,franchir,7,4,15,3,0.037037037037037035
+words,word,long,carrelage,7,4,15,1,0.021604938271604937
+words,word,long,carrelage,7,4,15,2,0.03888888888888889
+words,word,long,carrelage,7,4,15,3,0.06481481481481481
+words,word,long,participer,7,4,15,1,0.01666666666666667
+words,word,long,participer,7,4,15,2,0.03333333333333334
+words,word,long,participer,7,4,15,3,0.041666666666666664
+words,word,short,saga,7,4,15,1,0.10416666666666667
+words,word,short,saga,7,4,15,2,0.20833333333333334
+words,word,short,saga,7,4,15,3,0.20833333333333334
+words,word,short,aula,7,4,15,1,0.08333333333333333
+words,word,short,aula,7,4,15,2,0.16666666666666666
+words,word,short,aula,7,4,15,3,0.16666666666666666
+words,word,short,écho,7,4,15,1,0.06944444444444445
+words,word,short,écho,7,4,15,2,0.1388888888888889
+words,word,short,écho,7,4,15,3,0.1388888888888889
+words,word,long,caoutchouc,7,4,15,1,0.011111111111111112
+words,word,long,caoutchouc,7,4,15,2,0.022222222222222223
+words,word,long,caoutchouc,7,4,15,3,0.027777777777777776
+words,word,short,iris,7,4,15,1,0.09722222222222222
+words,word,short,iris,7,4,15,2,0.19444444444444445
+words,word,short,iris,7,4,15,3,0.19444444444444445
+words,word,short,user,7,4,15,1,0.1111111111111111
+words,word,short,user,7,4,15,2,0.2222222222222222
+words,word,short,user,7,4,15,3,0.2222222222222222
+words,word,long,impatient,7,4,15,1,0.018518518518518517
+words,word,long,impatient,7,4,15,2,0.03333333333333334
+words,word,long,impatient,7,4,15,3,0.05555555555555555
+words,word,long,boulangerie,7,4,15,1,0.007575757575757575
+words,word,long,boulangerie,7,4,15,2,0.013888888888888888
+words,word,long,boulangerie,7,4,15,3,0.020833333333333332
+words,word,short,amer,7,4,15,1,0.034722222222222224
+words,word,short,amer,7,4,15,2,0.06944444444444445
+words,word,short,amer,7,4,15,3,0.06944444444444445
+words,word,long,baptiser,7,4,15,1,0.052083333333333336
+words,word,long,baptiser,7,4,15,2,0.10416666666666667
+words,word,long,baptiser,7,4,15,3,0.1388888888888889
+words,word,short,fuir,7,4,15,1,0.0625
+words,word,short,fuir,7,4,15,2,0.125
+words,word,short,fuir,7,4,15,3,0.125
+words,word,short,très,7,4,15,1,0.041666666666666664
+words,word,short,très,7,4,15,2,0.08333333333333333
+words,word,short,très,7,4,15,3,0.08333333333333333
+words,word,short,déjà,7,4,15,1,0.05555555555555555
+words,word,short,déjà,7,4,15,2,0.1111111111111111
+words,word,short,déjà,7,4,15,3,0.1111111111111111
+words,word,short,brut,7,4,15,1,0.0625
+words,word,short,brut,7,4,15,2,0.125
+words,word,short,brut,7,4,15,3,0.125
+words,word,long,astucieux,7,4,15,1,0.027777777777777776
+words,word,long,astucieux,7,4,15,2,0.05
+words,word,long,astucieux,7,4,15,3,0.08333333333333333
+words,word,long,dorénavant,7,4,15,1,0.013888888888888888
+words,word,long,dorénavant,7,4,15,2,0.027777777777777776
+words,word,long,dorénavant,7,4,15,3,0.034722222222222224
+words,word,short,être,7,4,15,1,0.041666666666666664
+words,word,short,être,7,4,15,2,0.08333333333333333
+words,word,short,être,7,4,15,3,0.08333333333333333
+words,word,long,questionner,7,4,15,1,0.007575757575757575
+words,word,long,questionner,7,4,15,2,0.013888888888888888
+words,word,long,questionner,7,4,15,3,0.020833333333333332
+words,pseudoword,long,carriloge,7,4,15,1,0.021604938271604937
+words,pseudoword,long,carriloge,7,4,15,2,0.03888888888888889
+words,pseudoword,long,carriloge,7,4,15,3,0.06481481481481481
+words,pseudoword,long,quimmévrant,7,4,15,1,0.010101010101010102
+words,pseudoword,long,quimmévrant,7,4,15,2,0.018518518518518517
+words,pseudoword,long,quimmévrant,7,4,15,3,0.027777777777777776
+words,pseudoword,long,birtajicer,7,4,15,1,0.04722222222222223
+words,pseudoword,long,birtajicer,7,4,15,2,0.09444444444444446
+words,pseudoword,long,birtajicer,7,4,15,3,0.11805555555555555
+words,pseudoword,short,zago,7,4,15,1,0.09027777777777778
+words,pseudoword,short,zago,7,4,15,2,0.18055555555555555
+words,pseudoword,short,zago,7,4,15,3,0.18055555555555555
+words,pseudoword,long,pondaser,7,4,15,1,0.03125
+words,pseudoword,long,pondaser,7,4,15,2,0.0625
+words,pseudoword,long,pondaser,7,4,15,3,0.08333333333333333
+words,pseudoword,short,ujar,7,4,15,1,0.1111111111111111
+words,pseudoword,short,ujar,7,4,15,2,0.2222222222222222
+words,pseudoword,short,ujar,7,4,15,3,0.2222222222222222
+words,pseudoword,long,frinchar,7,4,15,1,0.027777777777777776
+words,pseudoword,long,frinchar,7,4,15,2,0.05555555555555555
+words,pseudoword,long,frinchar,7,4,15,3,0.07407407407407407
+words,pseudoword,short,fabu,7,4,15,1,0.11805555555555555
+words,pseudoword,short,fabu,7,4,15,2,0.2361111111111111
+words,pseudoword,short,fabu,7,4,15,3,0.2361111111111111
+words,pseudoword,long,daurinfarue,7,4,15,1,0.045454545454545456
+words,pseudoword,long,daurinfarue,7,4,15,2,0.08333333333333333
+words,pseudoword,long,daurinfarue,7,4,15,3,0.125
+words,pseudoword,short,isan,7,4,15,1,0.08333333333333333
+words,pseudoword,short,isan,7,4,15,2,0.16666666666666666
+words,pseudoword,short,isan,7,4,15,3,0.16666666666666666
+words,pseudoword,short,oufé,7,4,15,1,0.0763888888888889
+words,pseudoword,short,oufé,7,4,15,2,0.1527777777777778
+words,pseudoword,short,oufé,7,4,15,3,0.1527777777777778
+words,pseudoword,short,stau,7,4,15,1,0.18055555555555555
+words,pseudoword,short,stau,7,4,15,2,0.3611111111111111
+words,pseudoword,short,stau,7,4,15,3,0.3611111111111111
+words,pseudoword,long,ostéciant,7,4,15,1,0.043209876543209874
+words,pseudoword,long,ostéciant,7,4,15,2,0.07777777777777778
+words,pseudoword,long,ostéciant,7,4,15,3,0.12962962962962962
+words,pseudoword,short,udre,7,4,15,1,0.0625
+words,pseudoword,short,udre,7,4,15,2,0.125
+words,pseudoword,short,udre,7,4,15,3,0.125
+words,pseudoword,short,inor,7,4,15,1,0.10416666666666667
+words,pseudoword,short,inor,7,4,15,2,0.20833333333333334
+words,pseudoword,short,inor,7,4,15,3,0.20833333333333334
+words,pseudoword,short,iqué,7,4,15,1,0.09722222222222222
+words,pseudoword,short,iqué,7,4,15,2,0.19444444444444445
+words,pseudoword,short,iqué,7,4,15,3,0.19444444444444445
+words,pseudoword,short,muar,7,4,15,1,0.09027777777777778
+words,pseudoword,short,muar,7,4,15,2,0.18055555555555555
+words,pseudoword,short,muar,7,4,15,3,0.18055555555555555
+words,pseudoword,long,tulanévont,7,4,15,1,0.030555555555555558
+words,pseudoword,long,tulanévont,7,4,15,2,0.061111111111111116
+words,pseudoword,long,tulanévont,7,4,15,3,0.0763888888888889
+words,pseudoword,long,pouitcheau,7,4,15,1,0.036111111111111115
+words,pseudoword,long,pouitcheau,7,4,15,2,0.07222222222222223
+words,pseudoword,long,pouitcheau,7,4,15,3,0.09027777777777778
+words,pseudoword,long,outigieux,7,4,15,1,0.021604938271604937
+words,pseudoword,long,outigieux,7,4,15,2,0.03888888888888889
+words,pseudoword,long,outigieux,7,4,15,3,0.06481481481481481
+words,pseudoword,short,érul,7,4,15,1,0.09027777777777778
+words,pseudoword,short,érul,7,4,15,2,0.18055555555555555
+words,pseudoword,short,érul,7,4,15,3,0.18055555555555555
+words,pseudoword,short,spac,7,4,15,1,0.08333333333333333
+words,pseudoword,short,spac,7,4,15,2,0.16666666666666666
+words,pseudoword,short,spac,7,4,15,3,0.16666666666666666
+words,pseudoword,long,lomanube,7,4,15,1,0.04513888888888889
+words,pseudoword,long,lomanube,7,4,15,2,0.09027777777777778
+words,pseudoword,long,lomanube,7,4,15,3,0.12037037037037036
+words,pseudoword,long,pannesquier,7,4,15,1,0.020202020202020204
+words,pseudoword,long,pannesquier,7,4,15,2,0.037037037037037035
+words,pseudoword,long,pannesquier,7,4,15,3,0.05555555555555555
+numerals,separator,short,2’497,7,4,15,1,0.1736111111111111
+numerals,separator,short,2’497,7,4,15,2,0.3472222222222222
+numerals,separator,short,2’497,7,4,15,3,0.3472222222222222
+numerals,separator,short,4'976,7,4,15,1,0.1875
+numerals,separator,short,4'976,7,4,15,2,0.375
+numerals,separator,short,4'976,7,4,15,3,0.375
+numerals,separator,long,857'491'326,7,4,15,1,0.16666666666666666
+numerals,separator,long,857'491'326,7,4,15,2,0.30000000000000004
+numerals,separator,long,857'491'326,7,4,15,3,0.5
+numerals,separator,long,2'137'954’867,7,4,15,1,0.18055555555555555
+numerals,separator,long,2'137'954’867,7,4,15,2,0.3611111111111111
+numerals,separator,long,2'137'954’867,7,4,15,3,0.4513888888888889
+numerals,no separator,short,6124,7,4,15,1,0.16666666666666666
+numerals,no separator,short,6124,7,4,15,2,0.3333333333333333
+numerals,no separator,short,6124,7,4,15,3,0.3333333333333333
+numerals,separator,short,7'849,7,4,15,1,0.16666666666666666
+numerals,separator,short,7'849,7,4,15,2,0.3333333333333333
+numerals,separator,short,7'849,7,4,15,3,0.3333333333333333
+numerals,separator,long,19'582'743,7,4,15,1,0.1909722222222222
+numerals,separator,long,19'582'743,7,4,15,2,0.3819444444444444
+numerals,separator,long,19'582'743,7,4,15,3,0.5092592592592592
+numerals,separator,long,39'681'742'538,7,4,15,1,0.1893939393939394
+numerals,separator,long,39'681'742'538,7,4,15,2,0.3472222222222222
+numerals,separator,long,39'681'742'538,7,4,15,3,0.5208333333333334
+numerals,no separator,long,8627514359,7,4,15,1,0.30833333333333335
+numerals,no separator,long,8627514359,7,4,15,2,0.6166666666666667
+numerals,no separator,long,8627514359,7,4,15,3,0.7708333333333334
+numerals,no separator,long,4863167295,7,4,15,1,0.3611111111111111
+numerals,no separator,long,4863167295,7,4,15,2,0.7222222222222222
+numerals,no separator,long,4863167295,7,4,15,3,0.9027777777777778
+numerals,separator,short,9'736,7,4,15,1,0.16666666666666666
+numerals,separator,short,9'736,7,4,15,2,0.3333333333333333
+numerals,separator,short,9'736,7,4,15,3,0.3333333333333333
+numerals,separator,long,6'178'249’358,7,4,15,1,0.16666666666666666
+numerals,separator,long,6'178'249’358,7,4,15,2,0.3333333333333333
+numerals,separator,long,6'178'249’358,7,4,15,3,0.4166666666666667
+numerals,no separator,long,37862951462,7,4,15,1,0.3686868686868687
+numerals,no separator,long,37862951462,7,4,15,2,0.6759259259259259
+numerals,no separator,long,37862951462,7,4,15,3,1.0138888888888888
+numerals,separator,long,82'745'961'354,7,4,15,1,0.18434343434343436
+numerals,separator,long,82'745'961'354,7,4,15,2,0.33796296296296297
+numerals,separator,long,82'745'961'354,7,4,15,3,0.5069444444444444
+numerals,no separator,short,9351,7,4,15,1,0.1388888888888889
+numerals,no separator,short,9351,7,4,15,2,0.2777777777777778
+numerals,no separator,short,9351,7,4,15,3,0.2777777777777778
+numerals,no separator,long,175928346,7,4,15,1,0.2962962962962963
+numerals,no separator,long,175928346,7,4,15,2,0.5333333333333333
+numerals,no separator,long,175928346,7,4,15,3,0.8888888888888888
+numerals,no separator,short,4579,7,4,15,1,0.1875
+numerals,no separator,short,4579,7,4,15,2,0.375
+numerals,no separator,short,4579,7,4,15,3,0.375
+numerals,no separator,long,57468391,7,4,15,1,0.3645833333333333
+numerals,no separator,long,57468391,7,4,15,2,0.7291666666666666
+numerals,no separator,long,57468391,7,4,15,3,0.9722222222222222
+numerals,no separator,long,3158963472,7,4,15,1,0.375
+numerals,no separator,long,3158963472,7,4,15,2,0.75
+numerals,no separator,long,3158963472,7,4,15,3,0.9375
+numerals,no separator,short,5862,7,4,15,1,0.19444444444444445
+numerals,no separator,short,5862,7,4,15,2,0.3888888888888889
+numerals,no separator,short,5862,7,4,15,3,0.3888888888888889
+numerals,separator,long,7’849’125’463,7,4,15,1,0.16666666666666666
+numerals,separator,long,7’849’125’463,7,4,15,2,0.3333333333333333
+numerals,separator,long,7’849’125’463,7,4,15,3,0.4166666666666667
+numerals,separator,long,536'287'419,7,4,15,1,0.16049382716049382
+numerals,separator,long,536'287'419,7,4,15,2,0.2888888888888889
+numerals,separator,long,536'287'419,7,4,15,3,0.48148148148148145
+numerals,no separator,long,938426157,7,4,15,1,0.3734567901234568
+numerals,no separator,long,938426157,7,4,15,2,0.6722222222222222
+numerals,no separator,long,938426157,7,4,15,3,1.1203703703703702
+numerals,no separator,short,3127,7,4,15,1,0.1875
+numerals,no separator,short,3127,7,4,15,2,0.375
+numerals,no separator,short,3127,7,4,15,3,0.375
+numerals,separator,long,43'829'516,7,4,15,1,0.14930555555555555
+numerals,separator,long,43'829'516,7,4,15,2,0.2986111111111111
+numerals,separator,long,43'829'516,7,4,15,3,0.39814814814814814
+numerals,no separator,short,3748,7,4,15,1,0.16666666666666666
+numerals,no separator,short,3748,7,4,15,2,0.3333333333333333
+numerals,no separator,short,3748,7,4,15,3,0.3333333333333333
+numerals,no separator,short,8597,7,4,15,1,0.2013888888888889
+numerals,no separator,short,8597,7,4,15,2,0.4027777777777778
+numerals,no separator,short,8597,7,4,15,3,0.4027777777777778
+numerals,separator,long,327'569'184,7,4,15,1,0.18209876543209877
+numerals,separator,long,327'569'184,7,4,15,2,0.3277777777777778
+numerals,separator,long,327'569'184,7,4,15,3,0.5462962962962963
+numerals,no separator,long,24739165,7,4,15,1,0.3090277777777778
+numerals,no separator,long,24739165,7,4,15,2,0.6180555555555556
+numerals,no separator,long,24739165,7,4,15,3,0.824074074074074
+numerals,no separator,short,6925,7,4,15,1,0.18055555555555555
+numerals,no separator,short,6925,7,4,15,2,0.3611111111111111
+numerals,no separator,short,6925,7,4,15,3,0.3611111111111111
+numerals,separator,long,23'914'856'297,7,4,15,1,0.14646464646464646
+numerals,separator,long,23'914'856'297,7,4,15,2,0.2685185185185185
+numerals,separator,long,23'914'856'297,7,4,15,3,0.4027777777777778
+numerals,separator,short,2'391,7,4,15,1,0.1597222222222222
+numerals,separator,short,2'391,7,4,15,2,0.3194444444444444
+numerals,separator,short,2'391,7,4,15,3,0.3194444444444444
+numerals,no separator,long,624731958,7,4,15,1,0.28086419753086417
+numerals,no separator,long,624731958,7,4,15,2,0.5055555555555555
+numerals,no separator,long,624731958,7,4,15,3,0.8425925925925926
+numerals,separator,short,6'578,7,4,15,1,0.11805555555555555
+numerals,separator,short,6'578,7,4,15,2,0.2361111111111111
+numerals,separator,short,6'578,7,4,15,3,0.2361111111111111
+numerals,no separator,long,16259874317,7,4,15,1,0.3308080808080808
+numerals,no separator,long,16259874317,7,4,15,2,0.6064814814814814
+numerals,no separator,long,16259874317,7,4,15,3,0.9097222222222222
+numerals,separator,short,1'549,7,4,15,1,0.13194444444444445
+numerals,separator,short,1'549,7,4,15,2,0.2638888888888889
+numerals,separator,short,1'549,7,4,15,3,0.2638888888888889
+numerals,no separator,short,7524,7,4,15,1,0.1527777777777778
+numerals,no separator,short,7524,7,4,15,2,0.3055555555555556
+numerals,no separator,short,7524,7,4,15,3,0.3055555555555556
+numerals,separator,short,6'814,7,4,15,1,0.1736111111111111
+numerals,separator,short,6'814,7,4,15,2,0.3472222222222222
+numerals,separator,short,6'814,7,4,15,3,0.3472222222222222
+numerals,separator,long,97'483'261,7,4,15,1,0.16666666666666666
+numerals,separator,long,97'483'261,7,4,15,2,0.3333333333333333
+numerals,separator,long,97'483'261,7,4,15,3,0.4444444444444444
+numerals,separator,short,5'482,7,4,15,1,0.1875
+numerals,separator,short,5'482,7,4,15,2,0.375
+numerals,separator,short,5'482,7,4,15,3,0.375
+numerals,no separator,short,1293,7,4,15,1,0.1388888888888889
+numerals,no separator,short,1293,7,4,15,2,0.2777777777777778
+numerals,no separator,short,1293,7,4,15,3,0.2777777777777778
+numerals,separator,short,3'165,7,4,15,1,0.18055555555555555
+numerals,separator,short,3'165,7,4,15,2,0.3611111111111111
+numerals,separator,short,3'165,7,4,15,3,0.3611111111111111
+numerals,no separator,short,2638,7,4,15,1,0.1388888888888889
+numerals,no separator,short,2638,7,4,15,2,0.2777777777777778
+numerals,no separator,short,2638,7,4,15,3,0.2777777777777778
+numerals,no separator,short,1362,7,4,15,1,0.2222222222222222
+numerals,no separator,short,1362,7,4,15,2,0.4444444444444444
+numerals,no separator,short,1362,7,4,15,3,0.4444444444444444
+numerals,no separator,long,97654328164,7,4,15,1,0.30808080808080807
+numerals,no separator,long,97654328164,7,4,15,2,0.5648148148148148
+numerals,no separator,long,97654328164,7,4,15,3,0.8472222222222222
+numerals,separator,short,8'743,7,4,15,1,0.18055555555555555
+numerals,separator,short,8'743,7,4,15,2,0.3611111111111111
+numerals,separator,short,8'743,7,4,15,3,0.3611111111111111
+numerals,separator,short,3’618,7,4,15,1,0.13194444444444445
+numerals,separator,short,3’618,7,4,15,2,0.2638888888888889
+numerals,separator,short,3’618,7,4,15,3,0.2638888888888889
+numerals,no separator,long,76951238,7,4,15,1,0.3368055555555556
+numerals,no separator,long,76951238,7,4,15,2,0.6736111111111112
+numerals,no separator,long,76951238,7,4,15,3,0.8981481481481483
+words,word,short,unir,8,4,20,1,0.125
+words,word,short,unir,8,4,20,2,0.25
+words,word,short,unir,8,4,20,3,0.25
+words,word,long,fréquemment,8,4,20,1,0.020202020202020204
+words,word,long,fréquemment,8,4,20,2,0.037037037037037035
+words,word,long,fréquemment,8,4,20,3,0.05555555555555555
+words,word,long,limonade,8,4,20,1,0.034722222222222224
+words,word,long,limonade,8,4,20,2,0.06944444444444445
+words,word,long,limonade,8,4,20,3,0.09259259259259259
+words,word,long,franchir,8,4,20,1,0.027777777777777776
+words,word,long,franchir,8,4,20,2,0.05555555555555555
+words,word,long,franchir,8,4,20,3,0.07407407407407407
+words,word,long,carrelage,8,4,20,1,0.037037037037037035
+words,word,long,carrelage,8,4,20,2,0.06666666666666668
+words,word,long,carrelage,8,4,20,3,0.1111111111111111
+words,word,long,participer,8,4,20,1,0.025
+words,word,long,participer,8,4,20,2,0.05
+words,word,long,participer,8,4,20,3,0.0625
+words,word,short,saga,8,4,20,1,0.1388888888888889
+words,word,short,saga,8,4,20,2,0.2777777777777778
+words,word,short,saga,8,4,20,3,0.2777777777777778
+words,word,short,aula,8,4,20,1,0.11805555555555555
+words,word,short,aula,8,4,20,2,0.2361111111111111
+words,word,short,aula,8,4,20,3,0.2361111111111111
+words,word,short,écho,8,4,20,1,0.10416666666666667
+words,word,short,écho,8,4,20,2,0.20833333333333334
+words,word,short,écho,8,4,20,3,0.20833333333333334
+words,word,long,caoutchouc,8,4,20,1,0.01666666666666667
+words,word,long,caoutchouc,8,4,20,2,0.03333333333333334
+words,word,long,caoutchouc,8,4,20,3,0.041666666666666664
+words,word,short,iris,8,4,20,1,0.14583333333333334
+words,word,short,iris,8,4,20,2,0.2916666666666667
+words,word,short,iris,8,4,20,3,0.2916666666666667
+words,word,short,user,8,4,20,1,0.14583333333333334
+words,word,short,user,8,4,20,2,0.2916666666666667
+words,word,short,user,8,4,20,3,0.2916666666666667
+words,word,long,impatient,8,4,20,1,0.027777777777777776
+words,word,long,impatient,8,4,20,2,0.05
+words,word,long,impatient,8,4,20,3,0.08333333333333333
+words,word,long,boulangerie,8,4,20,1,0.017676767676767676
+words,word,long,boulangerie,8,4,20,2,0.032407407407407406
+words,word,long,boulangerie,8,4,20,3,0.04861111111111111
+words,word,short,amer,8,4,20,1,0.0763888888888889
+words,word,short,amer,8,4,20,2,0.1527777777777778
+words,word,short,amer,8,4,20,3,0.1527777777777778
+words,word,long,baptiser,8,4,20,1,0.06944444444444445
+words,word,long,baptiser,8,4,20,2,0.1388888888888889
+words,word,long,baptiser,8,4,20,3,0.18518518518518517
+words,word,short,fuir,8,4,20,1,0.10416666666666667
+words,word,short,fuir,8,4,20,2,0.20833333333333334
+words,word,short,fuir,8,4,20,3,0.20833333333333334
+words,word,short,très,8,4,20,1,0.09722222222222222
+words,word,short,très,8,4,20,2,0.19444444444444445
+words,word,short,très,8,4,20,3,0.19444444444444445
+words,word,short,déjà,8,4,20,1,0.11805555555555555
+words,word,short,déjà,8,4,20,2,0.2361111111111111
+words,word,short,déjà,8,4,20,3,0.2361111111111111
+words,word,short,brut,8,4,20,1,0.09027777777777778
+words,word,short,brut,8,4,20,2,0.18055555555555555
+words,word,short,brut,8,4,20,3,0.18055555555555555
+words,word,long,astucieux,8,4,20,1,0.040123456790123455
+words,word,long,astucieux,8,4,20,2,0.07222222222222223
+words,word,long,astucieux,8,4,20,3,0.12037037037037036
+words,word,long,dorénavant,8,4,20,1,0.019444444444444445
+words,word,long,dorénavant,8,4,20,2,0.03888888888888889
+words,word,long,dorénavant,8,4,20,3,0.04861111111111111
+words,word,short,être,8,4,20,1,0.09027777777777778
+words,word,short,être,8,4,20,2,0.18055555555555555
+words,word,short,être,8,4,20,3,0.18055555555555555
+words,word,long,questionner,8,4,20,1,0.017676767676767676
+words,word,long,questionner,8,4,20,2,0.032407407407407406
+words,word,long,questionner,8,4,20,3,0.04861111111111111
+words,pseudoword,long,carriloge,8,4,20,1,0.05555555555555555
+words,pseudoword,long,carriloge,8,4,20,2,0.1
+words,pseudoword,long,carriloge,8,4,20,3,0.16666666666666666
+words,pseudoword,long,quimmévrant,8,4,20,1,0.020202020202020204
+words,pseudoword,long,quimmévrant,8,4,20,2,0.037037037037037035
+words,pseudoword,long,quimmévrant,8,4,20,3,0.05555555555555555
+words,pseudoword,long,birtajicer,8,4,20,1,0.07500000000000001
+words,pseudoword,long,birtajicer,8,4,20,2,0.15000000000000002
+words,pseudoword,long,birtajicer,8,4,20,3,0.1875
+words,pseudoword,short,zago,8,4,20,1,0.11805555555555555
+words,pseudoword,short,zago,8,4,20,2,0.2361111111111111
+words,pseudoword,short,zago,8,4,20,3,0.2361111111111111
+words,pseudoword,long,pondaser,8,4,20,1,0.059027777777777776
+words,pseudoword,long,pondaser,8,4,20,2,0.11805555555555555
+words,pseudoword,long,pondaser,8,4,20,3,0.15740740740740738
+words,pseudoword,short,ujar,8,4,20,1,0.16666666666666666
+words,pseudoword,short,ujar,8,4,20,2,0.3333333333333333
+words,pseudoword,short,ujar,8,4,20,3,0.3333333333333333
+words,pseudoword,long,frinchar,8,4,20,1,0.04861111111111111
+words,pseudoword,long,frinchar,8,4,20,2,0.09722222222222222
+words,pseudoword,long,frinchar,8,4,20,3,0.12962962962962962
+words,pseudoword,short,fabu,8,4,20,1,0.13194444444444445
+words,pseudoword,short,fabu,8,4,20,2,0.2638888888888889
+words,pseudoword,short,fabu,8,4,20,3,0.2638888888888889
+words,pseudoword,long,daurinfarue,8,4,20,1,0.06818181818181818
+words,pseudoword,long,daurinfarue,8,4,20,2,0.125
+words,pseudoword,long,daurinfarue,8,4,20,3,0.1875
+words,pseudoword,short,isan,8,4,20,1,0.13194444444444445
+words,pseudoword,short,isan,8,4,20,2,0.2638888888888889
+words,pseudoword,short,isan,8,4,20,3,0.2638888888888889
+words,pseudoword,short,oufé,8,4,20,1,0.1111111111111111
+words,pseudoword,short,oufé,8,4,20,2,0.2222222222222222
+words,pseudoword,short,oufé,8,4,20,3,0.2222222222222222
+words,pseudoword,short,stau,8,4,20,1,0.19444444444444445
+words,pseudoword,short,stau,8,4,20,2,0.3888888888888889
+words,pseudoword,short,stau,8,4,20,3,0.3888888888888889
+words,pseudoword,long,ostéciant,8,4,20,1,0.06790123456790123
+words,pseudoword,long,ostéciant,8,4,20,2,0.12222222222222223
+words,pseudoword,long,ostéciant,8,4,20,3,0.2037037037037037
+words,pseudoword,short,udre,8,4,20,1,0.11805555555555555
+words,pseudoword,short,udre,8,4,20,2,0.2361111111111111
+words,pseudoword,short,udre,8,4,20,3,0.2361111111111111
+words,pseudoword,short,inor,8,4,20,1,0.1388888888888889
+words,pseudoword,short,inor,8,4,20,2,0.2777777777777778
+words,pseudoword,short,inor,8,4,20,3,0.2777777777777778
+words,pseudoword,short,iqué,8,4,20,1,0.125
+words,pseudoword,short,iqué,8,4,20,2,0.25
+words,pseudoword,short,iqué,8,4,20,3,0.25
+words,pseudoword,short,muar,8,4,20,1,0.11805555555555555
+words,pseudoword,short,muar,8,4,20,2,0.2361111111111111
+words,pseudoword,short,muar,8,4,20,3,0.2361111111111111
+words,pseudoword,long,tulanévont,8,4,20,1,0.044444444444444446
+words,pseudoword,long,tulanévont,8,4,20,2,0.08888888888888889
+words,pseudoword,long,tulanévont,8,4,20,3,0.1111111111111111
+words,pseudoword,long,pouitcheau,8,4,20,1,0.05555555555555555
+words,pseudoword,long,pouitcheau,8,4,20,2,0.1111111111111111
+words,pseudoword,long,pouitcheau,8,4,20,3,0.1388888888888889
+words,pseudoword,long,outigieux,8,4,20,1,0.040123456790123455
+words,pseudoword,long,outigieux,8,4,20,2,0.07222222222222223
+words,pseudoword,long,outigieux,8,4,20,3,0.12037037037037036
+words,pseudoword,short,érul,8,4,20,1,0.13194444444444445
+words,pseudoword,short,érul,8,4,20,2,0.2638888888888889
+words,pseudoword,short,érul,8,4,20,3,0.2638888888888889
+words,pseudoword,short,spac,8,4,20,1,0.1597222222222222
+words,pseudoword,short,spac,8,4,20,2,0.3194444444444444
+words,pseudoword,short,spac,8,4,20,3,0.3194444444444444
+words,pseudoword,long,lomanube,8,4,20,1,0.06597222222222222
+words,pseudoword,long,lomanube,8,4,20,2,0.13194444444444445
+words,pseudoword,long,lomanube,8,4,20,3,0.17592592592592593
+words,pseudoword,long,pannesquier,8,4,20,1,0.04292929292929293
+words,pseudoword,long,pannesquier,8,4,20,2,0.07870370370370369
+words,pseudoword,long,pannesquier,8,4,20,3,0.11805555555555555
+numerals,separator,short,2’497,8,4,20,1,0.25
+numerals,separator,short,2’497,8,4,20,2,0.5
+numerals,separator,short,2’497,8,4,20,3,0.5
+numerals,separator,short,4'976,8,4,20,1,0.2708333333333333
+numerals,separator,short,4'976,8,4,20,2,0.5416666666666666
+numerals,separator,short,4'976,8,4,20,3,0.5416666666666666
+numerals,separator,long,857'491'326,8,4,20,1,0.25308641975308643
+numerals,separator,long,857'491'326,8,4,20,2,0.4555555555555555
+numerals,separator,long,857'491'326,8,4,20,3,0.7592592592592592
+numerals,separator,long,2'137'954’867,8,4,20,1,0.2361111111111111
+numerals,separator,long,2'137'954’867,8,4,20,2,0.4722222222222222
+numerals,separator,long,2'137'954’867,8,4,20,3,0.5902777777777778
+numerals,no separator,short,6124,8,4,20,1,0.2569444444444444
+numerals,no separator,short,6124,8,4,20,2,0.5138888888888888
+numerals,no separator,short,6124,8,4,20,3,0.5138888888888888
+numerals,separator,short,7'849,8,4,20,1,0.24305555555555555
+numerals,separator,short,7'849,8,4,20,2,0.4861111111111111
+numerals,separator,short,7'849,8,4,20,3,0.4861111111111111
+numerals,separator,long,19'582'743,8,4,20,1,0.2673611111111111
+numerals,separator,long,19'582'743,8,4,20,2,0.5347222222222222
+numerals,separator,long,19'582'743,8,4,20,3,0.712962962962963
+numerals,separator,long,39'681'742'538,8,4,20,1,0.22727272727272727
+numerals,separator,long,39'681'742'538,8,4,20,2,0.4166666666666667
+numerals,separator,long,39'681'742'538,8,4,20,3,0.625
+numerals,no separator,long,8627514359,8,4,20,1,0.3416666666666667
+numerals,no separator,long,8627514359,8,4,20,2,0.6833333333333333
+numerals,no separator,long,8627514359,8,4,20,3,0.8541666666666666
+numerals,no separator,long,4863167295,8,4,20,1,0.3277777777777778
+numerals,no separator,long,4863167295,8,4,20,2,0.6555555555555556
+numerals,no separator,long,4863167295,8,4,20,3,0.8194444444444444
+numerals,separator,short,9'736,8,4,20,1,0.20833333333333334
+numerals,separator,short,9'736,8,4,20,2,0.4166666666666667
+numerals,separator,short,9'736,8,4,20,3,0.4166666666666667
+numerals,separator,long,6'178'249’358,8,4,20,1,0.23333333333333334
+numerals,separator,long,6'178'249’358,8,4,20,2,0.4666666666666667
+numerals,separator,long,6'178'249’358,8,4,20,3,0.5833333333333334
+numerals,no separator,long,37862951462,8,4,20,1,0.34090909090909094
+numerals,no separator,long,37862951462,8,4,20,2,0.625
+numerals,no separator,long,37862951462,8,4,20,3,0.9375
+numerals,separator,long,82'745'961'354,8,4,20,1,0.2525252525252525
+numerals,separator,long,82'745'961'354,8,4,20,2,0.462962962962963
+numerals,separator,long,82'745'961'354,8,4,20,3,0.6944444444444444
+numerals,no separator,short,9351,8,4,20,1,0.20833333333333334
+numerals,no separator,short,9351,8,4,20,2,0.4166666666666667
+numerals,no separator,short,9351,8,4,20,3,0.4166666666666667
+numerals,no separator,long,175928346,8,4,20,1,0.30864197530864196
+numerals,no separator,long,175928346,8,4,20,2,0.5555555555555556
+numerals,no separator,long,175928346,8,4,20,3,0.925925925925926
+numerals,no separator,short,4579,8,4,20,1,0.2569444444444444
+numerals,no separator,short,4579,8,4,20,2,0.5138888888888888
+numerals,no separator,short,4579,8,4,20,3,0.5138888888888888
+numerals,no separator,long,57468391,8,4,20,1,0.3263888888888889
+numerals,no separator,long,57468391,8,4,20,2,0.6527777777777778
+numerals,no separator,long,57468391,8,4,20,3,0.8703703703703703
+numerals,no separator,long,3158963472,8,4,20,1,0.35
+numerals,no separator,long,3158963472,8,4,20,2,0.7
+numerals,no separator,long,3158963472,8,4,20,3,0.875
+numerals,no separator,short,5862,8,4,20,1,0.2638888888888889
+numerals,no separator,short,5862,8,4,20,2,0.5277777777777778
+numerals,no separator,short,5862,8,4,20,3,0.5277777777777778
+numerals,separator,long,7’849’125’463,8,4,20,1,0.24444444444444446
+numerals,separator,long,7’849’125’463,8,4,20,2,0.48888888888888893
+numerals,separator,long,7’849’125’463,8,4,20,3,0.6111111111111112
+numerals,separator,long,536'287'419,8,4,20,1,0.21296296296296294
+numerals,separator,long,536'287'419,8,4,20,2,0.38333333333333336
+numerals,separator,long,536'287'419,8,4,20,3,0.6388888888888888
+numerals,no separator,long,938426157,8,4,20,1,0.33024691358024694
+numerals,no separator,long,938426157,8,4,20,2,0.5944444444444446
+numerals,no separator,long,938426157,8,4,20,3,0.9907407407407407
+numerals,no separator,short,3127,8,4,20,1,0.2222222222222222
+numerals,no separator,short,3127,8,4,20,2,0.4444444444444444
+numerals,no separator,short,3127,8,4,20,3,0.4444444444444444
+numerals,separator,long,43'829'516,8,4,20,1,0.2222222222222222
+numerals,separator,long,43'829'516,8,4,20,2,0.4444444444444444
+numerals,separator,long,43'829'516,8,4,20,3,0.5925925925925926
+numerals,no separator,short,3748,8,4,20,1,0.2361111111111111
+numerals,no separator,short,3748,8,4,20,2,0.4722222222222222
+numerals,no separator,short,3748,8,4,20,3,0.4722222222222222
+numerals,no separator,short,8597,8,4,20,1,0.2708333333333333
+numerals,no separator,short,8597,8,4,20,2,0.5416666666666666
+numerals,no separator,short,8597,8,4,20,3,0.5416666666666666
+numerals,separator,long,327'569'184,8,4,20,1,0.2222222222222222
+numerals,separator,long,327'569'184,8,4,20,2,0.4
+numerals,separator,long,327'569'184,8,4,20,3,0.6666666666666666
+numerals,no separator,long,24739165,8,4,20,1,0.3368055555555556
+numerals,no separator,long,24739165,8,4,20,2,0.6736111111111112
+numerals,no separator,long,24739165,8,4,20,3,0.8981481481481483
+numerals,no separator,short,6925,8,4,20,1,0.3055555555555556
+numerals,no separator,short,6925,8,4,20,2,0.6111111111111112
+numerals,no separator,short,6925,8,4,20,3,0.6111111111111112
+numerals,separator,long,23'914'856'297,8,4,20,1,0.255050505050505
+numerals,separator,long,23'914'856'297,8,4,20,2,0.46759259259259256
+numerals,separator,long,23'914'856'297,8,4,20,3,0.7013888888888888
+numerals,separator,short,2'391,8,4,20,1,0.1875
+numerals,separator,short,2'391,8,4,20,2,0.375
+numerals,separator,short,2'391,8,4,20,3,0.375
+numerals,no separator,long,624731958,8,4,20,1,0.2993827160493827
+numerals,no separator,long,624731958,8,4,20,2,0.5388888888888889
+numerals,no separator,long,624731958,8,4,20,3,0.8981481481481483
+numerals,separator,short,6'578,8,4,20,1,0.22916666666666666
+numerals,separator,short,6'578,8,4,20,2,0.4583333333333333
+numerals,separator,short,6'578,8,4,20,3,0.4583333333333333
+numerals,no separator,long,16259874317,8,4,20,1,0.3434343434343434
+numerals,no separator,long,16259874317,8,4,20,2,0.6296296296296297
+numerals,no separator,long,16259874317,8,4,20,3,0.9444444444444444
+numerals,separator,short,1'549,8,4,20,1,0.2222222222222222
+numerals,separator,short,1'549,8,4,20,2,0.4444444444444444
+numerals,separator,short,1'549,8,4,20,3,0.4444444444444444
+numerals,no separator,short,7524,8,4,20,1,0.22916666666666666
+numerals,no separator,short,7524,8,4,20,2,0.4583333333333333
+numerals,no separator,short,7524,8,4,20,3,0.4583333333333333
+numerals,separator,short,6'814,8,4,20,1,0.2152777777777778
+numerals,separator,short,6'814,8,4,20,2,0.4305555555555556
+numerals,separator,short,6'814,8,4,20,3,0.4305555555555556
+numerals,separator,long,97'483'261,8,4,20,1,0.2326388888888889
+numerals,separator,long,97'483'261,8,4,20,2,0.4652777777777778
+numerals,separator,long,97'483'261,8,4,20,3,0.6203703703703703
+numerals,separator,short,5'482,8,4,20,1,0.2152777777777778
+numerals,separator,short,5'482,8,4,20,2,0.4305555555555556
+numerals,separator,short,5'482,8,4,20,3,0.4305555555555556
+numerals,no separator,short,1293,8,4,20,1,0.19444444444444445
+numerals,no separator,short,1293,8,4,20,2,0.3888888888888889
+numerals,no separator,short,1293,8,4,20,3,0.3888888888888889
+numerals,separator,short,3'165,8,4,20,1,0.2222222222222222
+numerals,separator,short,3'165,8,4,20,2,0.4444444444444444
+numerals,separator,short,3'165,8,4,20,3,0.4444444444444444
+numerals,no separator,short,2638,8,4,20,1,0.18055555555555555
+numerals,no separator,short,2638,8,4,20,2,0.3611111111111111
+numerals,no separator,short,2638,8,4,20,3,0.3611111111111111
+numerals,no separator,short,1362,8,4,20,1,0.2569444444444444
+numerals,no separator,short,1362,8,4,20,2,0.5138888888888888
+numerals,no separator,short,1362,8,4,20,3,0.5138888888888888
+numerals,no separator,long,97654328164,8,4,20,1,0.29292929292929293
+numerals,no separator,long,97654328164,8,4,20,2,0.537037037037037
+numerals,no separator,long,97654328164,8,4,20,3,0.8055555555555556
+numerals,separator,short,8'743,8,4,20,1,0.22916666666666666
+numerals,separator,short,8'743,8,4,20,2,0.4583333333333333
+numerals,separator,short,8'743,8,4,20,3,0.4583333333333333
+numerals,separator,short,3’618,8,4,20,1,0.20833333333333334
+numerals,separator,short,3’618,8,4,20,2,0.4166666666666667
+numerals,separator,short,3’618,8,4,20,3,0.4166666666666667
+numerals,no separator,long,76951238,8,4,20,1,0.2881944444444444
+numerals,no separator,long,76951238,8,4,20,2,0.5763888888888888
+numerals,no separator,long,76951238,8,4,20,3,0.7685185185185185
+words,word,short,unir,9,4,25,1,0.14583333333333334
+words,word,short,unir,9,4,25,2,0.2916666666666667
+words,word,short,unir,9,4,25,3,0.2916666666666667
+words,word,long,fréquemment,9,4,25,1,0.027777777777777776
+words,word,long,fréquemment,9,4,25,2,0.05092592592592592
+words,word,long,fréquemment,9,4,25,3,0.0763888888888889
+words,word,long,limonade,9,4,25,1,0.05555555555555555
+words,word,long,limonade,9,4,25,2,0.1111111111111111
+words,word,long,limonade,9,4,25,3,0.14814814814814814
+words,word,long,franchir,9,4,25,1,0.052083333333333336
+words,word,long,franchir,9,4,25,2,0.10416666666666667
+words,word,long,franchir,9,4,25,3,0.1388888888888889
+words,word,long,carrelage,9,4,25,1,0.05246913580246913
+words,word,long,carrelage,9,4,25,2,0.09444444444444446
+words,word,long,carrelage,9,4,25,3,0.15740740740740738
+words,word,long,participer,9,4,25,1,0.044444444444444446
+words,word,long,participer,9,4,25,2,0.08888888888888889
+words,word,long,participer,9,4,25,3,0.1111111111111111
+words,word,short,saga,9,4,25,1,0.1388888888888889
+words,word,short,saga,9,4,25,2,0.2777777777777778
+words,word,short,saga,9,4,25,3,0.2777777777777778
+words,word,short,aula,9,4,25,1,0.1527777777777778
+words,word,short,aula,9,4,25,2,0.3055555555555556
+words,word,short,aula,9,4,25,3,0.3055555555555556
+words,word,short,écho,9,4,25,1,0.11805555555555555
+words,word,short,écho,9,4,25,2,0.2361111111111111
+words,word,short,écho,9,4,25,3,0.2361111111111111
+words,word,long,caoutchouc,9,4,25,1,0.019444444444444445
+words,word,long,caoutchouc,9,4,25,2,0.03888888888888889
+words,word,long,caoutchouc,9,4,25,3,0.04861111111111111
+words,word,short,iris,9,4,25,1,0.1527777777777778
+words,word,short,iris,9,4,25,2,0.3055555555555556
+words,word,short,iris,9,4,25,3,0.3055555555555556
+words,word,short,user,9,4,25,1,0.16666666666666666
+words,word,short,user,9,4,25,2,0.3333333333333333
+words,word,short,user,9,4,25,3,0.3333333333333333
+words,word,long,impatient,9,4,25,1,0.046296296296296294
+words,word,long,impatient,9,4,25,2,0.08333333333333333
+words,word,long,impatient,9,4,25,3,0.1388888888888889
+words,word,long,boulangerie,9,4,25,1,0.025252525252525256
+words,word,long,boulangerie,9,4,25,2,0.046296296296296294
+words,word,long,boulangerie,9,4,25,3,0.06944444444444445
+words,word,short,amer,9,4,25,1,0.09722222222222222
+words,word,short,amer,9,4,25,2,0.19444444444444445
+words,word,short,amer,9,4,25,3,0.19444444444444445
+words,word,long,baptiser,9,4,25,1,0.08333333333333333
+words,word,long,baptiser,9,4,25,2,0.16666666666666666
+words,word,long,baptiser,9,4,25,3,0.2222222222222222
+words,word,short,fuir,9,4,25,1,0.14583333333333334
+words,word,short,fuir,9,4,25,2,0.2916666666666667
+words,word,short,fuir,9,4,25,3,0.2916666666666667
+words,word,short,très,9,4,25,1,0.1388888888888889
+words,word,short,très,9,4,25,2,0.2777777777777778
+words,word,short,très,9,4,25,3,0.2777777777777778
+words,word,short,déjà,9,4,25,1,0.1597222222222222
+words,word,short,déjà,9,4,25,2,0.3194444444444444
+words,word,short,déjà,9,4,25,3,0.3194444444444444
+words,word,short,brut,9,4,25,1,0.1527777777777778
+words,word,short,brut,9,4,25,2,0.3055555555555556
+words,word,short,brut,9,4,25,3,0.3055555555555556
+words,word,long,astucieux,9,4,25,1,0.0617283950617284
+words,word,long,astucieux,9,4,25,2,0.1111111111111111
+words,word,long,astucieux,9,4,25,3,0.18518518518518517
+words,word,long,dorénavant,9,4,25,1,0.030555555555555558
+words,word,long,dorénavant,9,4,25,2,0.061111111111111116
+words,word,long,dorénavant,9,4,25,3,0.0763888888888889
+words,word,short,être,9,4,25,1,0.1388888888888889
+words,word,short,être,9,4,25,2,0.2777777777777778
+words,word,short,être,9,4,25,3,0.2777777777777778
+words,word,long,questionner,9,4,25,1,0.025252525252525256
+words,word,long,questionner,9,4,25,2,0.046296296296296294
+words,word,long,questionner,9,4,25,3,0.06944444444444445
+words,pseudoword,long,carriloge,9,4,25,1,0.05864197530864198
+words,pseudoword,long,carriloge,9,4,25,2,0.10555555555555557
+words,pseudoword,long,carriloge,9,4,25,3,0.17592592592592593
+words,pseudoword,long,quimmévrant,9,4,25,1,0.04292929292929293
+words,pseudoword,long,quimmévrant,9,4,25,2,0.07870370370370369
+words,pseudoword,long,quimmévrant,9,4,25,3,0.11805555555555555
+words,pseudoword,long,birtajicer,9,4,25,1,0.1
+words,pseudoword,long,birtajicer,9,4,25,2,0.2
+words,pseudoword,long,birtajicer,9,4,25,3,0.25
+words,pseudoword,short,zago,9,4,25,1,0.1527777777777778
+words,pseudoword,short,zago,9,4,25,2,0.3055555555555556
+words,pseudoword,short,zago,9,4,25,3,0.3055555555555556
+words,pseudoword,long,pondaser,9,4,25,1,0.08333333333333333
+words,pseudoword,long,pondaser,9,4,25,2,0.16666666666666666
+words,pseudoword,long,pondaser,9,4,25,3,0.2222222222222222
+words,pseudoword,short,ujar,9,4,25,1,0.1875
+words,pseudoword,short,ujar,9,4,25,2,0.375
+words,pseudoword,short,ujar,9,4,25,3,0.375
+words,pseudoword,long,frinchar,9,4,25,1,0.06944444444444445
+words,pseudoword,long,frinchar,9,4,25,2,0.1388888888888889
+words,pseudoword,long,frinchar,9,4,25,3,0.18518518518518517
+words,pseudoword,short,fabu,9,4,25,1,0.16666666666666666
+words,pseudoword,short,fabu,9,4,25,2,0.3333333333333333
+words,pseudoword,short,fabu,9,4,25,3,0.3333333333333333
+words,pseudoword,long,daurinfarue,9,4,25,1,0.09343434343434344
+words,pseudoword,long,daurinfarue,9,4,25,2,0.17129629629629628
+words,pseudoword,long,daurinfarue,9,4,25,3,0.2569444444444444
+words,pseudoword,short,isan,9,4,25,1,0.1736111111111111
+words,pseudoword,short,isan,9,4,25,2,0.3472222222222222
+words,pseudoword,short,isan,9,4,25,3,0.3472222222222222
+words,pseudoword,short,oufé,9,4,25,1,0.1527777777777778
+words,pseudoword,short,oufé,9,4,25,2,0.3055555555555556
+words,pseudoword,short,oufé,9,4,25,3,0.3055555555555556
+words,pseudoword,short,stau,9,4,25,1,0.20833333333333334
+words,pseudoword,short,stau,9,4,25,2,0.4166666666666667
+words,pseudoword,short,stau,9,4,25,3,0.4166666666666667
+words,pseudoword,long,ostéciant,9,4,25,1,0.08333333333333333
+words,pseudoword,long,ostéciant,9,4,25,2,0.15000000000000002
+words,pseudoword,long,ostéciant,9,4,25,3,0.25
+words,pseudoword,short,udre,9,4,25,1,0.16666666666666666
+words,pseudoword,short,udre,9,4,25,2,0.3333333333333333
+words,pseudoword,short,udre,9,4,25,3,0.3333333333333333
+words,pseudoword,short,inor,9,4,25,1,0.1736111111111111
+words,pseudoword,short,inor,9,4,25,2,0.3472222222222222
+words,pseudoword,short,inor,9,4,25,3,0.3472222222222222
+words,pseudoword,short,iqué,9,4,25,1,0.1527777777777778
+words,pseudoword,short,iqué,9,4,25,2,0.3055555555555556
+words,pseudoword,short,iqué,9,4,25,3,0.3055555555555556
+words,pseudoword,short,muar,9,4,25,1,0.14583333333333334
+words,pseudoword,short,muar,9,4,25,2,0.2916666666666667
+words,pseudoword,short,muar,9,4,25,3,0.2916666666666667
+words,pseudoword,long,tulanévont,9,4,25,1,0.0638888888888889
+words,pseudoword,long,tulanévont,9,4,25,2,0.1277777777777778
+words,pseudoword,long,tulanévont,9,4,25,3,0.1597222222222222
+words,pseudoword,long,pouitcheau,9,4,25,1,0.07222222222222223
+words,pseudoword,long,pouitcheau,9,4,25,2,0.14444444444444446
+words,pseudoword,long,pouitcheau,9,4,25,3,0.18055555555555555
+words,pseudoword,long,outigieux,9,4,25,1,0.06790123456790123
+words,pseudoword,long,outigieux,9,4,25,2,0.12222222222222223
+words,pseudoword,long,outigieux,9,4,25,3,0.2037037037037037
+words,pseudoword,short,érul,9,4,25,1,0.14583333333333334
+words,pseudoword,short,érul,9,4,25,2,0.2916666666666667
+words,pseudoword,short,érul,9,4,25,3,0.2916666666666667
+words,pseudoword,short,spac,9,4,25,1,0.1875
+words,pseudoword,short,spac,9,4,25,2,0.375
+words,pseudoword,short,spac,9,4,25,3,0.375
+words,pseudoword,long,lomanube,9,4,25,1,0.09027777777777778
+words,pseudoword,long,lomanube,9,4,25,2,0.18055555555555555
+words,pseudoword,long,lomanube,9,4,25,3,0.24074074074074073
+words,pseudoword,long,pannesquier,9,4,25,1,0.05555555555555555
+words,pseudoword,long,pannesquier,9,4,25,2,0.10185185185185185
+words,pseudoword,long,pannesquier,9,4,25,3,0.1527777777777778
+numerals,separator,short,2’497,9,4,25,1,0.2638888888888889
+numerals,separator,short,2’497,9,4,25,2,0.5277777777777778
+numerals,separator,short,2’497,9,4,25,3,0.5277777777777778
+numerals,separator,short,4'976,9,4,25,1,0.2986111111111111
+numerals,separator,short,4'976,9,4,25,2,0.5972222222222222
+numerals,separator,short,4'976,9,4,25,3,0.5972222222222222
+numerals,separator,long,857'491'326,9,4,25,1,0.287037037037037
+numerals,separator,long,857'491'326,9,4,25,2,0.5166666666666667
+numerals,separator,long,857'491'326,9,4,25,3,0.8611111111111112
+numerals,separator,long,2'137'954’867,9,4,25,1,0.2638888888888889
+numerals,separator,long,2'137'954’867,9,4,25,2,0.5277777777777778
+numerals,separator,long,2'137'954’867,9,4,25,3,0.6597222222222222
+numerals,no separator,short,6124,9,4,25,1,0.2569444444444444
+numerals,no separator,short,6124,9,4,25,2,0.5138888888888888
+numerals,no separator,short,6124,9,4,25,3,0.5138888888888888
+numerals,separator,short,7'849,9,4,25,1,0.2916666666666667
+numerals,separator,short,7'849,9,4,25,2,0.5833333333333334
+numerals,separator,short,7'849,9,4,25,3,0.5833333333333334
+numerals,separator,long,19'582'743,9,4,25,1,0.2777777777777778
+numerals,separator,long,19'582'743,9,4,25,2,0.5555555555555556
+numerals,separator,long,19'582'743,9,4,25,3,0.7407407407407407
+numerals,separator,long,39'681'742'538,9,4,25,1,0.26515151515151514
+numerals,separator,long,39'681'742'538,9,4,25,2,0.4861111111111111
+numerals,separator,long,39'681'742'538,9,4,25,3,0.7291666666666666
+numerals,no separator,long,8627514359,9,4,25,1,0.31666666666666665
+numerals,no separator,long,8627514359,9,4,25,2,0.6333333333333333
+numerals,no separator,long,8627514359,9,4,25,3,0.7916666666666666
+numerals,no separator,long,4863167295,9,4,25,1,0.27222222222222225
+numerals,no separator,long,4863167295,9,4,25,2,0.5444444444444445
+numerals,no separator,long,4863167295,9,4,25,3,0.6805555555555556
+numerals,separator,short,9'736,9,4,25,1,0.2569444444444444
+numerals,separator,short,9'736,9,4,25,2,0.5138888888888888
+numerals,separator,short,9'736,9,4,25,3,0.5138888888888888
+numerals,separator,long,6'178'249’358,9,4,25,1,0.29444444444444445
+numerals,separator,long,6'178'249’358,9,4,25,2,0.5888888888888889
+numerals,separator,long,6'178'249’358,9,4,25,3,0.7361111111111112
+numerals,no separator,long,37862951462,9,4,25,1,0.2727272727272727
+numerals,no separator,long,37862951462,9,4,25,2,0.5
+numerals,no separator,long,37862951462,9,4,25,3,0.75
+numerals,separator,long,82'745'961'354,9,4,25,1,0.26262626262626265
+numerals,separator,long,82'745'961'354,9,4,25,2,0.48148148148148145
+numerals,separator,long,82'745'961'354,9,4,25,3,0.7222222222222222
+numerals,no separator,short,9351,9,4,25,1,0.2361111111111111
+numerals,no separator,short,9351,9,4,25,2,0.4722222222222222
+numerals,no separator,short,9351,9,4,25,3,0.4722222222222222
+numerals,no separator,long,175928346,9,4,25,1,0.25925925925925924
+numerals,no separator,long,175928346,9,4,25,2,0.4666666666666667
+numerals,no separator,long,175928346,9,4,25,3,0.7777777777777778
+numerals,no separator,short,4579,9,4,25,1,0.2638888888888889
+numerals,no separator,short,4579,9,4,25,2,0.5277777777777778
+numerals,no separator,short,4579,9,4,25,3,0.5277777777777778
+numerals,no separator,long,57468391,9,4,25,1,0.2743055555555556
+numerals,no separator,long,57468391,9,4,25,2,0.5486111111111112
+numerals,no separator,long,57468391,9,4,25,3,0.7314814814814814
+numerals,no separator,long,3158963472,9,4,25,1,0.2638888888888889
+numerals,no separator,long,3158963472,9,4,25,2,0.5277777777777778
+numerals,no separator,long,3158963472,9,4,25,3,0.6597222222222222
+numerals,no separator,short,5862,9,4,25,1,0.2708333333333333
+numerals,no separator,short,5862,9,4,25,2,0.5416666666666666
+numerals,no separator,short,5862,9,4,25,3,0.5416666666666666
+numerals,separator,long,7’849’125’463,9,4,25,1,0.3027777777777778
+numerals,separator,long,7’849’125’463,9,4,25,2,0.6055555555555556
+numerals,separator,long,7’849’125’463,9,4,25,3,0.7569444444444444
+numerals,separator,long,536'287'419,9,4,25,1,0.2469135802469136
+numerals,separator,long,536'287'419,9,4,25,2,0.4444444444444444
+numerals,separator,long,536'287'419,9,4,25,3,0.7407407407407407
+numerals,no separator,long,938426157,9,4,25,1,0.2685185185185185
+numerals,no separator,long,938426157,9,4,25,2,0.4833333333333333
+numerals,no separator,long,938426157,9,4,25,3,0.8055555555555556
+numerals,no separator,short,3127,9,4,25,1,0.2638888888888889
+numerals,no separator,short,3127,9,4,25,2,0.5277777777777778
+numerals,no separator,short,3127,9,4,25,3,0.5277777777777778
+numerals,separator,long,43'829'516,9,4,25,1,0.2534722222222222
+numerals,separator,long,43'829'516,9,4,25,2,0.5069444444444444
+numerals,separator,long,43'829'516,9,4,25,3,0.6759259259259259
+numerals,no separator,short,3748,9,4,25,1,0.22916666666666666
+numerals,no separator,short,3748,9,4,25,2,0.4583333333333333
+numerals,no separator,short,3748,9,4,25,3,0.4583333333333333
+numerals,no separator,short,8597,9,4,25,1,0.2777777777777778
+numerals,no separator,short,8597,9,4,25,2,0.5555555555555556
+numerals,no separator,short,8597,9,4,25,3,0.5555555555555556
+numerals,separator,long,327'569'184,9,4,25,1,0.2685185185185185
+numerals,separator,long,327'569'184,9,4,25,2,0.4833333333333333
+numerals,separator,long,327'569'184,9,4,25,3,0.8055555555555556
+numerals,no separator,long,24739165,9,4,25,1,0.2881944444444444
+numerals,no separator,long,24739165,9,4,25,2,0.5763888888888888
+numerals,no separator,long,24739165,9,4,25,3,0.7685185185185185
+numerals,no separator,short,6925,9,4,25,1,0.2777777777777778
+numerals,no separator,short,6925,9,4,25,2,0.5555555555555556
+numerals,no separator,short,6925,9,4,25,3,0.5555555555555556
+numerals,separator,long,23'914'856'297,9,4,25,1,0.2777777777777778
+numerals,separator,long,23'914'856'297,9,4,25,2,0.5092592592592592
+numerals,separator,long,23'914'856'297,9,4,25,3,0.7638888888888888
+numerals,separator,short,2'391,9,4,25,1,0.2361111111111111
+numerals,separator,short,2'391,9,4,25,2,0.4722222222222222
+numerals,separator,short,2'391,9,4,25,3,0.4722222222222222
+numerals,no separator,long,624731958,9,4,25,1,0.2839506172839506
+numerals,no separator,long,624731958,9,4,25,2,0.5111111111111111
+numerals,no separator,long,624731958,9,4,25,3,0.8518518518518517
+numerals,separator,short,6'578,9,4,25,1,0.2569444444444444
+numerals,separator,short,6'578,9,4,25,2,0.5138888888888888
+numerals,separator,short,6'578,9,4,25,3,0.5138888888888888
+numerals,no separator,long,16259874317,9,4,25,1,0.3005050505050505
+numerals,no separator,long,16259874317,9,4,25,2,0.5509259259259259
+numerals,no separator,long,16259874317,9,4,25,3,0.8263888888888888
+numerals,separator,short,1'549,9,4,25,1,0.2638888888888889
+numerals,separator,short,1'549,9,4,25,2,0.5277777777777778
+numerals,separator,short,1'549,9,4,25,3,0.5277777777777778
+numerals,no separator,short,7524,9,4,25,1,0.2569444444444444
+numerals,no separator,short,7524,9,4,25,2,0.5138888888888888
+numerals,no separator,short,7524,9,4,25,3,0.5138888888888888
+numerals,separator,short,6'814,9,4,25,1,0.20833333333333334
+numerals,separator,short,6'814,9,4,25,2,0.4166666666666667
+numerals,separator,short,6'814,9,4,25,3,0.4166666666666667
+numerals,separator,long,97'483'261,9,4,25,1,0.2569444444444444
+numerals,separator,long,97'483'261,9,4,25,2,0.5138888888888888
+numerals,separator,long,97'483'261,9,4,25,3,0.6851851851851851
+numerals,separator,short,5'482,9,4,25,1,0.25
+numerals,separator,short,5'482,9,4,25,2,0.5
+numerals,separator,short,5'482,9,4,25,3,0.5
+numerals,no separator,short,1293,9,4,25,1,0.2013888888888889
+numerals,no separator,short,1293,9,4,25,2,0.4027777777777778
+numerals,no separator,short,1293,9,4,25,3,0.4027777777777778
+numerals,separator,short,3'165,9,4,25,1,0.25
+numerals,separator,short,3'165,9,4,25,2,0.5
+numerals,separator,short,3'165,9,4,25,3,0.5
+numerals,no separator,short,2638,9,4,25,1,0.2222222222222222
+numerals,no separator,short,2638,9,4,25,2,0.4444444444444444
+numerals,no separator,short,2638,9,4,25,3,0.4444444444444444
+numerals,no separator,short,1362,9,4,25,1,0.25
+numerals,no separator,short,1362,9,4,25,2,0.5
+numerals,no separator,short,1362,9,4,25,3,0.5
+numerals,no separator,long,97654328164,9,4,25,1,0.28787878787878785
+numerals,no separator,long,97654328164,9,4,25,2,0.5277777777777778
+numerals,no separator,long,97654328164,9,4,25,3,0.7916666666666666
+numerals,separator,short,8'743,9,4,25,1,0.2638888888888889
+numerals,separator,short,8'743,9,4,25,2,0.5277777777777778
+numerals,separator,short,8'743,9,4,25,3,0.5277777777777778
+numerals,separator,short,3’618,9,4,25,1,0.2222222222222222
+numerals,separator,short,3’618,9,4,25,2,0.4444444444444444
+numerals,separator,short,3’618,9,4,25,3,0.4444444444444444
+numerals,no separator,long,76951238,9,4,25,1,0.2604166666666667
+numerals,no separator,long,76951238,9,4,25,2,0.5208333333333334
+numerals,no separator,long,76951238,9,4,25,3,0.6944444444444444
