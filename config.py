@@ -37,6 +37,12 @@ AGGLOMERATIVE_LINKAGE = "complete"
 # Postprocessing: discard clusters containing fewer than this many fixations.
 AGGLOMERATIVE_MIN_CLUSTER_SIZE = 2
 
+# Settings used for the three-method comparison in the thesis.
+THESIS_AGGLOMERATIVE_PARAMETERS = {
+    "distance_threshold_px": 40.0,
+    "linkage": "average",
+    "min_cluster_size": 2,
+}
 
 # GMM: exploratory defaults; tune on independent validation data.
 # Number of components is selected by minimum BIC for each trial.

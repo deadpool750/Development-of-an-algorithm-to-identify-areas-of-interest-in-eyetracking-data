@@ -5,7 +5,7 @@ import argparse
 import re
 from pathlib import Path
 
-from config import AOI_METHOD, DATA_DIR, OUTPUT_DIR
+from config import AOI_METHOD, DATA_DIR, OUTPUT_DIR, THESIS_AGGLOMERATIVE_PARAMETERS
 from src.aoi.runner import AVAILABLE_AOI_METHODS
 from src.pipeline import (
     process_all_participants,
@@ -32,8 +32,13 @@ def main() -> None:
     )
     parser.add_argument("--html", action="store_true", help="Generate existing interactive visualizations")
     parser.add_argument(
-        "--aoi-method", choices=AVAILABLE_AOI_METHODS, default=AOI_METHOD,
+        "--aoi-method", choices=AVAILABLE_AOI_METHODS,
         help="AOI algorithm: dbscan, agglomerative or gmm.",
+    )
+    parser.add_argument(
+        "--agg-profile", choices=("thesis-comparison",),
+        help="Select agglomerative settings used for the thesis comparison. "
+             "Explicit distance, linkage and cluster-size options override the profile.",
     )
     parser.add_argument(
         "--aoi-only", action="store_true",
@@ -71,12 +76,18 @@ def main() -> None:
                         help="GMM random seed")
     args = parser.parse_args()
 
+    if args.agg_profile and args.aoi_method not in (None, "agglomerative"):
+        parser.error("--agg-profile requires the agglomerative method")
+    if args.aoi_method is None:
+        args.aoi_method = "agglomerative" if args.agg_profile else AOI_METHOD
     if args.aoi_only and args.no_aoi:
         parser.error("--aoi-only cannot be combined with --no-aoi")
     if args.aoi_only and args.html:
         parser.error("--html is available only when processing raw gaze data")
     dbscan_flags = args.eps is not None or args.min_samples is not None
-    agglomerative_flags = args.distance_threshold is not None or args.linkage is not None
+    agglomerative_flags = (
+        args.agg_profile is not None or args.distance_threshold is not None or args.linkage is not None
+    )
     gmm_flags = any(v is not None for v in (
         args.max_components, args.covariance_type, args.min_confidence,
         args.reg_covar, args.n_init, args.random_state,
@@ -109,6 +120,8 @@ def main() -> None:
             "random_state": args.random_state,
         }.items() if v is not None
     }
+    if args.agg_profile:
+        parameters = {**THESIS_AGGLOMERATIVE_PARAMETERS, **parameters}
 
     if args.aoi_only:
         if args.participant:

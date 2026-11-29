@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -66,8 +68,18 @@ class TestComparison(unittest.TestCase):
             argv = ["--input-dir", str(inp), "--out-dir", str(out),
                     "--stability", "--stability-trials-per-participant", "1",
                     "--stability-repeats", "2", "--seed", "13"]
-            with contextlib.redirect_stdout(io.StringIO()):
+            with (
+                contextlib.redirect_stdout(io.StringIO()),
+                patch.object(compare, "detect_aois_agglomerative",
+                             wraps=compare.detect_aois_agglomerative) as detector,
+            ):
                 compare.main(argv)
+            expected_params = {"distance_threshold_px": 40, "linkage": "average", "min_cluster_size": 2}
+            self.assertTrue(detector.called)
+            for invocation in detector.call_args_list:
+                self.assertEqual(invocation.kwargs, expected_params)
+            metadata = json.loads((out / "run_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(metadata["algorithms"]["Agglomerative"], expected_params)
             expected = ["overall_comparison.csv", "per_participant_comparison.csv",
                         "per_trial_comparison.csv", "pairwise_agreement_per_trial.csv",
                         "pairwise_agreement_summary.csv", "trial_disagreements.csv",
@@ -93,6 +105,28 @@ class TestComparison(unittest.TestCase):
             self.assertEqual(set(trials["CATEGORY"]), {"Short - Words", "Long - Words"})
             report = (out / "COMPARISON_REPORT.md").read_text(encoding="utf-8")
             self.assertIn("ground-truth AOI accuracy", report)
+
+    def test_explicit_agglomerative_comparison_overrides(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            inp = root / "fixations"
+            (inp / "01").mkdir(parents=True)
+            trial = fake_fixations("01").loc[lambda df: df.TRIAL_INDEX == 1]
+            trial.to_csv(inp / "01/01_fixations.csv", index=False)
+            out = root / "comparison"
+            with (
+                contextlib.redirect_stdout(io.StringIO()),
+                patch("matplotlib.figure.Figure.savefig"),
+                patch.object(compare, "detect_aois_agglomerative",
+                             wraps=compare.detect_aois_agglomerative) as detector,
+            ):
+                compare.main(["--input-dir", str(inp), "--out-dir", str(out),
+                              "--agg-distance", "65", "--agg-linkage", "single"])
+            expected = {"distance_threshold_px": 65, "linkage": "single", "min_cluster_size": 2}
+            detector.assert_called_once()
+            self.assertEqual(detector.call_args.kwargs, expected)
+            metadata = json.loads((out / "run_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(metadata["algorithms"]["Agglomerative"], expected)
 
 
 if __name__ == "__main__":
