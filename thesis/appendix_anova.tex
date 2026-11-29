@@ -1,0 +1,873 @@
+\chapter{Analysis of variance for AOI ratios}
+\label{app:anova-aoi}
+
+SS is the sum of squares, MS the mean square and df the degrees of freedom. Stars use unrounded \(p\)-values (* \(p<0.05\), ** \(p<0.001\), *** \(p<0.0001\)).
+
+\begingroup
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+
+\section[Size and radius for numerals]{Numerals by size and radius}
+The worksheet \texttt{Agglomerrative\_Numerals} reports these tests. Size is the minimum neighbourhood size (\texttt{MIN\_SAMPLES}) and radius is the neighbourhood radius in pixels (\texttt{EPS\_PX}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for long numerals without separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-no-separator-long-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 1.36 & 0.679 & 1090 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.771 & 0.386 & 616 & \(<0.0001\) & *** \\
+    Size \(\times\) radius & 4 & 0.378 & 0.0944 & 151 & \(<0.0001\) & *** \\
+    Error & 99 & 0.0619 & 0.000626 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for long numerals without separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-no-separator-long-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 4.93 & 2.47 & 574 & \(<0.0001\) & *** \\
+    Radius & 2 & 2.81 & 1.41 & 327 & \(<0.0001\) & *** \\
+    Size \(\times\) radius & 4 & 1.37 & 0.343 & 79.8 & \(<0.0001\) & *** \\
+    Error & 99 & 0.425 & 0.00430 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for long numerals without separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-no-separator-long-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 10.1 & 5.07 & 507 & \(<0.0001\) & *** \\
+    Radius & 2 & 5.73 & 2.87 & 287 & \(<0.0001\) & *** \\
+    Size \(\times\) radius & 4 & 2.82 & 0.705 & 70.5 & \(<0.0001\) & *** \\
+    Error & 99 & 0.990 & 0.0100 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for short numerals without separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-no-separator-short-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 1.22 & 0.609 & 469 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0192 & 0.00960 & 7.40 & 0.00101 & * \\
+    Size \(\times\) radius & 4 & 0.184 & 0.0461 & 35.5 & \(<0.0001\) & *** \\
+    Error & 99 & 0.129 & 0.00130 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for short numerals without separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-no-separator-short-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 4.87 & 2.43 & 469 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0768 & 0.0384 & 7.40 & 0.00101 & * \\
+    Size \(\times\) radius & 4 & 0.738 & 0.184 & 35.5 & \(<0.0001\) & *** \\
+    Error & 99 & 0.514 & 0.00519 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for short numerals without separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-no-separator-short-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 4.87 & 2.43 & 469 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0768 & 0.0384 & 7.40 & 0.00101 & * \\
+    Size \(\times\) radius & 4 & 0.738 & 0.184 & 35.5 & \(<0.0001\) & *** \\
+    Error & 99 & 0.514 & 0.00519 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for long numerals with separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-separator-long-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 2.46 & 1.23 & 2630 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0137 & 0.00686 & 14.7 & \(<0.0001\) & *** \\
+    Size \(\times\) radius & 4 & 0.274 & 0.0686 & 147 & \(<0.0001\) & *** \\
+    Error & 99 & 0.0463 & 0.000467 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for long numerals with separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-separator-long-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 8.96 & 4.48 & 1370 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0504 & 0.0252 & 7.71 & 0.000775 & ** \\
+    Size \(\times\) radius & 4 & 1.00 & 0.251 & 76.8 & \(<0.0001\) & *** \\
+    Error & 99 & 0.324 & 0.00327 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for long numerals with separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-separator-long-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 18.3 & 9.15 & 1230 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.102 & 0.0510 & 6.84 & 0.00165 & * \\
+    Size \(\times\) radius & 4 & 2.03 & 0.507 & 68.0 & \(<0.0001\) & *** \\
+    Error & 99 & 0.738 & 0.00746 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for short numerals with separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-separator-short-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 1.82 & 0.911 & 741 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.00551 & 0.00275 & 2.24 & 0.112 &  \\
+    Size \(\times\) radius & 4 & 0.196 & 0.0491 & 39.9 & \(<0.0001\) & *** \\
+    Error & 99 & 0.122 & 0.00123 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for short numerals with separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-separator-short-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 7.29 & 3.64 & 741 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0220 & 0.0110 & 2.24 & 0.112 &  \\
+    Size \(\times\) radius & 4 & 0.785 & 0.196 & 39.9 & \(<0.0001\) & *** \\
+    Error & 99 & 0.487 & 0.00492 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for short numerals with separators (size and radius).}
+  \label{tab:anova-size-radius-numerals-separator-short-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 7.29 & 3.64 & 741 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0220 & 0.0110 & 2.24 & 0.112 &  \\
+    Size \(\times\) radius & 4 & 0.785 & 0.196 & 39.9 & \(<0.0001\) & *** \\
+    Error & 99 & 0.487 & 0.00492 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+\clearpage
+
+\section[Size and radius for lexical stimuli]{Words and pseudowords by size and radius}
+The worksheet \texttt{Agglomerrative\_Words} reports these tests. Size is the minimum neighbourhood size (\texttt{MIN\_SAMPLES}) and radius is the neighbourhood radius in pixels (\texttt{EPS\_PX}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for long pseudowords (size and radius).}
+  \label{tab:anova-size-radius-words-pseudoword-long-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 0.922 & 0.461 & 638 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0119 & 0.00596 & 8.25 & 0.000485 & ** \\
+    Size \(\times\) radius & 4 & 0.0113 & 0.00281 & 3.90 & 0.00557 & * \\
+    Error & 99 & 0.0715 & 0.000722 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for long pseudowords (size and radius).}
+  \label{tab:anova-size-radius-words-pseudoword-long-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 3.38 & 1.69 & 425 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0433 & 0.0217 & 5.45 & 0.00570 & * \\
+    Size \(\times\) radius & 4 & 0.0420 & 0.0105 & 2.64 & 0.0382 & * \\
+    Error & 99 & 0.394 & 0.00398 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for long pseudowords (size and radius).}
+  \label{tab:anova-size-radius-words-pseudoword-long-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 6.78 & 3.39 & 941 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0887 & 0.0443 & 12.3 & \(<0.0001\) & *** \\
+    Size \(\times\) radius & 4 & 0.0821 & 0.0205 & 5.70 & 0.000361 & ** \\
+    Error & 99 & 0.356 & 0.00360 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for short pseudowords (size and radius).}
+  \label{tab:anova-size-radius-words-pseudoword-short-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 0.774 & 0.387 & 565 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0127 & 0.00637 & 9.31 & 0.000198 & ** \\
+    Size \(\times\) radius & 4 & 0.0441 & 0.0110 & 16.1 & \(<0.0001\) & *** \\
+    Error & 99 & 0.0678 & 0.000685 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for short pseudowords (size and radius).}
+  \label{tab:anova-size-radius-words-pseudoword-short-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 3.09 & 1.55 & 565 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0510 & 0.0255 & 9.31 & 0.000198 & ** \\
+    Size \(\times\) radius & 4 & 0.177 & 0.0441 & 16.1 & \(<0.0001\) & *** \\
+    Error & 99 & 0.271 & 0.00274 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for short pseudowords (size and radius).}
+  \label{tab:anova-size-radius-words-pseudoword-short-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 3.09 & 1.55 & 565 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0510 & 0.0255 & 9.31 & 0.000198 & ** \\
+    Size \(\times\) radius & 4 & 0.177 & 0.0441 & 16.1 & \(<0.0001\) & *** \\
+    Error & 99 & 0.271 & 0.00274 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for long words (size and radius).}
+  \label{tab:anova-size-radius-words-word-long-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 0.524 & 0.262 & 582 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.00862 & 0.00431 & 9.58 & 0.000157 & ** \\
+    Size \(\times\) radius & 4 & 0.00225 & 0.000562 & 1.25 & 0.295 &  \\
+    Error & 99 & 0.0445 & 0.000450 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for long words (size and radius).}
+  \label{tab:anova-size-radius-words-word-long-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 1.92 & 0.958 & 445 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0317 & 0.0159 & 7.36 & 0.00104 & * \\
+    Size \(\times\) radius & 4 & 0.00826 & 0.00206 & 0.958 & 0.434 &  \\
+    Error & 99 & 0.213 & 0.00215 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for long words (size and radius).}
+  \label{tab:anova-size-radius-words-word-long-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 3.89 & 1.94 & 492 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0636 & 0.0318 & 8.04 & 0.000580 & ** \\
+    Size \(\times\) radius & 4 & 0.0170 & 0.00425 & 1.08 & 0.373 &  \\
+    Error & 99 & 0.391 & 0.00395 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for short words (size and radius).}
+  \label{tab:anova-size-radius-words-word-short-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 0.725 & 0.362 & 421 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0142 & 0.00708 & 8.23 & 0.000494 & ** \\
+    Size \(\times\) radius & 4 & 0.0444 & 0.0111 & 12.9 & \(<0.0001\) & *** \\
+    Error & 99 & 0.0852 & 0.000860 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for short words (size and radius).}
+  \label{tab:anova-size-radius-words-word-short-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 2.90 & 1.45 & 421 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0566 & 0.0283 & 8.23 & 0.000494 & ** \\
+    Size \(\times\) radius & 4 & 0.177 & 0.0444 & 12.9 & \(<0.0001\) & *** \\
+    Error & 99 & 0.341 & 0.00344 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for short words (size and radius).}
+  \label{tab:anova-size-radius-words-word-short-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Size & 2 & 2.90 & 1.45 & 421 & \(<0.0001\) & *** \\
+    Radius & 2 & 0.0566 & 0.0283 & 8.23 & 0.000494 & ** \\
+    Size \(\times\) radius & 4 & 0.177 & 0.0444 & 12.9 & \(<0.0001\) & *** \\
+    Error & 99 & 0.341 & 0.00344 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+\clearpage
+
+\section[Threshold and linkage for numerals]{Numerals by threshold and linkage}
+The worksheet \texttt{DbScan\_Numerals} reports these tests. Threshold is the distance threshold in pixels (\texttt{DISTANCE\_THRESHOLD\_PX}). Linkage is the linkage criterion (\texttt{LINKAGE}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for long numerals without separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-no-separator-long-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 10.2 & 2.04 & 756 & \(<0.0001\) & *** \\
+    Linkage & 1 & 1.93 & 1.93 & 713 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0422 & 0.00844 & 3.12 & 0.0107 & * \\
+    Error & 132 & 0.357 & 0.00270 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for long numerals without separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-no-separator-long-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 37.3 & 7.46 & 425 & \(<0.0001\) & *** \\
+    Linkage & 1 & 7.03 & 7.03 & 401 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.155 & 0.0310 & 1.77 & 0.124 &  \\
+    Error & 132 & 2.31 & 0.0175 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for long numerals without separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-no-separator-long-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 75.7 & 15.1 & 764 & \(<0.0001\) & *** \\
+    Linkage & 1 & 14.3 & 14.3 & 720 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.312 & 0.0625 & 3.15 & 0.0101 & * \\
+    Error & 132 & 2.61 & 0.0198 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for short numerals without separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-no-separator-short-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 2.74 & 0.547 & 337 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.538 & 0.538 & 331 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0221 & 0.00441 & 2.71 & 0.0228 & * \\
+    Error & 132 & 0.215 & 0.00163 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for short numerals without separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-no-separator-short-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 10.9 & 2.19 & 337 & \(<0.0001\) & *** \\
+    Linkage & 1 & 2.15 & 2.15 & 331 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0883 & 0.0177 & 2.71 & 0.0228 & * \\
+    Error & 132 & 0.858 & 0.00650 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for short numerals without separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-no-separator-short-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 10.9 & 2.19 & 337 & \(<0.0001\) & *** \\
+    Linkage & 1 & 2.15 & 2.15 & 331 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0883 & 0.0177 & 2.71 & 0.0228 & * \\
+    Error & 132 & 0.858 & 0.00650 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for long numerals with separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-separator-long-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 3.52 & 0.703 & 891 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.577 & 0.577 & 730 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0239 & 0.00478 & 6.06 & \(<0.0001\) & *** \\
+    Error & 132 & 0.104 & 0.000789 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for long numerals with separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-separator-long-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 12.9 & 2.57 & 324 & \(<0.0001\) & *** \\
+    Linkage & 1 & 2.11 & 2.11 & 266 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0867 & 0.0173 & 2.18 & 0.0598 &  \\
+    Error & 132 & 1.05 & 0.00794 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for long numerals with separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-separator-long-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 26.0 & 5.20 & 494 & \(<0.0001\) & *** \\
+    Linkage & 1 & 4.26 & 4.26 & 404 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.180 & 0.0360 & 3.42 & 0.00617 & * \\
+    Error & 132 & 1.39 & 0.0105 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for short numerals with separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-separator-short-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 2.97 & 0.593 & 432 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.605 & 0.605 & 440 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0269 & 0.00539 & 3.92 & 0.00240 & * \\
+    Error & 132 & 0.181 & 0.00137 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for short numerals with separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-separator-short-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 11.9 & 2.37 & 432 & \(<0.0001\) & *** \\
+    Linkage & 1 & 2.42 & 2.42 & 440 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.108 & 0.0215 & 3.92 & 0.00240 & * \\
+    Error & 132 & 0.725 & 0.00549 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for short numerals with separators (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-numerals-separator-short-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 11.9 & 2.37 & 432 & \(<0.0001\) & *** \\
+    Linkage & 1 & 2.42 & 2.42 & 440 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.108 & 0.0215 & 3.92 & 0.00240 & * \\
+    Error & 132 & 0.725 & 0.00549 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+\clearpage
+
+\section[Threshold and linkage for lexical stimuli]{Words and pseudowords by threshold and linkage}
+The worksheet \texttt{DbScan\_Words} reports these tests. Threshold is the distance threshold in pixels (\texttt{DISTANCE\_THRESHOLD\_PX}). Linkage is the linkage criterion (\texttt{LINKAGE}).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for long pseudowords (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-pseudoword-long-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 0.226 & 0.0453 & 34.1 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.0461 & 0.0461 & 34.7 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.00733 & 0.00147 & 1.10 & 0.362 &  \\
+    Error & 132 & 0.175 & 0.00133 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for long pseudowords (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-pseudoword-long-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 0.839 & 0.168 & 21.6 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.169 & 0.169 & 21.8 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0265 & 0.00529 & 0.683 & 0.637 &  \\
+    Error & 132 & 1.02 & 0.00775 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for long pseudowords (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-pseudoword-long-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 1.65 & 0.331 & 56.0 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.342 & 0.342 & 58.0 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0549 & 0.0110 & 1.86 & 0.105 &  \\
+    Error & 132 & 0.779 & 0.00590 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for long words (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-word-long-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 0.0528 & 0.0106 & 16.9 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.0129 & 0.0129 & 20.7 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.00204 & 0.000408 & 0.654 & 0.659 &  \\
+    Error & 132 & 0.0823 & 0.000624 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for long words (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-word-long-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 0.195 & 0.0390 & 10.7 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.0476 & 0.0476 & 13.1 & 0.000427 & ** \\
+    Threshold \(\times\) linkage & 5 & 0.00747 & 0.00149 & 0.410 & 0.841 &  \\
+    Error & 132 & 0.481 & 0.00365 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for long words (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-word-long-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 0.398 & 0.0796 & 14.8 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.0967 & 0.0967 & 18.0 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0152 & 0.00305 & 0.568 & 0.725 &  \\
+    Error & 132 & 0.709 & 0.00537 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for short pseudowords (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-pseudoword-short-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 0.570 & 0.114 & 158 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.0955 & 0.0955 & 132 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0114 & 0.00227 & 3.15 & 0.0101 & * \\
+    Error & 132 & 0.0952 & 0.000721 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for short pseudowords (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-pseudoword-short-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 2.28 & 0.456 & 158 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.382 & 0.382 & 132 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0455 & 0.00910 & 3.15 & 0.0101 & * \\
+    Error & 132 & 0.381 & 0.00288 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for short pseudowords (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-pseudoword-short-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 2.28 & 0.456 & 158 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.382 & 0.382 & 132 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0455 & 0.00910 & 3.15 & 0.0101 & * \\
+    Error & 132 & 0.381 & 0.00288 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 1 for short words (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-word-short-g1}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 0.308 & 0.0617 & 75.1 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.0432 & 0.0432 & 52.5 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.00518 & 0.00104 & 1.26 & 0.285 &  \\
+    Error & 132 & 0.108 & 0.000822 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 2 for short words (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-word-short-g2}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 1.23 & 0.247 & 75.1 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.173 & 0.173 & 52.5 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0207 & 0.00414 & 1.26 & 0.285 &  \\
+    Error & 132 & 0.434 & 0.00329 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{AOI Ratio Group 3 for short words (threshold and linkage).}
+  \label{tab:anova-threshold-linkage-words-word-short-g3}
+  \begin{tabular}{lrrrrrc}
+    \hline
+    Effect & df & SS & MS & \(F\) & \(p\) & Sig. \\
+    \hline
+    Threshold & 5 & 1.23 & 0.247 & 75.1 & \(<0.0001\) & *** \\
+    Linkage & 1 & 0.173 & 0.173 & 52.5 & \(<0.0001\) & *** \\
+    Threshold \(\times\) linkage & 5 & 0.0207 & 0.00414 & 1.26 & 0.285 &  \\
+    Error & 132 & 0.434 & 0.00329 &  &  &  \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\clearpage
+\endgroup
