@@ -1,9 +1,13 @@
 """Final reproducible comparison of DBSCAN, Agglomerative and GMM on I-DT fixations.
 
 Run from project root:
-    python tests/compare_aoi_methods.py
-    python tests/compare_aoi_methods.py --participants 1 --plot-participant 1 --plot-trials 1 3 10 57 58 83 --offset-y 40
-    python tests/compare_aoi_methods.py --stability --stability-trials-per-participant 2 --stability-repeats 5
+    python experiments/compare_aoi_methods.py
+    python experiments/compare_aoi_methods.py --participants 1 --plot-participant 1 --plot-trials 1 3 10 57 58 83 --offset-y 40
+    python experiments/compare_aoi_methods.py --stability --stability-trials-per-participant 2 --stability-repeats 5
+
+The comparison uses the thesis agglomerative profile by default. To apply it
+to a participant's saved I-DT fixations with the main pipeline, run:
+    python main.py 01 --aoi-only --agg-profile thesis-comparison
 
 No I-DT recalculation and no modifications to the existing pipeline outputs.
 AOIs are spatial fixation clusters, NOT verified character-level AOIs.
@@ -37,7 +41,7 @@ from src.categories import categorize_stimulus
 from config import (
     GMM_MAX_COMPONENTS, GMM_COVARIANCE_TYPE, GMM_MIN_CLUSTER_SIZE,
     GMM_MIN_CONFIDENCE, GMM_REG_COVAR, GMM_N_INIT, GMM_RANDOM_STATE,
-    SCREEN_WIDTH, SCREEN_HEIGHT,
+    SCREEN_WIDTH, SCREEN_HEIGHT, THESIS_AGGLOMERATIVE_PARAMETERS,
 )
 
 
@@ -77,7 +81,7 @@ def method_parameters(args):
         "Agglomerative": {
             "distance_threshold_px": args.agg_distance,
             "linkage": args.agg_linkage,
-            "min_cluster_size": 2,
+            "min_cluster_size": THESIS_AGGLOMERATIVE_PARAMETERS["min_cluster_size"],
         },
         "GMM": {
             "max_components": GMM_MAX_COMPONENTS,
@@ -349,8 +353,10 @@ def main(argv=None):
     parser.add_argument("--input-dir", type=Path, default=Path("output"))
     parser.add_argument("--out-dir", type=Path, default=Path("results/comparison"))
     parser.add_argument("--participants", type=int, nargs="+", default=None)
-    parser.add_argument("--agg-linkage", choices=("average", "complete", "single"), default="average")
-    parser.add_argument("--agg-distance", type=float, default=40.0)
+    parser.add_argument("--agg-linkage", choices=("average", "complete", "single"),
+                        default=THESIS_AGGLOMERATIVE_PARAMETERS["linkage"])
+    parser.add_argument("--agg-distance", type=float,
+                        default=THESIS_AGGLOMERATIVE_PARAMETERS["distance_threshold_px"])
     parser.add_argument("--plot-participant", type=int, default=None)
     parser.add_argument("--plot-trials", type=int, nargs="+", default=None)
     parser.add_argument("--offset-x", type=float, default=0.0)

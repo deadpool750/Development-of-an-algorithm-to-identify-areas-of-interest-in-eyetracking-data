@@ -7,6 +7,7 @@ Tests are intentionally independent of private/raw participant data.
 """
 from __future__ import annotations
 
+import io
 import json
 import tempfile
 import unittest
@@ -17,6 +18,7 @@ import numpy as np
 import pandas as pd
 from pandas.testing import assert_frame_equal
 
+import main as cli
 from src.loader import load_raw_eyetracking_file
 from src.preprocessing import preprocess_gaze_data
 from src.fixations import detect_fixations_idt
@@ -48,6 +50,20 @@ def fixture_fixations(trials=(1,)):
                          "FIXATION_X": float(x), "FIXATION_Y": float(y),
                          "DURATION_MS": 160., "TrialTextShown": "unir"})
     return pd.DataFrame(rows)
+
+
+def write_raw_trial(path):
+    # Four time-separated I-DT fixations, two per spatial AOI.
+    records = []
+    for k, x in enumerate((100., 102., 400., 402.)):
+        for delta in range(0, 130, 10):
+            records.append({
+                "TRIAL_INDEX": 1, "TIMESTAMP": k * 300 + delta,
+                "LEFT_GAZE_X": x, "LEFT_GAZE_Y": 120.,
+                "RIGHT_GAZE_X": x, "RIGHT_GAZE_Y": 120.,
+                "TrialTextShown": "unir",
+            })
+    pd.DataFrame(records).to_csv(path, index=False)
 
 
 class TestInputAndIDT(unittest.TestCase):
@@ -227,17 +243,7 @@ class TestPipelineOutputs(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             raw_path = root / "01.txt"
-            records = []
-            # Four distinct, time-separated I-DT fixations, two per spatial AOI.
-            for k, x in enumerate((100., 102., 400., 402.)):
-                for delta in range(0, 130, 10):
-                    records.append({
-                        "TRIAL_INDEX": 1, "TIMESTAMP": k * 300 + delta,
-                        "LEFT_GAZE_X": x, "LEFT_GAZE_Y": 120.,
-                        "RIGHT_GAZE_X": x, "RIGHT_GAZE_Y": 120.,
-                        "TrialTextShown": "unir",
-                    })
-            pd.DataFrame(records).to_csv(raw_path, index=False)
+            write_raw_trial(raw_path)
             (root / "results").mkdir()
             with patch.object(pipeline, "OUTPUT_DIR", root / "results"):
                 with patch("builtins.print"):
@@ -249,6 +255,51 @@ class TestPipelineOutputs(unittest.TestCase):
             self.assertTrue((root / "results" / "01" / "01_fixations.csv").is_file())
             self.assertTrue((root / "results" / "01" / "aoi" / "dbscan_summary.csv").is_file())
             self.assertGreaterEqual(len(categories), 1)
+
+    def test_cli_agglomerative_parameters_reach_detector_and_metadata(self):
+        cases = [
+            (["--agg-profile", "thesis-comparison"], 40, "average", 2),
+            (["--aoi-method", "agglomerative"], 30, "complete", 2),
+            (["--aoi-method", "agglomerative", "--agg-profile", "thesis-comparison",
+              "--distance-threshold", "55", "--linkage", "single", "--min-cluster-size", "3"],
+             55, "single", 3),
+        ]
+        for flags, distance, linkage, size in cases:
+            with self.subTest(flags=flags), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                write_raw_trial(root / "01.txt")
+                (root / "results").mkdir()
+                with (
+                    patch.object(cli, "DATA_DIR", root),
+                    patch("src.pipeline.OUTPUT_DIR", root / "results"),
+                    patch("sys.argv", ["main.py", "01", *flags]),
+                    patch("builtins.print"),
+                    patch("src.aoi.runner.detect_aois_agglomerative",
+                          wraps=detect_aois_agglomerative) as detector,
+                ):
+                    cli.main()
+                expected = {"distance_threshold_px": distance, "linkage": linkage,
+                            "min_cluster_size": size}
+                detector.assert_called_once()
+                self.assertEqual(detector.call_args.kwargs, expected)
+                path = root / "results/01/aoi/agglomerative_metadata.json"
+                metadata = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(metadata["method"], "agglomerative")
+                self.assertEqual(metadata["parameters"], expected)
+
+    def test_cli_rejects_agglomerative_profile_with_another_method(self):
+        for method in ("dbscan", "gmm"):
+            with (
+                self.subTest(method=method),
+                patch("sys.argv", ["main.py", "--agg-profile", "thesis-comparison",
+                                   "--aoi-method", method]),
+                patch("sys.stderr", new_callable=io.StringIO),
+                patch.object(cli, "process_all_participants") as process,
+            ):
+                with self.assertRaises(SystemExit) as error:
+                    cli.main()
+                self.assertEqual(error.exception.code, 2)
+                process.assert_not_called()
 
     def test_save_writes_method_specific_files_without_overwriting_fixations(self):
         import src.pipeline as pipeline
