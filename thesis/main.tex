@@ -1,0 +1,3297 @@
+\documentclass[12pt,a4paper,twoside,openany]{book}
+
+\usepackage{pre}
+\usepackage{comment}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+%%3.6 do zupdatowania pod koniec z githuba
+
+%%% TITLE PAGE %%%
+
+\title
+    {
+    \vspace{-2.5cm}
+        {\includegraphics[width=.215\textwidth]{figs/PWrLogo.eps}} \par \vspace{1ex} \large{WROCŁAW UNIVERSITY OF SCIENCE AND TECHNOLOGY} 
+	\par \vspace{1ex}
+	{\scshape\large Faculty of Fundamental Problems of Technology\par}
+	\vspace{2cm}
+    {Bachelor thesis\par}  % Preserve either Bachelor or Master, not both.
+    \vspace{2cm}
+	{\Large{\bf Development of an algorithm to identify areas of interest in eyetracking data}}
+    }
+    
+\author
+    {
+    \vspace{1cm}
+    Author: Tomasz Michalski\\
+    Supervisor: Agnieszka Kazimierska, PhD
+    }
+\date{\vfill Wrocław~2026}
+
+%%% BEGINNING OF THE THESIS %%%
+
+\begin{document}
+
+\maketitle
+
+\afterpage{\blankpage}\clearpage
+
+\begin{flushright}
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    
+    {\em To my family}
+    % \vspace*{\fill}
+\end{flushright}
+
+\afterpage{\blankpage}\clearpage
+
+
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Eyetracking is a data collection and analysis method that enables the measurement of human visual activity by recording gaze points and fixations.
+Such data can later be used in many scientific fields, such as medicine, psychology, and human-computer interaction.
+One of the most important challenges when it comes to eyetracking data and its processing is correct identification of areas of interest, which are regions selected for separate analysis of viewing behaviour.
+The goal of this thesis is to create an algorithm that uses publicly available pre-recorded eyetracking data to identify areas of interest.
+The thesis presents fundamental concepts connected to eyetracking and the selected methods used for area of interest detection.
+Special emphasis is placed on three methods for clustering fixation positions: DBSCAN, agglomerative hierarchical clustering, and Gaussian mixture models.
+As the first part of this engineering thesis, an algorithm for preprocessing the raw eyetracking data was created and implemented.
+The proposed solution detects fixations using I-DT and groups their spatial coordinates to identify areas of interest.
+The detected fixations are compared with EyeLink reference fixations, while the AOI methods are compared using the same fixation input.
+This evaluation allows the behaviour of the methods and their main limitations to be examined.
+
+\noindent\textbf{Keywords:} eyetracking, areas of interest, AOI, fixations, I-DT, spatial clustering
+
+
+\chapter*{Streszczenie}
+\addcontentsline{toc}{chapter}{Streszczenie}
+
+Eyetracking jest metodą zbierania i analizy danych, która umożliwia pomiar ludzkiej aktywności wzrokowej poprzez rejestrowanie punktów spojrzenia oraz fiksacji.
+Takie dane mogą być później wykorzystywane w wielu dziedzinach naukowych, takich jak medycyna, psychologia oraz interakcja człowiek-komputer.
+Jednym z najważniejszych wyzwań, jeśli chodzi o dane eyetrackingowe i ich przetwarzanie, jest poprawna identyfikacja obszarów zainteresowania, czyli regionów wyodrębnionych do osobnej analizy zachowania wzrokowego.
+Celem niniejszej pracy jest stworzenie algorytmu, który wykorzystuje publicznie dostępne, wcześniej zarejestrowane dane eyetrackingowe do identyfikacji obszarów zainteresowania.
+Praca przedstawia podstawowe pojęcia związane z eyetrackingiem oraz wybrane metody wykorzystywane do detekcji obszarów zainteresowania.
+Szczególny nacisk położono na trzy metody grupowania pozycji fiksacji: DBSCAN, aglomeracyjne grupowanie hierarchiczne oraz modele mieszanin Gaussa.
+W pierwszej części niniejszej pracy inżynierskiej stworzono i zaimplementowano algorytm do wstępnego przetwarzania surowych danych eyetrackingowych.
+Proponowane rozwiązanie wykrywa fiksacje za pomocą algorytmu I-DT, a następnie grupuje ich współrzędne przestrzenne w celu identyfikacji obszarów zainteresowania.
+Wykryte fiksacje są porównywane z fiksacjami referencyjnymi systemu EyeLink, natomiast metody identyfikacji AOI są porównywane przy użyciu tego samego zbioru fiksacji wejściowych.
+Przeprowadzona ocena pozwala przeanalizować działanie poszczególnych metod oraz określić ich główne ograniczenia.
+
+\noindent\textbf{Słowa kluczowe:} eyetracking, obszary zainteresowania, AOI, fiksacje, I-DT, grupowanie przestrzenne
+
+
+
+\chapter{Introduction}\label{ch:intro}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% IT IS GOOD TO WRITE EACH SENTENCE IN A SEPARATE LINE,
+% BECAUSE THIS HELPS FIND A PARTICULAR SENTENCE BY SIMPLY
+% EYE-SCANNING THE LEFT EDGE OF THE .TEX FILE.
+% IT IS ALSO EASY TO SWITCH ON/OFF A PARTICULAR SENTENCE BY COMMENTING IT OUT.
+% BESIDES, IN REAL-TIME DISCUSSIONS ONE CAN REFER TO 
+% A PARTICULAR SENTENCE BY A SPECIFIC LINE OF THE .TEX FILE.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Motivation}\label{sec:motiv}
+
+Eye tracking records where a patient is looking and how their gaze moves over time.
+To analyse such recordings, gaze positions must be assigned to specific parts of the viewed image, text, or scene. 
+These parts are commonly referred to as areas of interest (AOIs). However, the way AOIs
+are defined can affect the results of the analysis ~\cite{introHessels2016}. 
+Manually defining AOIs is useful when the objects are known in advance. 
+However, this approach becomes difficult to apply consistently when working with different recordings or visual stimuli. 
+Automatic methods that identify areas of interest based on recorded gaze data may help to tackle this problem.
+Fixation locations do not show the complete picture of how a person processes
+visual information. 
+The order in which different regions are viewed is just as important. 
+Transitions between them can show differences in viewing strategies ~\cite{introChuk2014}.
+The motivation for this thesis is to connect the spatial organisation of gaze with its sequential nature. This thesis focuses on analysing both the spatial distribution of gaze and the sequence in which different regions are viewed. 
+The aim is to develop an algorithm for analysing previously recorded eye-tracking data and
+comparing automatically identified areas of interest with areas of interest defined
+using geometric calculation method.
+
+
+\section{Aim and scope}\label{sec:aimNscope}
+
+The main aim of this thesis is to create an algorithm that identifies areas of interest using eyetracking data.
+The solution presented in this thesis is based on eyetracking data processing from a publicly available dataset.
+The main focus is placed on automatic detection of potential areas of interest through spatial clustering of fixation positions.
+First, the data is preprocessed in order to remove invalid samples and to prepare the data for further calculations.
+In the next step, the algorithm groups the raw gaze data into fixations, which are then used to identify candidate areas of interest.
+The scope of the thesis includes an overview of the basic concepts connected with eyetracking, such as gaze points, fixations, saccades, and areas of interest.
+The practical part of the thesis consists of the design and implementation of the processing pipeline, along with data preprocessing, fixation detection, and identification of areas of interest.
+The thesis also discusses existing methods for area-of-interest detection and compares DBSCAN, agglomerative clustering, and Gaussian mixture models using the same fixation data.
+The comparison considers fixation assignment coverage, agreement with a geometric reference, and sensitivity to parameter settings and coordinate perturbations.
+It is intended to highlight the advantages of the methods, as well as their limitations.
+This thesis does not focus on collecting new eyetracking data, but rather on analysing a publicly available dataset.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%\textcolor{red}{1/ co to jest eyetracking, jak zbieramy dane; 2/ zastosowanie eyetrackingu - z naciskiem na medyczne; 3/ analiza danych eyetrackingowych - jakie parametry wyznaczamy; 4/ dotychczasowe podejścia do analizy danych, plusy i minusy; 5/ wprowadzenie do modeli Markowa;  }
+
+
+\chapter{Theoretical background}
+\label{ch:theoretical_background}
+
+Eye-tracking recordings describe where a person looks and how their
+gaze changes over time. Before these measurements can be used to
+study viewing behaviour, individual samples need to be checked,
+grouped into events, and related to the displayed stimulus.
+This chapter introduces these stages and the methods used in this
+thesis to identify areas of interest from fixation positions.
+
+\section{Eye tracking and data acquisition}
+\label{sec:eye_acquisition}
+
+\subsection{Basic principles of measurement}
+
+Eye tracking estimates a person's gaze position from measurements
+of the eyes. In screen-based experiments, the result is usually
+expressed as horizontal and vertical coordinates on the display.
+Each measurement is associated with a timestamp, which makes it
+possible to examine both the location and timing of eye movements.
+
+Many video-based eye trackers use infrared illumination and cameras
+to detect the pupil and reflections on the cornea. The relationship
+between these features and gaze position is established during
+calibration, when the participant looks at targets shown at known
+locations. Validation then checks how closely the estimated gaze
+positions correspond to the target positions.
+
+Screen-based systems are suited to experiments involving text,
+images, and computer interfaces. Head-mounted devices record gaze
+relative to a scene camera and allow greater freedom of movement,
+although relating the measurements to objects in the scene requires
+additional processing~\cite{introDuchowski2017}.
+
+The sampling frequency specifies the nominal number of measurements
+recorded per second. At 1000~Hz, consecutive samples are expected
+at intervals of 1~ms. The recorded timestamps remain necessary,
+however, because missing measurements can interrupt this sequence.
+
+Figure~\ref{fig:theory_eye_tracking_setup} illustrates the measurement principle of a
+screen-based eye tracker. The screen-coordinate convention is shown
+separately in Figure~\ref{fig:theory_screen_coordinates}. These schematics explain the
+general arrangement and do not reproduce the experimental apparatus.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_eye_tracking_setup.pdf}
+    \caption{Schematic measurement principle of a screen-based video eye tracker; geometry is not to scale.}
+    \label{fig:theory_eye_tracking_setup}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_screen_coordinates.pdf}
+    \caption{Screen-coordinate convention with the origin at the upper-left corner. The 1920 by 1080 pixel display is an illustrative example.}
+    \label{fig:theory_screen_coordinates}
+\end{figure}
+% Dodać czwarty wariant - mała precyzja i mała dokładność 
+
+\subsection{Data quality and preprocessing}
+
+Accuracy and precision describe different properties of an
+eye-tracking recording. Accuracy concerns the distance between
+the measured gaze position and the actual target. Precision
+describes the variability of repeated measurements.
+A tightly grouped set of samples can therefore be precise while
+still being displaced from the target. Data loss is a separate
+issue and describes the absence of usable measurements
+~\cite{introHolmqvist2012}.
+
+These distinctions matter when interpreting gaze plots.
+A small cluster of points does not establish that the observer
+looked at the exact location indicated by its centre.
+Figures~\ref{fig:theory_accuracy_high_precision_high}--\ref{fig:theory_accuracy_low_precision_low} illustrate four combinations
+of accuracy and precision using synthetic measurements and identical
+axis limits. The examples separate displacement from the true target
+from the spread of the recorded positions.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figures_theory/theory_accuracy_high_precision_high.pdf}
+    \caption{High accuracy and high precision: measurements are closely grouped around the true target, marked by a cross. Created in Python using synthetic data. All four accuracy and precision examples use identical axis limits.}
+    \label{fig:theory_accuracy_high_precision_high}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figures_theory/theory_accuracy_high_precision_low.pdf}
+    \caption{High accuracy and low precision: measurements are widely dispersed, but their mean coincides with the true target, marked by a cross. Created in Python using synthetic data. All four accuracy and precision examples use identical axis limits.}
+    \label{fig:theory_accuracy_high_precision_low}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figures_theory/theory_accuracy_low_precision_high.pdf}
+    \caption{Low accuracy and high precision: measurements are closely grouped but displaced from the true target, marked by a cross. Created in Python using synthetic data. All four accuracy and precision examples use identical axis limits.}
+    \label{fig:theory_accuracy_low_precision_high}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figures_theory/theory_accuracy_low_precision_low.pdf}
+    \caption{Low accuracy and low precision: measurements are widely dispersed and their mean is displaced from the true target, marked by a cross. Created in Python using synthetic data. All four accuracy and precision examples use identical axis limits.}
+    \label{fig:theory_accuracy_low_precision_low}
+\end{figure}
+
+Preprocessing should establish which measurements can be used
+in subsequent analysis. This includes checking missing values,
+timestamps, and coordinate validity. The treatment of measurements
+outside the display should also be stated explicitly, since an
+off-screen coordinate is not the same as a missing value.
+
+Removing invalid rows must not erase the gaps they leave in time.
+Two neighbouring rows in a filtered table may have been recorded
+far apart. If this interruption is ignored, an event detector
+may join samples across the gap and overestimate fixation duration.
+The original timestamps should therefore be preserved.
+
+For the present analysis, preprocessing decisions also affect
+the input to AOI identification. Removing samples can change
+which fixations are detected, and those fixations determine
+the spatial groups available to the clustering methods.
+
+\section{Applications of eye tracking}
+\label{sec:eye_applications}
+
+Eye tracking is used in studies of reading, visual search, and
+interaction with computer interfaces. In biomedical research,
+it also provides a way to examine oculomotor behaviour and
+the visual strategies used during medical tasks.
+The relevant measurements depend on the question being studied:
+some applications concern the properties of eye movements,
+while others concern the distribution of viewing across a stimulus.
+
+\subsection{Clinical and developmental research}
+
+Video-oculography is used to investigate eye movements in
+neurological research. It allows movements to be measured
+without placing electrodes around the eyes, although recording
+conditions and head movement can affect the resulting estimates.
+Larrazabal et al.~\cite{introLarrazabal2019} review these methods
+and discuss the requirements associated with their clinical use.
+
+Developmental studies often examine which parts of a social
+stimulus attract viewing. Jones and Klin~\cite{introJones2013}
+followed infants over time and observed declining fixation
+on other people's eyes between two and six months of age
+in infants who were later diagnosed with autism spectrum disorder.
+The finding concerned a developmental trajectory across repeated
+measurements, rather than a diagnostic decision based on one
+gaze recording.
+
+Such studies require gaze positions to be assigned to regions
+of the stimulus, for example the eyes, mouth, and surrounding
+objects. The definition of these regions becomes part of
+the measurement procedure: changing their boundaries can
+change which samples are counted as belonging to them.
+
+\subsection{Medical image interpretation}
+
+Eye tracking can also describe how clinicians examine diagnostic
+images. Kundel et al.~\cite{introKundel2007} studied mammogram
+interpretation and reported findings supporting a rapid,
+holistic component of image perception in proficient observers.
+Gaze recordings provide information about when relevant regions
+are first viewed and how the observer subsequently searches
+the image.
+
+An AOI in this setting might cover a lesion or an anatomical
+structure. Looking at that region does not, by itself, show
+that the observer recognised an abnormality. Gaze measurements
+must therefore be interpreted alongside the observer's response
+and task performance.
+
+These applications illustrate why AOI definitions matter.
+They provide the connection between measured coordinates and
+the regions being studied. The present thesis addresses this
+processing problem using reading recordings; clinical validation
+is outside its scope.
+
+\section{Eye-tracking events and analysis parameters}
+\label{sec:eye_parameters}
+
+\subsection{Gaze points, fixations, and saccades}
+
+A gaze point is a position estimate recorded at a particular
+time. A fixation is an interval during which gaze remains
+relatively stable around a location. A saccade is a rapid
+movement between positions. Event detection separates the
+sample sequence into intervals that meet the criteria of
+the chosen detector~\cite{introSalvucci2000}.
+
+Fixations do not consist of perfectly stationary measurements.
+The recorded coordinates vary, so a detector must allow some
+spatial variation without joining distinct events.
+
+For a fixation containing $n$ samples, its position can be
+represented by the mean coordinates:
+\begin{equation}
+    \bar{x}=\frac{1}{n}\sum_{k=1}^{n}x_k,
+    \qquad
+    \bar{y}=\frac{1}{n}\sum_{k=1}^{n}y_k.
+    \label{eq:intro_centroid}
+\end{equation}
+Here, $x_k$ and $y_k$ are the coordinates of sample $k$.
+
+An endpoint-based estimate of duration is
+\begin{equation}
+    d=t_{\mathrm{last}}-t_{\mathrm{first}},
+    \label{eq:intro_fixation_duration}
+\end{equation}
+where the timestamps refer to the first and last samples
+assigned to the fixation. Duration conventions should be
+checked when comparing outputs from different programs,
+since some methods also account for a final sampling interval.
+
+The distinction between individual samples and fixation positions
+is illustrated using a synthetic sequence. Figures~\ref{fig:theory_gaze_time_x}
+and~\ref{fig:theory_gaze_time_y} show its horizontal and vertical coordinates
+over time. The shaded stable intervals were defined when constructing
+the sequence; they are not the output of an event detector.
+Figure~\ref{fig:theory_gaze_spatial} presents the same samples in screen
+coordinates, while Figure~\ref{fig:theory_fixation_centres} shows the mean position
+of each stable interval. The temporal labels reveal a return to an
+earlier location that is not apparent from spatial proximity alone.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_gaze_time_x.pdf}
+    \caption{Horizontal coordinate of a synthetic gaze sequence sampled at 1000 Hz. Shading marks the stable intervals defined when constructing the sequence, rather than intervals identified by a fixation detector.}
+    \label{fig:theory_gaze_time_x}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_gaze_time_y.pdf}
+    \caption{Vertical coordinate of the same synthetic gaze sequence. Shading marks the predefined stable intervals.}
+    \label{fig:theory_gaze_time_y}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_gaze_spatial.pdf}
+    \caption{Spatial view of the same synthetic gaze samples, including transitions between stable intervals.}
+    \label{fig:theory_gaze_spatial}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_fixation_centres.pdf}
+    \caption{Mean positions of the predefined stable intervals in the synthetic sequence. Numbers indicate temporal order; fixation 4 returns to the location of fixation 2.}
+    \label{fig:theory_fixation_centres}
+\end{figure}
+
+\subsection{Areas of interest and their measures}
+
+An area of interest is a region selected for separate analysis.
+It may be defined around a known stimulus feature or estimated
+from the distribution of recorded gaze positions.
+The choice of AOI boundaries affects the assignment of
+measurements and can influence comparisons between conditions
+\cite{introHessels2016}.
+
+A fixation and an AOI describe different aspects of the recording.
+A fixation is an event with a position and duration.
+An AOI is a spatial region that may receive several fixations,
+including fixations made after the observer leaves and returns.
+
+For an AOI containing a set of assigned fixations, useful
+summaries include fixation count, mean fixation duration,
+and total fixation duration. The latter can be written as
+\begin{equation}
+    T_i=\sum_{k:a_k=i}d_k,
+    \label{eq:intro_viewing_time}
+\end{equation}
+where $a_k$ is the AOI label of fixation $k$ and $d_k$
+is its duration.
+
+In this thesis, this sum is described as total fixation
+duration rather than dwell time, so that its definition
+does not depend on whether intervals between fixations
+are included. Likewise, a count of fixations is not treated
+as a count of visits: several consecutive fixations may
+occur during one visit to a region.
+
+Time to first fixation requires a defined starting point,
+such as stimulus onset. For a region that is never fixated,
+the value is undefined rather than zero.
+Moreover, a method that constructs regions only from
+observed fixations cannot independently identify an
+unviewed stimulus region. This is one difference between
+predefined AOIs and the data-driven groups considered here.
+
+\section{Existing approaches to eye-tracking data analysis}
+\label{sec:eye_methods}
+
+\subsection{Fixation detection methods}
+% Zrobić przegląd literatury w scopus AI
+% Logowanie rafal,michalski@pwr.wroc.pl 
+% h:Raf75Fal
+% https://www.scopus.com/pages/home#scopus-ai
+Velocity-threshold identification (I-VT) and
+dispersion-threshold identification (I-DT) are two
+established approaches to event detection.
+I-VT uses changes in gaze position over time to distinguish
+relatively stable intervals from rapid movements.
+I-DT searches for samples that remain within a limited
+spatial range for a minimum duration
+~\cite{introSalvucci2000}.
+
+A dispersion measure used in I-DT is
+\begin{equation}
+    D=(x_{\max}-x_{\min})+(y_{\max}-y_{\min}),
+    \label{eq:intro_dispersion}
+\end{equation}
+where the coordinate extrema are calculated over the
+candidate interval. The interval must satisfy both
+the dispersion and duration requirements.
+
+The two thresholds have direct consequences for the output.
+Increasing the permitted dispersion can join samples
+that would otherwise form separate events.
+Increasing the minimum duration can exclude shorter events.
+I-VT has a similarly interpretable criterion, but coordinate
+noise can affect the velocity estimated between samples.
+
+More elaborate detectors address recordings with variable
+noise and missing data. Identification by two-means clustering
+(I2MC), proposed by Hessels et al.~\cite{introHessels2017},
+was developed for robust fixation detection under these
+conditions. Its purpose remains event detection;
+the clustering used inside I2MC should not be confused
+with clustering fixation positions into AOIs.
+
+Andersson et al.~\cite{introAndersson2017} compared ten
+event-detection algorithms and found substantial differences
+in their outputs. They also demonstrated limitations of
+detectors that distinguish only fixations and saccades
+when applied to dynamic stimuli.
+Detector choice therefore needs to reflect the recording
+conditions and the movements expected in the task.
+
+The present work uses I-DT to obtain fixation positions
+before spatial clustering. The same detected fixations
+are supplied to each AOI method, allowing differences
+at the clustering stage to be examined separately from
+differences in event detection.
+
+\subsection{Predefined and data-driven areas of interest}
+\label{sec:fixations_to_aois}
+
+Predefined AOIs are drawn around stimulus features chosen
+before the gaze data are assigned. In a reading experiment,
+these might be letters or words. Their interpretation is
+clear because the regions refer to known parts of the
+stimulus, but their construction requires suitable stimulus
+coordinates and explicit boundary rules.
+
+Data-driven methods instead group nearby observations.
+This avoids specifying every region in advance, but changes
+the meaning of the result: the groups describe the recorded
+viewing pattern and do not automatically identify the
+objects that produced it. Research on AOI construction
+has shown that the choice of region-definition method
+can affect the resulting measures
+~\cite{introHessels2016}.
+
+In this thesis, each detected fixation contributes one
+two-dimensional point,
+\begin{equation}
+    \mathbf{p}_i=(\bar{x}_i,\bar{y}_i).
+    \label{eq:aoi_fixation_point}
+\end{equation}
+Distances between fixation centres are measured using
+Euclidean distance:
+\begin{equation}
+    d(\mathbf{p}_i,\mathbf{p}_j)
+    =
+    \sqrt{
+        (\bar{x}_i-\bar{x}_j)^2+
+        (\bar{y}_i-\bar{y}_j)^2
+    }.
+    \label{eq:aoi_euclidean_distance}
+\end{equation}
+
+Clustering is performed separately for each participant
+and trial. Fixation duration is retained for later summaries,
+but does not weight the spatial clustering.
+Timestamps are also excluded from the clustering features.
+Two fixations at similar positions can consequently belong
+to the same AOI even if they occur far apart in time.
+
+Figures~\ref{fig:theory_aoi_gaze_samples} and~\ref{fig:theory_aoi_fixation_centres} use a second
+synthetic example to distinguish sample-level positions from the
+one-point-per-fixation representation used for clustering. The samples
+were generated around predefined fixation centres, rather than obtained
+from an experimental recording or passed through I-DT. The centres
+are subsequently grouped in Figures~\ref{fig:theory_comparison_dbscan}--\ref{fig:theory_comparison_gmm},
+which illustrate the AOI stage without repeating the same input plot.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_aoi_gaze_samples.pdf}
+    \caption{Synthetic gaze samples generated around each synthetic fixation centre; no temporal event detection is performed here.}
+    \label{fig:theory_aoi_gaze_samples}
+\end{figure}
+% Jak sam robiłeś rys. to podaj w jakim programie i skąd dane, a jak nie robiłeś sam to musisz podać cytowanie skąd
+
+% pseudokod dla 3 algorytmów - każdy max na 0,5 strony i pseudkody do wskaźników skuteczności 
+
+% pdf jako załącznik z 1. kodem dla rys, 2. kodem dla każdeog z alg i 3. kazdej skuteczności, 
+
+% Zapytać się Promotorki czy ten kierunek jest ok przesyłając wstępną analize
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_aoi_fixation_centres.pdf}
+    \caption{Synthetic fixation centres used as a common input to the illustrative clustering methods.}
+    \label{fig:theory_aoi_fixation_centres}
+\end{figure}
+
+\section{Clustering methods for AOI identification}
+\label{sec:aoi_clustering}
+
+Three methods are considered: DBSCAN, agglomerative
+hierarchical clustering, and Gaussian mixture models.
+They operate on the same fixation coordinates but use
+different criteria to form groups.
+
+\subsection{Density-based clustering: DBSCAN}
+\label{sec:theory_dbscan}
+
+DBSCAN forms clusters from densely connected observations
+and can leave isolated observations unassigned
+~\cite{theoryEster1996}.
+Its main parameters are a neighbourhood radius,
+$\varepsilon$, and a minimum number of observations,
+$m$, required for a core point.
+
+The neighbourhood of fixation $\mathbf{p}_i$ is
+\begin{equation}
+    N_{\varepsilon}(\mathbf{p}_i)
+    =
+    \left\{
+        \mathbf{p}_j:
+        d(\mathbf{p}_i,\mathbf{p}_j)\leq\varepsilon
+    \right\}.
+    \label{eq:dbscan_neighbourhood}
+\end{equation}
+A point is a core point when
+\begin{equation}
+    \left|N_{\varepsilon}(\mathbf{p}_i)\right|\geq m,
+    \label{eq:dbscan_core}
+\end{equation}
+with the point itself included in this count.
+
+Clusters expand through neighbouring core points.
+A non-core point within a core point's neighbourhood
+can be assigned as a border point.
+Points that cannot be assigned in this way are labelled
+as noise. These cases are illustrated in
+Figure~\ref{fig:theory_dbscan_principle}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_dbscan_principle.pdf}
+    \caption{Synthetic DBSCAN example with neighbourhood radius 1 and minimum neighbourhood size 4, including the point itself. The circle is centred at the origin. The border point lies within the neighbourhood of another core point.}
+    \label{fig:theory_dbscan_principle}
+\end{figure}
+
+DBSCAN does not require the number of clusters in advance
+and can represent groups with irregular shapes.
+However, one neighbourhood radius may not separate regions
+with very different densities. Also, $\varepsilon$ limits
+local connections rather than the total cluster diameter:
+a chain of core points can connect a much wider region
+~\cite{theoryEster1996}.
+
+For fixation data, this means that a sequence of nearby
+fixations may join positions across several letters.
+The resulting cluster should be interpreted as a spatial
+group of fixations, even when its extent crosses a visible
+stimulus boundary.
+
+\subsection{Agglomerative hierarchical clustering}
+\label{sec:theory_agglomerative}
+
+Agglomerative clustering starts with each observation
+in a separate cluster and repeatedly merges the closest
+clusters. The meaning of ``closest'' depends on the
+linkage rule~\cite{theorySklearnClustering}.
+
+For clusters $A$ and $B$, single linkage uses the nearest
+pair of points:
+\begin{equation}
+    d_{\mathrm{single}}(A,B)
+    =
+    \min_{\mathbf{p}_i\in A,\mathbf{p}_j\in B}
+    d(\mathbf{p}_i,\mathbf{p}_j).
+    \label{eq:linkage_single}
+\end{equation}
+
+Complete linkage uses the most distant pair:
+\begin{equation}
+    d_{\mathrm{complete}}(A,B)
+    =
+    \max_{\mathbf{p}_i\in A,\mathbf{p}_j\in B}
+    d(\mathbf{p}_i,\mathbf{p}_j).
+    \label{eq:linkage_complete}
+\end{equation}
+
+Average linkage uses the mean of all between-cluster
+pairwise distances:
+\begin{equation}
+    d_{\mathrm{average}}(A,B)
+    =
+    \frac{1}{|A||B|}
+    \sum_{\mathbf{p}_i\in A}
+    \sum_{\mathbf{p}_j\in B}
+    d(\mathbf{p}_i,\mathbf{p}_j).
+    \label{eq:linkage_average}
+\end{equation}
+
+Single linkage can connect groups through a chain of nearby
+points. Complete linkage places a stronger restriction
+on their combined spatial extent, while average linkage
+considers all pairs. A dendrogram represents the order
+and distances of the merges
+~\cite{theorySklearnClustering}.
+
+Figure~\ref{fig:theory_hierarchy_points} shows six labelled synthetic positions.
+Their complete-linkage hierarchy appears in Figure~\ref{fig:theory_hierarchy_dendrogram}.
+The horizontal cut at distance 1 produces the groups A--B, C--D, and E--F.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_hierarchy_points.pdf}
+    \caption{Six synthetic positions used in the separate complete-linkage dendrogram.}
+    \label{fig:theory_hierarchy_points}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_hierarchy_dendrogram.pdf}
+    \caption{Complete-linkage hierarchy of the six labelled points. Cutting at distance 1 produces three groups.}
+    \label{fig:theory_hierarchy_dendrogram}
+\end{figure}
+
+In the approach considered here, a distance threshold
+determines the grouping rather than a predefined number
+of AOIs. Clusters containing too few fixations are removed
+after clustering. This is a separate filtering step:
+agglomerative clustering itself does not assign a native
+noise label.
+
+The linkage rule and distance threshold must therefore
+be reported together. The same threshold value can produce
+different groups under different linkage rules.
+
+\subsection{Gaussian mixture models}
+\label{sec:theory_gmm}
+
+A Gaussian mixture model (GMM) represents the spatial
+distribution as a weighted sum of Gaussian components:
+\begin{equation}
+    p(\mathbf{p})
+    =
+    \sum_{k=1}^{K}
+    \pi_k
+    \mathcal{N}
+    \left(
+        \mathbf{p}\mid
+        \boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k
+    \right),
+    \label{eq:gmm_density}
+\end{equation}
+where $K$ is the number of components, $\pi_k$ is a mixture
+weight, and $\boldsymbol{\mu}_k$ and $\boldsymbol{\Sigma}_k$
+are the component mean and covariance matrix.
+The weights are non-negative and sum to one
+~\cite{theorySklearnMixture}.
+
+Covariance describes the component's spatial spread.
+A diagonal covariance permits different horizontal and
+vertical spreads but no rotated covariance ellipse.
+A full covariance also permits an oblique orientation.
+These assumptions affect which spatial arrangements
+the model can represent.
+
+The parameters are commonly estimated using
+expectation--maximisation (EM)
+~\cite{theoryDempster1977}.
+For fixation $\mathbf{p}_i$, the responsibility of
+component $k$ is
+\begin{equation}
+    r_{ik}
+    =
+    \frac{
+        \pi_k
+        \mathcal{N}
+        \left(
+            \mathbf{p}_i\mid
+            \boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k
+        \right)
+    }{
+        \sum_{j=1}^{K}
+        \pi_j
+        \mathcal{N}
+        \left(
+            \mathbf{p}_i\mid
+            \boldsymbol{\mu}_j,\boldsymbol{\Sigma}_j
+        \right)
+    }.
+    \label{eq:gmm_responsibility}
+\end{equation}
+
+EM alternates between calculating these responsibilities
+and updating the parameters from the resulting weighted
+observations. Unlike a hard assignment, responsibilities
+express how strongly each component accounts for a point
+under the fitted model.
+
+For reporting AOIs, a hard label can be obtained by selecting
+the component with the largest responsibility.
+This probability is conditional on the fitted mixture;
+it is not the probability that a fixation belongs to
+a particular letter or other semantic object.
+
+Figure~\ref{fig:theory_gmm_components} illustrates two full-covariance components
+fitted to synthetic positions. Figure~\ref{fig:theory_gmm_responsibilities} shows
+the responsibilities of the starred point for those components.
+The ellipses describe component spread, not stimulus boundaries.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_gmm_components.pdf}
+    \caption{Two full-covariance Gaussian components fitted to synthetic positions. Crosses mark the component means; ellipses show Mahalanobis radius 2. The star marks the point whose responsibilities are shown separately.}
+    \label{fig:theory_gmm_components}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_gmm_responsibilities.pdf}
+    \caption{Posterior responsibilities of the starred point for the two components in the preceding GMM example. These values are conditional on the fitted mixture.}
+    \label{fig:theory_gmm_responsibilities}
+\end{figure}
+
+The number of components can be selected by comparing
+candidate models using the Bayesian information criterion
+(BIC)~\cite{theorySchwarz1978}:
+\begin{equation}
+    \mathrm{BIC}
+    =
+    -2\log\hat{L}+q\log n,
+    \label{eq:gmm_bic}
+\end{equation}
+where $\hat{L}$ is the maximised likelihood, $q$ is
+the number of free parameters, and $n$ is the number
+of observations. Lower BIC values are preferred.
+The penalty term discourages adding parameters solely
+to improve the fit.
+
+In this thesis, candidate component counts are bounded.
+After model selection, an optional responsibility threshold
+can reject uncertain assignments, and components with too
+few assigned fixations can be discarded.
+Consequently, the number of retained AOIs can be smaller
+than the selected number of mixture components.
+
+GMM fitting also depends on initialisation and covariance
+regularisation. Multiple initialisations reduce dependence
+on one starting configuration, while regularisation helps
+avoid degenerate covariance estimates
+~\cite{theorySklearnMixture}.
+These settings are particularly relevant when a trial
+contains few fixations or repeated fixation coordinates.
+
+\section{Comparison and interpretation of spatial AOIs}
+\label{sec:theory_aoi_comparison}
+
+The three methods answer the grouping problem in different
+ways. DBSCAN seeks density-connected groups, agglomerative
+clustering merges groups according to a linkage distance,
+and GMM fits a probabilistic description of the positions.
+Their outputs should therefore be compared using the same
+fixation input and coordinate system.
+
+The treatment of unassigned fixations also differs.
+DBSCAN identifies noise as part of clustering.
+For agglomerative clustering, small groups are rejected
+after the hierarchy has been cut.
+For GMM, rejection follows the confidence and group-size
+rules applied to the selected model.
+An unassigned fixation should not automatically be treated
+as an erroneous measurement: it may simply fail to meet
+the grouping criteria.
+
+Useful comparisons include the number of retained AOIs,
+the proportion of unassigned fixations, and the positions
+and spatial extents of the groups.
+Figures~\ref{fig:theory_comparison_dbscan}, \ref{fig:theory_comparison_agglomerative},
+and~\ref{fig:theory_comparison_gmm} present DBSCAN, complete-linkage
+agglomerative clustering, and GMM separately, using the same synthetic
+fixation centres and identical axis limits. These are illustrative
+examples, not empirical results from the reading dataset.
+
+For this example, DBSCAN uses a radius of 40 pixels and a minimum
+neighbourhood size of three. Complete linkage uses a distance
+threshold of 100 pixels, followed by removal of groups with fewer
+than three fixations. GMM uses diagonal covariances and selects
+from one to six components using BIC; components with fewer than
+three hard-assigned fixations are then discarded. No responsibility
+threshold is applied in this illustration. These settings describe
+the figures and should not be interpreted as the final experimental
+configuration. Colours and AOI identifiers are local to each method.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_comparison_dbscan.pdf}
+    \caption{DBSCAN applied to the common synthetic fixation centres. $\varepsilon$ = 40 px; \texttt{min\_samples} = 3. Rectangles show coordinate extrema; crosses show arithmetic means. Colours and labels are local to each method.}
+    \label{fig:theory_comparison_dbscan}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_comparison_agglomerative.pdf}
+    \caption{Agglomerative applied to the common synthetic fixation centres. Complete linkage; threshold = 100 px; minimum size = 3. Rectangles show coordinate extrema; crosses show arithmetic means. Colours and labels are local to each method.}
+    \label{fig:theory_comparison_agglomerative}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures_theory/theory_comparison_gmm.pdf}
+    \caption{GMM applied to the common synthetic fixation centres. Diagonal covariance; BIC selects K = 6; minimum size = 3. Rectangles show coordinate extrema; crosses show arithmetic means. Colours and labels are local to each method.}
+    \label{fig:theory_comparison_gmm}
+\end{figure}
+% Na rysunku pokazujesz K=3, a w opisie mówisz że BIC selects K=6, to jest niespójne - i tak masz arbitralnie wygenerowany przyład, moze po prostu napisać że BIC min value was registered for K=3 which suggests that selecting three elipses is the best from the point of view of model parsimony (czyli możliwie najprostszy, który jednocześnie wyjaśnia jak najwięcej). 
+
+% Skoro GMM operuje na elipsach - trzeba by to potwierdzić - to na Twoich rysunkach też powinny być raczej elipsy a nie prostokąty. Mozesz w tym programiku co Ci wysłałem wygenerować takie przykłady na wzór, a potem w pytonie zrobić takie same tylko w stylu i kolorystyce używanej w całej pracy
+
+% Może jeszcze warto też dodać rysunek gdzie macierz nie jest tylko diagonalna - co oznacza, że elipsy mogą być przekręcone, też pogramik generuje przykłady na wzór, a pyton sobie poradzi z elpisami  
+
+For visualisation, an AOI centre can be calculated as
+the mean of its assigned fixation centres.
+A bounding rectangle can show their minimum and maximum
+coordinates. Such a rectangle describes the observed
+spatial extent; it is not an estimate of a letter boundary
+or a confidence region.
+
+AOI labels are local to the analysed trial.
+Ordering them from left to right makes figures easier
+to read, but does not establish correspondence between
+different trials or algorithms.
+Similarly, clustering positions does not preserve the
+order in which the regions were viewed.
+
+Without independent AOI annotations, a visually plausible
+grouping cannot be treated as evidence of accurate
+stimulus segmentation. The comparisons in this work
+therefore concern the spatial organisation of detected
+fixations and its sensitivity to the chosen method
+and parameters.
+
+
+
+\chapter{Materials and methods}
+\label{ch:methods}
+
+This chapter describes the dataset and the steps used to identify
+areas of interest from gaze recordings. The analysis began with
+sample preprocessing and fixation detection. The resulting fixation
+positions were then passed to three clustering methods, whose outputs
+were compared using the same input data. A separate geometric
+reference, reconstructed from the stimulus text, was used to examine
+how the detected regions related to the displayed characters.
+
+\section{Dataset}
+\label{sec:dataset}
+
+\subsection{Source and recording conditions}
+
+The analysis uses the eye-tracking dataset described by
+Pedrotti et al.~\cite{datasetPedrotti2023}, with raw recordings
+available from Zenodo~\cite{datasetZenodo2023}. The data were
+collected during a reading task involving words, pseudowords,
+and numerals.
+
+Gaze position was recorded from the dominant eye with a
+desktop-mounted EyeLink 1000 operating at 1000~Hz. The stimuli
+were displayed on a 24-inch monitor with a resolution of
+$1920 \times 1200$ pixels and a refresh rate of 60~Hz.
+Participants sat 930~mm from the screen, with their heads
+supported by a chin and forehead rest.
+
+Each stimulus appeared in the centre of the screen and remained
+visible until the participant had read it aloud and pressed
+the space bar. A blank screen was then displayed for 100~ms.
+A drift check preceded the next trial~\cite{datasetPedrotti2023}.
+
+\subsection{Participants, trials, and stimuli}
+
+The original study involved 36 healthy adults who were native
+French speakers. All had normal or corrected-to-normal vision
+and reported no history of learning
+disorders~\cite{datasetPedrotti2023}. The stimuli included words,
+pseudowords, and Arabic numerals presented with or without
+thousands separators~\cite{datasetZenodo2023}.
+
+The recording of participant 01 was inspected in detail to
+establish the structure of the input files. It contains
+96 trials, each associated with a different stimulus.
+The items form eight groups according to stimulus type
+and length, with 12 trials in each group.
+Table~\ref{tab:dataset_stimuli} summarises their distribution.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Stimulus groups in the recording of participant 01.}
+    \label{tab:dataset_stimuli}
+    \begin{tabular}{lrrr}
+        \hline
+        Stimulus type & Short & Long & Total \\
+        \hline
+        Words                       & 12 & 12 & 24 \\
+        Pseudowords                 & 12 & 12 & 24 \\
+        Numerals with separators    & 12 & 12 & 24 \\
+        Numerals without separators & 12 & 12 & 24 \\
+        \hline
+        Total                       & 48 & 48 & 96 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Short stimuli contain four letters or digits, whereas long
+stimuli contain between eight and eleven. Thousands separators
+are excluded from the digit count. Examples include the word
+\textit{unir}, the pseudoword \textit{zago}, and the numerals
+\texttt{6124} and \texttt{2'497}.
+
+These differences in stimulus length and type provide several
+reading conditions in which to examine the detected regions.
+Figures~\ref{fig:dataset_trial1_full}
+and~\ref{fig:dataset_trial1_zoom} show the raw gaze samples
+recorded while participant 01 read \textit{unir}.
+The full-screen view places the samples within the display,
+while the enlarged view shows their distribution near
+the stimulus.
+
+The available stimulus reference images did not match the
+reported screen resolution. Their use as backgrounds would
+therefore require assumptions about scaling or cropping.
+The text was instead reconstructed using Verdana at 40~pt
+and an assumed conversion of 96~DPI.
+
+The reconstructed background provides an approximate visual
+reference. It does not establish the exact character positions
+in the original experiment, and the recorded gaze coordinates
+were preserved throughout the analysis.
+The construction of the geometric reference used for
+evaluation is described separately in
+Section~\ref{sec:methods_geometric_reference}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figs/participant_01_trial_01_dataset_full.pdf}
+    \caption{Full-screen view of raw gaze positions for participant 01
+    during trial 1 (\textit{unir}). Blue points represent gaze samples.
+    The red dashed rectangle marks the bounds of the reconstructed text.}
+    \label{fig:dataset_trial1_full}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figs/participant_01_trial_01_dataset_zoom.pdf}
+    \caption{Enlarged view of the gaze samples and reconstructed
+    stimulus shown in Figure~\ref{fig:dataset_trial1_full}.
+    Coordinates are expressed in the original screen coordinate system.}
+    \label{fig:dataset_trial1_zoom}
+\end{figure}
+
+All stimuli consisted of individual strings displayed
+in the centre of the screen. The analysis therefore concerns
+AOI identification during reading. Further evaluation
+would be needed before extending the findings to images
+or scenes containing several spatially separated objects.
+
+
+\subsection{Data structure and available variables}
+
+Each participant's recording is stored in a separate text file.
+The inspected file contains comma-separated values, with one
+sample per row and nine columns. These variables are listed
+in Table~\ref{tab:dataset_variables}, following the dataset
+documentation~\cite{datasetPedrotti2023}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Variables available in the raw data files.}
+    \label{tab:dataset_variables}
+    \begin{tabularx}{\textwidth}{lX}
+        \hline
+        Variable & Description \\
+        \hline
+        \texttt{TRIAL\_INDEX}
+            & Trial identifier. \\
+        \texttt{LEFT\_GAZE\_X}
+            & Horizontal left-eye gaze position in pixels. \\
+        \texttt{LEFT\_GAZE\_Y}
+            & Vertical left-eye gaze position in pixels. \\
+        \texttt{LEFT\_PUPIL\_SIZE}
+            & Left-eye pupil size in arbitrary units. \\
+        \texttt{RIGHT\_GAZE\_X}
+            & Horizontal right-eye gaze position in pixels. \\
+        \texttt{RIGHT\_GAZE\_Y}
+            & Vertical right-eye gaze position in pixels. \\
+        \texttt{RIGHT\_PUPIL\_SIZE}
+            & Right-eye pupil size in arbitrary units. \\
+        \texttt{TIMESTAMP}
+            & Time in milliseconds since tracker activation. \\
+        \texttt{TrialTextShown}
+            & Text of the displayed stimulus. \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+Participant 01's file contains 493\,052 samples across 96 trials.
+Within a trial, consecutive timestamps are 1~ms apart, consistent
+with the stated sampling rate. The trial identifier and stimulus
+text allow the recording to be separated into trials before
+further processing.
+
+Missing values are represented by a dot (\texttt{.}).
+Although the file includes fields for both eyes, only the
+left-eye fields contain measurements for participant 01.
+The empty right-eye fields reflect the monocular recording
+setup and do not indicate a loss of tracking.
+
+Left-eye gaze coordinates are missing in 13\,393 samples,
+approximately 2.72\% of the recording. This value accounts
+only for missing coordinates. Further samples may be rejected
+during preprocessing if, for example, their positions fall
+outside the screen. The missing-value marker alone does not
+identify the cause of a missing measurement.
+
+The raw files contain neither fixation labels nor predefined
+AOIs. Fixations must therefore be detected from the sample
+coordinates and timestamps. The stimulus text is available,
+but the boundaries of individual characters are not recorded.
+For this reason, the reconstructed text used later in the
+analysis serves as a geometric reference rather than an
+independently annotated ground truth.
+
+\section{Overview of the processing pipeline}
+\label{sec:methods_pipeline}
+
+The analysis was divided into two stages. First, the raw recordings
+were cleaned and converted into fixation tables. These tables were
+saved and then used as input to the AOI methods. This separation
+allowed the clustering methods to be compared without repeating
+fixation detection or changing the events supplied to each method.
+
+Processing was carried out separately for each participant and
+trial. Their identifiers were retained in the output tables so
+that results could be matched across methods. The saved comparison
+included 36 participants and 3456 participant--trial pairs,
+containing 48\,797 I-DT fixations. These counts describe the
+analysed fixation tables; trials with no detected fixation
+cannot be recovered from a fixation table alone.
+
+The main processing steps were:
+
+\begin{enumerate}
+    \item Read the raw samples and convert missing-value markers.
+    \item Select usable gaze coordinates while preserving timestamps.
+    \item Divide trials at excessive temporal gaps and detect fixations.
+    \item Calculate fixation positions, durations, and spatial spread.
+    \item Apply DBSCAN, agglomerative clustering, and GMM to the
+    same fixation positions.
+    \item Summarise the detected AOIs and compare the assignments.
+    \item Evaluate agreement with the geometric reference for different
+    character-group sizes and vertical tolerances.
+\end{enumerate}
+
+Figure~\ref{fig:methods_processing_pipeline} shows how these stages
+are connected. The geometric reference was introduced only during
+evaluation. It did not determine the clusters or modify the input
+fixation coordinates.
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures_methods/methods_processing_pipeline.pdf}{%
+        \includegraphics[width=0.85\linewidth]
+        {figures_methods/methods_processing_pipeline.pdf}%
+    }{%
+        \fbox{\parbox[c][4cm][c]{0.85\linewidth}{\centering
+        Figure placeholder: processing pipeline.\\
+        Raw samples, preprocessing, I-DT, shared fixation table,
+        three clustering methods, and evaluation.
+        The geometric reference enters evaluation separately.}}%
+    }
+    \caption{Main processing stages, from raw gaze samples to
+    AOI identification and geometric evaluation.}
+    \label{fig:methods_processing_pipeline}
+\end{figure}
+
+\section{Gaze data preprocessing}
+\label{sec:methods_preprocessing}
+
+\subsection{Sample validity criteria}
+
+The files were read as comma-separated tables with pandas.
+Dots, empty fields, and the strings \texttt{NA} and
+\texttt{NaN} were treated as missing values. Trial identifiers,
+timestamps, gaze coordinates, and pupil measurements were
+converted to numeric values. Entries that could not be converted
+were also marked as missing.
+
+A coordinate pair from one eye was considered usable when
+both coordinates fell within the configured screen limits:
+
+\begin{equation}
+    0 \leq x \leq 1920,
+    \qquad
+    0 \leq y \leq 1200.
+    \label{eq:methods_screen_validity}
+\end{equation}
+
+The boundary values were included in this test. A sample was
+retained if it had a usable coordinate pair from at least one
+eye, together with a timestamp and trial identifier.
+Pupil size was preserved but was not used as an additional
+rejection criterion.
+
+The remaining samples were sorted by trial and timestamp.
+Stimulus categories were assigned from the displayed string.
+Words and pseudowords were matched to a predefined mapping,
+while numeric strings were classified by their length and
+the presence of separators. Strings that did not match a
+recognised category received the label \texttt{Unknown}.
+
+\subsection{Combining measurements from both eyes}
+
+The preprocessing function supports measurements from either
+eye, although the dataset was recorded monocularly.
+When both eyes provided usable coordinate pairs, the sample
+position was calculated as their arithmetic mean:
+
+\begin{equation}
+    x = \frac{x_L+x_R}{2},
+    \qquad
+    y = \frac{y_L+y_R}{2}.
+    \label{eq:methods_binocular_average}
+\end{equation}
+
+If only one eye provided a valid pair, that pair was used.
+Horizontal and vertical coordinates were always taken together
+from the same eye. A sample was removed when neither eye
+provided a usable pair.
+
+For participant 01, this procedure retained the available
+left-eye measurements. The empty right-eye columns did not
+cause otherwise valid samples to be discarded.
+
+\subsection{Handling missing samples and recording gaps}
+
+Preprocessing preserved the original timestamps.
+No smoothing, interpolation, or resampling was applied.
+Removing an invalid sample could therefore leave a gap between
+the timestamps of the remaining samples.
+
+Before fixation detection, each trial was split wherever
+consecutive retained timestamps differed by more than 20~ms
+or failed to increase. A gap of exactly 20~ms was allowed.
+Fixation candidates were restricted to the resulting segments
+and could not cross their boundaries.
+
+Shorter positive gaps were permitted within a fixation.
+Its duration was still calculated from the first and last
+timestamps, so it could include a short interval without a
+retained sample. No additional samples were generated to fill
+such intervals.
+
+Time relative to trial start was calculated from the earliest
+retained timestamp in that trial. When samples had been removed
+from the beginning, this value could differ from the time
+since stimulus onset. It was therefore not treated as a verified
+onset reference for measuring time to first fixation.
+
+\section{Fixation detection}
+\label{sec:methods_fixations}
+
+\subsection{I-DT algorithm}
+
+Fixations were detected with a dispersion-threshold procedure
+based on the I-DT approach described by Salvucci and
+Goldberg~\cite{introSalvucci2000}. Within each continuous
+segment, the algorithm started from a candidate sample
+and extended the window while its dispersion remained
+within the selected threshold.
+
+Dispersion was defined as the sum of the horizontal and
+vertical coordinate ranges:
+
+\begin{equation}
+    D = (x_{\max}-x_{\min})+(y_{\max}-y_{\min}).
+    \label{eq:methods_idt_dispersion}
+\end{equation}
+
+The first sample that caused the threshold to be exceeded
+was left outside the candidate window. If the window met
+the minimum duration requirement, it was accepted as a
+fixation and the search continued from the first unused
+sample. Otherwise, the starting position advanced by one
+sample and the procedure was repeated. Detected fixations
+therefore did not overlap.
+
+Samples outside accepted windows were omitted from the
+fixation table. They were not automatically classified
+as saccades, since rejection by the fixation detector does
+not establish which other event type they represent.
+
+\subsection{Selection of detection parameters}
+\label{sec:methods_idt_parameters}
+
+The I-DT settings were examined in a sensitivity analysis
+using the recording of participant 01. This recording
+contained 96 trials and 478\,983 valid gaze samples
+after preprocessing.
+
+The analysis combined dispersion thresholds of 25, 35,
+and 45 pixels, minimum fixation durations of 100, 150,
+and 200~ms, and maximum sample gaps of 10, 20, and 30~ms.
+This produced 27 configurations.
+
+The comparison considered the number of detected fixations,
+their median duration, and sample coverage. Coverage was
+calculated as the percentage of valid gaze samples included
+in accepted fixation windows. It therefore describes
+sample retention at the event-detection stage, rather
+than the proportion of fixations later assigned to AOIs.
+
+Table~\ref{tab:methods_idt_sensitivity} shows selected results
+with the maximum sample gap fixed at 20~ms.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Selected I-DT sensitivity results for participant 01.
+    The maximum sample gap is 20~ms. Coverage is the percentage
+    of valid samples assigned to detected fixations.}
+    \label{tab:methods_idt_sensitivity}
+    \begin{tabular}{rrrrr}
+        \hline
+        Dispersion & Minimum & Fixation & Median & Coverage \\
+        {[px]} & duration [ms] & count & duration [ms] & [\%] \\
+        \hline
+        25 & 100 & 2427 & 156 & 90.03 \\
+        35 & 100 & 1849 & 222 & 95.41 \\
+        45 & 100 & 1556 & 255 & 97.04 \\
+        35 & 150 & 1581 & 244 & 90.98 \\
+        35 & 200 & 1325 & 272 & 84.97 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+At a minimum duration of 100~ms, reducing the dispersion
+threshold from 35 to 25 pixels increased the fixation
+count from 1849 to 2427. The median duration decreased
+from 222 to 156~ms, while coverage fell from 95.41\%
+to 90.03\%. The tighter spatial criterion therefore
+produced more, shorter events and left a larger proportion
+of samples outside the fixation output.
+
+Increasing the dispersion threshold to 45 pixels produced
+1556 fixations with a median duration of 255~ms.
+Coverage reached 97.04\%, approximately 1.62 percentage
+points above the 35-pixel setting. This relatively small
+gain in coverage was accompanied by a reduction in
+the number of detected events.
+
+The minimum duration also affected retention. At a fixed
+dispersion threshold of 35 pixels, increasing the minimum
+duration from 100 to 150~ms reduced coverage to 90.98\%.
+At 200~ms, coverage fell to 84.97\%.
+The corresponding fixation counts were 1581 and 1325.
+The 100-ms setting thus retained shorter events that
+the stricter duration thresholds excluded.
+
+For each dispersion--duration combination, maximum gaps
+of 10, 20, and 30~ms produced identical values in the
+reported summary measures. These results do not favour
+one of the three gap settings for this participant.
+
+The configuration used for the subsequent AOI analysis
+is listed in Table~\ref{tab:methods_fixation_parameters}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Configuration used for preprocessing and fixation detection.}
+    \label{tab:methods_fixation_parameters}
+    \begin{tabular}{lr}
+        \hline
+        Parameter & Value \\
+        \hline
+        Screen width & 1920 px \\
+        Screen height & 1200 px \\
+        Dispersion threshold & 35 px \\
+        Minimum fixation duration & 100 ms \\
+        Maximum permitted sample gap & 20 ms \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The 35-pixel dispersion threshold represents an intermediate
+setting between the more fragmented output at 25 pixels
+and the fewer, longer events obtained at 45 pixels.
+The 100-ms duration threshold preserves shorter events
+while maintaining high sample coverage.
+The 20-ms maximum gap was retained as the working setting,
+although the available sensitivity results did not
+distinguish it from 10 or 30~ms.
+
+This assessment was limited to one participant and did
+not use independently labelled events to measure detection
+accuracy. It supports the interpretation of the chosen
+settings but does not establish their accuracy for every
+recording. The settings were held fixed in all subsequent
+comparisons of AOI methods.
+
+
+\subsection{Fixation position, duration, and spatial spread}
+
+The position of each fixation was calculated as the arithmetic
+mean of the coordinates in its accepted window. Its duration
+was the difference between the last and first timestamps,
+without an additional sampling interval.
+
+The fixation table also stored the start and end timestamps,
+sample count, trial identifier, stimulus text, and fixation
+identifier. These fields allowed the detected events to be
+traced back to their source trials.
+
+Spatial spread within a fixation was measured using the
+Euclidean distance between each sample and the fixation centre:
+
+\begin{equation}
+    r_k =
+    \sqrt{(x_k-\bar{x})^2+(y_k-\bar{y})^2}.
+    \label{eq:methods_sample_spread}
+\end{equation}
+
+The median and maximum distances were calculated for each
+fixation. Distances were also expressed as percentages
+of the screen diagonal using
+$100r_k/\sqrt{1920^2+1200^2}$.
+
+Some exported column names refer to these values as
+``error''. Here, they are interpreted as measures of
+within-fixation spread. They do not measure gaze accuracy,
+because neither a known gaze target nor a matched reference
+fixation is used in their calculation.
+
+\section{Identification of areas of interest}
+\label{sec:methods_aois}
+
+\subsection{Input data and assumptions}
+
+Each detected fixation contributed one two-dimensional point
+to the clustering stage. Positions were expressed in pixels,
+and the horizontal and vertical axes were not standardised
+separately. Clustering was performed independently for every
+participant and trial.
+
+Only fixation positions were used as clustering features.
+Duration and temporal order did not affect the assignments,
+and longer fixations did not receive greater weight.
+The resulting AOIs therefore describe spatial groups of
+fixation centres rather than sequences of visits.
+
+All three methods received the same saved I-DT fixations.
+The comparison script checked that they used consistent
+valid-input masks. Invalid coordinates were distinguished
+from valid fixation positions that a method left unassigned.
+
+A detected cluster was not assumed to correspond to a
+particular letter or word. Its relationship to the stimulus
+was examined separately through the geometric evaluation.
+
+\subsection{Region identification procedure}
+
+The comparison included DBSCAN, agglomerative hierarchical
+clustering, and Gaussian mixture models, introduced in the
+theoretical chapter
+\cite{theoryEster1996,theorySklearnClustering,theorySklearnMixture}.
+The settings used in the recorded comparison are listed
+in Table~\ref{tab:methods_aoi_parameters}. The same settings
+were used for the geometric evaluation.
+
+These configurations differ from those used in the synthetic
+illustrations in Chapter~2, where parameters were chosen
+to demonstrate the behaviour of the methods.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{AOI configurations used in the method comparison
+    and geometric evaluation.}
+    \label{tab:methods_aoi_parameters}
+    \begin{tabularx}{\textwidth}{lX}
+        \hline
+        Method & Configuration \\
+        \hline
+        
+        % Ten nagłówek chyba ma za mało odstępu od linii oddzielających - może da się powiększyć (wszędzie) jakiś padding albo margin
+        
+        DBSCAN
+        & Neighbourhood radius of 20 px;
+        minimum neighbourhood size of 2. \\
+
+        Agglomerative
+        & Average linkage;
+        distance threshold of 40 px;
+        minimum retained cluster size of 2. \\
+
+        GMM
+        & Maximum of 6 components;
+        diagonal covariance;
+        component count selected by BIC;
+        minimum retained cluster size of 2;
+        confidence threshold of 0;
+        covariance regularisation of 1.0;
+        3 initialisations;
+        random seed 42. \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+% Maximum of 6 components
+% Gdzieś musiałbyś wyjaśnić dlaczego akurat wybrałeś max 6, podobnie z każdą inną decyzją - zawsze trzeba napisać dlaczego 
+
+DBSCAN formed groups through density connectivity.
+Fixations that did not satisfy its assignment rules
+received a noise label. The minimum neighbourhood count
+included the point itself.
+
+Agglomerative clustering used average linkage and a distance
+threshold of 40 pixels. After clustering, groups containing
+fewer than two fixations were rejected.
+% Latex to olewa, ale takie końce linii wstawiane wewnątrz akapitów mogą sugerować, że ten tekst był skądś skopiowany, trzeba by przejrzeć całość i poprawić
+
+For GMM, candidate models were fitted with different component
+counts, up to a maximum of six. The feasible range was reduced
+when a trial contained too few observations or distinct
+positions. The model with the lowest BIC was selected.
+
+% Używasz BIC, należałoby rozwinąć skrót (do wszystkich skrótów za pierwszym razem trzeba to zrobić) i zacytować odpowiednią pracę.
+
+% BIC to Schwarz’s (1978) Bayesian Information Criterion 
+
+% A do referencji trzeba dodać (po doi spobie sprawdzsz ewentualne brakujące dane do cytowania w Twoim formacie, albo pobierzesz pozycję w formacie bib do latexa):
+
+% Schwarz, G. (1978). Estimating the Dimension of a Model. The Annals of Statistics, 6(2), 461-464. https://doi.org/10.1214/aos/1176344136
+
+Each fixation was then assigned to the component with the
+highest posterior responsibility. Components containing fewer
+than two hard-assigned fixations were removed.
+The confidence threshold was zero, so posterior confidence
+did not introduce a further rejection criterion in this
+configuration. The selected number of mixture components
+was recorded separately from the number of AOIs remaining
+after small components had been removed.
+
+The following pseudocode summarises the implemented AOI identification procedures. Each input row represents one fixation. Required columns and parameter values are validated before processing, and duplicate non-missing fixation identifiers within a participant--trial group are rejected.
+
+All output labels are initially set to $-1$. Rows with non-finite coordinates or missing grouping identifiers receive the status \texttt{invalid}. Valid rows initially receive the status \texttt{noise}. Clustering is performed independently for each trial and, when participant identifiers are available, separately for each participant.
+
+In Algorithms~\ref{alg:dbscan_implementation}--\ref{alg:gmm_implementation}, \textsc{StoreGroups} restores the original row order and numbers retained groups from left to right according to their arithmetic mean horizontal coordinate, using the vertical coordinate to resolve ties. Assigned rows receive the status \texttt{cluster}; rejected valid rows retain label $-1$ and status \texttt{noise}. The procedure also records each AOI's fixation count, arithmetic centre, coordinate extrema, and total fixation duration when available. These summaries do not define boundaries used during clustering.
+
+\begin{algorithm}[htbp]
+\caption{Implemented DBSCAN-based AOI identification}
+\label{alg:dbscan_implementation}
+\small
+\begin{algorithmic}[1]
+\Require Fixations $F$, radius $\varepsilon$, minimum neighbourhood count $m$
+\Ensure Labelled fixations and AOI summaries
+\State Validate inputs and initialise labels and statuses
+\For{each participant--trial group $T$ of valid rows}
+    \If{$|T|<m$}
+        \State Leave $T$ unassigned; \textbf{continue}
+    \EndIf
+    \State $X\gets$ coordinates sorted lexicographically by $(x,y)$
+    \State $L\gets\Call{DBSCAN}{X,\varepsilon,m,\mathrm{Euclidean}}$
+    \Statex \hspace{\algorithmicindent} Each point counts towards its own neighbourhood
+    \State Retain labels $L_i\geq0$; preserve noise labels $-1$
+    \State \Call{StoreGroups}{$T,X,L$}
+\EndFor
+\State \Return labelled fixation table and AOI summaries
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+\caption{Implemented agglomerative AOI identification}
+\label{alg:agglomerative_implementation}
+\small
+\begin{algorithmic}[1]
+\Require Fixations $F$, threshold $d$, linkage $\ell$, minimum retained size $m$
+\Ensure Labelled fixations and AOI summaries
+\State Validate inputs and initialise labels and statuses
+\For{each participant--trial group $T$ of valid rows}
+    \If{$|T|<m$}
+        \State Leave $T$ unassigned; \textbf{continue}
+    \EndIf
+    \State $X\gets$ coordinates sorted lexicographically by $(x,y)$
+    \If{$|T|=1$}
+        \State $L\gets[0]$
+    \Else
+        \State Build the full Euclidean hierarchy using linkage $\ell$
+        \State $L\gets$ partition at threshold $d$, without a fixed cluster count
+    \EndIf
+    \State Set labels of clusters containing fewer than $m$ fixations to $-1$
+    \State \Call{StoreGroups}{$T,X,L$}
+\EndFor
+\State \Return labelled fixation table and AOI summaries
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+\caption{Implemented GMM-based AOI identification}
+\label{alg:gmm_implementation}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Fixations $F$, component limit $K$, minimum size $m$, confidence threshold $q$
+\Require Covariance type, regularisation, initialisation count and random seed
+\Ensure Labelled fixations, model diagnostics and AOI summaries
+\State Validate inputs and initialise labels, statuses and diagnostics
+\For{each participant--trial group $T$ of valid rows}
+    \If{$|T|<m$}
+        \State \textbf{continue}
+    \EndIf
+    \State $X\gets$ coordinates sorted lexicographically by $(x,y)$
+    \State $K_T\gets\min(K,\lfloor|T|/m\rfloor,\text{number of distinct positions})$
+    \State $M^\star\gets\varnothing$; $B^\star\gets+\infty$
+    \For{$k=1,\ldots,K_T$}
+        \State Fit a $k$-component GMM with the supplied settings; at most 300 iterations
+        \State Skip failed fits, non-converged models and non-finite BIC values
+        \If{$\mathrm{BIC}(M_k,X)<B^\star$}
+            \State $M^\star\gets M_k$; $B^\star\gets\mathrm{BIC}(M_k,X)$
+        \EndIf
+    \EndFor
+    \State Raise an error if no candidate model was accepted
+    \State $R\gets$ posterior responsibilities under $M^\star$
+    \State $L_i\gets\arg\max_c R_{ic}$; $Q_i\gets\max_c R_{ic}$
+    \State Set $L_i\gets-1$ wherever $Q_i<q$
+    \State Reject components with fewer than $m$ remaining assigned fixations
+    \State \Call{StoreGroups}{$T,X,L$}
+    \State Store $Q$, the selected component count and $B^\star$
+\EndFor
+\State \Return labelled fixations, diagnostics and AOI summaries
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Parameter assessment for AOI identification methods}
+\label{sec:methods_aoi_parameter_assessment}
+
+Separate parameter-grid experiments were used to examine
+the behaviour of DBSCAN and agglomerative clustering.
+Both experiments used the same 48\,797 I-DT fixations
+from 3456 trials and 36 participants. Fixation detection
+was not repeated when the clustering settings changed.
+
+The assessment considered the number of retained AOIs,
+the proportion of unassigned fixations, and the percentages
+of trials containing one or no AOIs. These measures were
+interpreted together. A lower rejection rate may improve
+retention, but it can also accompany the merging of
+previously separate groups.
+
+The unassigned percentage was calculated from pooled
+fixation counts across participants. Mean AOI counts
+were calculated across trials, and trial percentages
+used all 3456 analysed trials as their denominator.
+The reported numbers therefore distinguish fixation-level
+retention from trial-level clustering behaviour.
+
+\subsubsection{DBSCAN}
+
+The DBSCAN grid combined neighbourhood radii of 15, 20,
+and 25 pixels with minimum neighbourhood sizes of
+2, 3, 4, and 5, giving 12 configurations.
+Table~\ref{tab:methods_dbscan_radius} shows how the radius
+affected the results when the minimum neighbourhood
+size was fixed at two.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{DBSCAN sensitivity to neighbourhood radius with
+    \texttt{min\_samples}=2. Unassigned percentages are calculated
+    from pooled valid fixation counts.}
+    \label{tab:methods_dbscan_radius}
+    \begin{tabular}{rrrrr}
+        \hline
+        Radius & Mean AOIs & Unassigned & One-AOI & No-AOI \\
+        {[px]} & per trial & [\%] & trials [\%] & trials [\%] \\
+        \hline
+        15 & 3.23 & 18.45 & 23.78 & 4.08 \\
+        20 & 2.76 & 10.59 & 28.07 & 2.17 \\
+        25 & 2.33 & 6.57  & 36.40 & 1.65 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Increasing the radius from 15 to 20 pixels reduced the
+unassigned percentage from 18.45\% to 10.59\%.
+The mean number of AOIs decreased from 3.23 to 2.76
+per trial, while the percentage of trials without
+an AOI fell from 4.08\% to 2.17\%.
+
+At 25 pixels, the unassigned percentage decreased further,
+to 6.57\%. However, the mean number of AOIs fell to 2.33
+and the percentage of single-AOI trials increased
+to 36.40\%, compared with 28.07\% at 20 pixels.
+The larger radius therefore retained more fixations
+while grouping them into fewer regions.
+
+The minimum neighbourhood size had an additional effect
+on retention. Table~\ref{tab:methods_dbscan_min_samples}
+shows the results at a fixed radius of 20 pixels.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{DBSCAN sensitivity to minimum neighbourhood size
+    at a fixed radius of 20 pixels.}
+    \label{tab:methods_dbscan_min_samples}
+    \begin{tabular}{rrrr}
+        \hline
+        Minimum & Mean AOIs & Unassigned & No-AOI \\
+        neighbourhood size & per trial & [\%] & trials [\%] \\
+        \hline
+        2 & 2.76 & 10.59 & 2.17 \\
+        3 & 1.68 & 25.90 & 17.39 \\
+        4 & 1.12 & 40.56 & 36.23 \\
+        5 & 0.74 & 54.84 & 53.99 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Increasing the minimum neighbourhood size from two
+to three more than doubled the unassigned percentage.
+With a minimum of five, over half of the fixations
+were unassigned and 53.99\% of trials contained no
+retained AOI. These settings required more local
+support than was available for many groups in
+the recorded trials.
+
+The adopted configuration of $\varepsilon=20$ pixels
+and \texttt{min\_samples}=2 balances the effects observed
+within the tested grid. It retains more fixations
+than the 15-pixel radius, while producing fewer
+single-AOI trials than the 25-pixel radius.
+The minimum neighbourhood size of two allows small
+groups to remain represented.
+
+This provides a practical rationale for the configuration.
+It does not establish that a particular number of
+detected regions corresponds to the true number
+of attended characters.
+
+\subsubsection{Agglomerative clustering}
+
+The agglomerative experiment compared average and complete
+linkage at distance thresholds of 20, 30, 40, 50, 60,
+and 80 pixels. The minimum retained cluster size was
+fixed at two, giving 12 configurations.
+
+Average linkage measures the distance between two groups
+using the mean of their pairwise distances.
+Complete linkage uses the largest pairwise distance.
+The same numerical threshold therefore imposes different
+merging criteria in the two variants.
+
+Table~\ref{tab:methods_agglomerative_grid} presents the
+recorded results. Here, unassigned fixations arise from
+rejecting clusters containing fewer than two fixations
+after the hierarchical clustering stage.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Agglomerative clustering sensitivity to linkage
+    and distance threshold. The minimum retained cluster
+    size is two.}
+    \label{tab:methods_agglomerative_grid}
+    \begin{tabular}{lrrrrr}
+        \hline
+        Linkage & Threshold & Mean AOIs & Unassigned & One-AOI & No-AOI \\
+                & [px] & per trial & [\%] & trials [\%] & trials [\%] \\
+        \hline
+        Average  & 20 & 3.90 & 14.04 & 17.91 & 2.17 \\
+        Average  & 30 & 3.26 & 6.62  & 21.59 & 1.19 \\
+        Average  & 40 & 2.70 & 3.67  & 29.72 & 0.84 \\
+        Average  & 50 & 2.26 & 2.12  & 39.21 & 0.72 \\
+        Average  & 60 & 1.94 & 1.36  & 48.73 & 0.67 \\
+        Average  & 80 & 1.61 & 0.65  & 59.87 & 0.55 \\
+        \hline
+        Complete & 20 & 4.37 & 15.82 & 15.89 & 2.17 \\
+        Complete & 30 & 3.95 & 7.72  & 15.89 & 1.19 \\
+        Complete & 40 & 3.44 & 4.50  & 19.53 & 0.84 \\
+        Complete & 50 & 3.01 & 2.78  & 24.16 & 0.72 \\
+        Complete & 60 & 2.67 & 1.76  & 29.14 & 0.67 \\
+        Complete & 80 & 2.18 & 0.93  & 41.23 & 0.55 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+For average linkage, increasing the threshold from
+20 to 40 pixels reduced the unassigned percentage
+from 14.04\% to 3.67\%. The percentage of trials without
+an AOI fell from 2.17\% to 0.84\%.
+At 40 pixels, the method retained 96.33\% of valid
+fixations and produced an average of 2.70 AOIs per trial.
+
+Increasing the threshold beyond 40 pixels gave smaller
+additional gains in retention and a greater proportion
+of single-AOI trials. At 50 pixels, the unassigned
+percentage was 2.12\%, but single-AOI trials accounted
+for 39.21\%, compared with 29.72\% at 40 pixels.
+At 80 pixels, 59.87\% of trials were represented by
+a single AOI.
+
+Complete linkage produced more AOIs than average linkage
+at every tested threshold. At 40 pixels, it returned
+3.44 AOIs per trial, compared with 2.70 for average
+linkage, and left 4.50\% of fixations unassigned,
+compared with 3.67\%.
+
+Average linkage with a 40-pixel threshold was retained
+as a working configuration that combined high fixation
+retention with a less extensive merging of regions
+than larger average-linkage thresholds.
+Its use also defines inter-group proximity through
+the mean pairwise distance rather than the most
+distant pair of observations.
+
+The comparison does not identify this setting as the
+only reasonable choice. Complete linkage at 60 pixels,
+for example, produced a similar mean AOI count of 2.67
+and a similar single-AOI percentage of 29.14\%, with
+1.76\% of fixations unassigned. The aggregate results
+therefore support a practical interpretation of the
+adopted setting, but do not establish its superiority
+over every alternative.
+
+The script also calculated ARI between assignments
+at consecutive thresholds within each linkage variant.
+For average linkage, the median ARI was 0.684 for
+20 versus 30 pixels and 0.835 for 30 versus 40 pixels.
+The corresponding values for complete linkage were
+0.723 and 0.882.
+
+The median reached 1.000 for comparisons of 40 versus
+50, 50 versus 60, and 60 versus 80 pixels in both
+variants. This does not mean that every trial retained
+the same partition: a median can remain at one while
+some trials change substantially. The changing AOI
+counts and single-AOI percentages show why ARI must
+be considered alongside the other measures.
+These comparisons included the unassigned label
+as a single category.
+
+\subsubsection{Gaussian mixture models}
+\label{sec:methods_gmm_parameter_assessment}
+
+The GMM configuration was examined in a separate sensitivity
+analysis covering all 3456 trials from 36 participants.
+The analysis reused the saved I-DT fixation centres.
+It did not modify fixation detection or the recorded
+coordinates.
+
+The baseline used diagonal covariance matrices, a maximum
+of six components, covariance regularisation of 1.0,
+three initialisations, and random seed 42.
+The minimum retained cluster size was two fixations,
+and the posterior-confidence threshold was zero.
+The component count was selected by BIC within the feasible
+range for each trial, using the GMM implementation described
+earlier~\cite{theorySklearnMixture}.
+
+Eighteen configurations were evaluated.
+The structural variants combined diagonal and full covariance
+matrices with component limits of 4, 6, 8, and 10.
+Additional variants changed one baseline setting at a time:
+regularisation to 0.01, 0.1, or 10.0;
+the number of initialisations to 1, 5, or 10;
+the minimum retained cluster size to 1 or 3;
+and the posterior-confidence threshold to 0.6 or 0.8.
+This was a targeted sensitivity analysis rather than
+an exhaustive search over all parameter combinations.
+
+Configurations were compared using assignment coverage,
+AOI counts, the proportions of trials with one or no AOIs,
+silhouette scores where defined, and execution time.
+ARI described agreement with the baseline partition.
+Paired BIC differences were calculated only where both
+configurations provided a fitted model.
+Failed configurations were recorded separately and were
+not silently treated as successful clustering results.
+
+The results supported retaining the six-component limit
+as a practical upper bound. Increasing it to eight or ten
+produced mean ARI values of 0.9967 and 0.9951 relative
+to the baseline, with only small changes in aggregate
+AOI counts. Three initialisations were retained as
+a compromise between repeated fitting and computational
+cost: increasing this number to five changed the
+assignments relatively little while increasing the
+median recorded execution time.
+
+The minimum retained size of two avoided reporting
+single-fixation regions while retaining more spatial
+detail than the tested minimum of three.
+No additional confidence threshold was applied, since
+the tested thresholds reduced fixation coverage without
+changing the aggregate mean number of AOIs.
+
+Diagonal covariance and regularisation of 1.0 were retained
+as modelling choices with explicit trade-offs.
+Full covariance increased coverage but changed the
+partitions substantially, while lower regularisation
+produced more AOIs and rejected more fixations.
+Higher regularisation more frequently produced a single AOI.
+These observations do not establish that the baseline
+maximises every evaluation measure.
+
+The sensitivity analysis therefore provides an empirical
+assessment of the retained configuration rather than
+proof of its optimality. Detailed numerical comparisons
+are presented in Section~\ref{sec:results_gmm_sensitivity}.
+
+\subsection{Region boundaries and fixation assignment}
+
+For reporting purposes, the centre of each retained AOI
+was calculated as the arithmetic mean of its assigned
+fixation centres. A rectangle spanning their minimum
+and maximum horizontal and vertical coordinates was used
+to display the group's extent.
+
+These rectangles were calculated after clustering.
+They summarised the spatial spread of the assigned fixations
+and did not determine which fixations belonged to an AOI.
+They also did not represent measured character boundaries.
+
+AOI identifiers were assigned locally within each participant
+and trial. Spatial ordering made the labels easier to inspect,
+but equal numeric labels in different trials or methods
+did not imply that the regions corresponded.
+Unassigned fixations received label $-1$.
+
+The interpretation of an unassigned fixation depended on
+the method. In DBSCAN it could reflect insufficient local
+density, whereas in the other methods it could result
+from rejecting a small cluster.
+
+\section{Software implementation}
+\label{sec:methods_software}
+
+\subsection{Program structure and libraries}
+
+The analysis was implemented in Python, with separate modules
+for file loading, preprocessing, fixation detection, stimulus
+categorisation, summary measures, and visualisation.
+The AOI methods shared an interface that returned fixation
+assignments and summaries of the detected regions.
+
+Clustering comparison and geometric evaluation were handled
+by separate scripts. Both read the saved fixation tables,
+which kept these analyses independent of the initial
+sample-processing stage.
+
+pandas was used to manage tables and export CSV files,
+while NumPy supported numerical calculations.
+Clustering and clustering-comparison routines were provided
+by scikit-learn. Static figures were generated with
+Matplotlib, and the visualisation module also supported
+interactive HTML outputs. Pillow was used to measure
+and render the text for the geometric reference.
+
+The comparison script saved the library versions and algorithm
+settings in its metadata. Participant recordings could be
+processed independently using process-based parallel execution.
+The collected outputs were sorted by participant identifier,
+so their final order did not depend on which process
+finished first.
+
+\subsection{Output files and visualisations}
+
+The first stage exported cleaned gaze samples, fixation tables,
+samples assigned to fixations, and summaries of within-fixation
+spread. Additional summaries were produced for participants
+and stimulus categories. Saving these outputs separately
+allowed subsequent analyses to reuse the detected events.
+
+The AOI comparison produced summaries by trial, participant,
+stimulus category, and fixation count. It also saved pairwise
+agreement scores and information about the component counts
+selected by GMM.
+
+The geometric evaluation exported coverage, assignment rates,
+agreement scores, and the numbers of eligible trials for
+each character-group size and vertical tolerance.
+Its metadata recorded the font, screen dimensions,
+reference settings, and clustering configuration.
+
+Before reusing saved AOI assignments, the geometric evaluation
+script checked their parameter metadata and matched them
+to the source fixations using trial and fixation identifiers
+where available. Coordinate agreement was checked with
+a tolerance of 0.002 pixels. In automatic mode, missing
+or incompatible outputs caused the assignments to be
+recomputed.
+
+Figures followed the screen coordinate convention, with
+the vertical coordinate increasing downwards.
+Comparisons between methods used shared axis limits.
+Reconstructed stimulus backgrounds provided visual context
+without changing the recorded gaze positions.
+
+\section{Evaluation procedure}
+\label{sec:methods_evaluation}
+
+\subsection{Comparison with EyeLink reference fixations}
+
+The I-DT fixations were inspected alongside the supplied
+EyeLink fixation table. Records were matched by participant
+and trial.
+
+The EyeLink table provided fixation coordinates and duration
+in the fields \texttt{CURRENT\_FIX\_X},
+\texttt{CURRENT\_FIX\_Y}, and
+\texttt{CURRENT\_FIX\_DURATION}.
+The corresponding I-DT fields were
+\texttt{FIXATION\_X}, \texttt{FIXATION\_Y},
+and \texttt{DURATION\_MS}.
+
+The visual comparison displayed fixation centres on the
+same coordinate scale and reported the number of events
+detected by each procedure. Trials could be selected
+directly or ranked by the absolute difference in fixation
+counts. Ranking in this way helped identify disagreements,
+but the selected examples were not a random sample
+of the recordings.
+
+The available EyeLink table did not contain fixation start
+and end timestamps. The comparison script also did not
+perform one-to-one event matching. Evaluation was therefore
+limited to the spatial distributions and event counts.
+Temporal precision, recall, and event-boundary error
+were not calculated. EyeLink fixations were not treated
+as reference annotations of stimulus AOIs.
+
+\subsection{Construction of geometric reference AOIs}
+\label{sec:methods_geometric_reference}
+
+A geometric reference was constructed from the text displayed
+in each trial. The string was rendered in Verdana at 40~pt,
+assuming 96~DPI, which gave a rounded font size of 53 pixels.
+The rendered text was cropped to its visible ink bounding box
+and centred on a $1920 \times 1200$ pixel canvas.
+No manual horizontal or vertical offset was applied.
+
+This reconstruction relied on assumptions about font rendering
+and the conversion from points to pixels. It could not establish
+the exact position of every character in the original experiment.
+The resulting regions were therefore used as a geometric
+reference partition rather than verified ground-truth AOIs.
+
+Horizontal character boundaries were calculated from the
+advance widths of successive text prefixes and aligned
+with the centred visible-text bounds. The resulting regions
+formed typographic columns. Their boundaries did not follow
+the individual outlines of the glyphs.
+
+Three reference resolutions were examined by grouping
+one, two, or three consecutive letters or digits.
+Punctuation and spaces were attached to the preceding
+alphanumeric group. Leading punctuation was assigned
+to the first group. If the number of characters was not
+divisible by the selected group size, the final group
+contained the remaining characters.
+
+A fixation exactly on an internal boundary was assigned
+to the column on its right. The rightmost boundary of
+the full string was included in the final column.
+These conventions made reference assignment deterministic.
+
+Figure~\ref{fig:methods_geometric_partition} illustrates
+the construction of the character columns. The reference
+was constructed in the same way for all three AOI methods.
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures_methods/methods_geometric_partition.pdf}{%
+        \includegraphics[width=0.85\linewidth]
+        {figures_methods/methods_geometric_partition.pdf}%
+    }{%
+        \fbox{\parbox[c][4cm][c]{0.85\linewidth}{\centering
+        Figure placeholder: centred reconstructed text with
+        visible bounds and character columns derived from
+        text advance widths.
+        Show the one-character reference partition.}}%
+    }
+    \caption{Geometric reference constructed from the reconstructed
+    stimulus. The horizontal intervals define character columns
+    rather than exact glyph outlines.}
+    \label{fig:methods_geometric_partition}
+\end{figure}
+
+\subsection{Vertical tolerance in fixation assignment}
+\label{sec:methods_vertical_tolerance}
+
+Visual inspection showed that fixation centres near
+the displayed string could fall above or below
+the visible text bounds. If the geometric AOIs were
+restricted to the exact height of the rendered glyphs,
+these fixations would be excluded from the reference
+comparison despite their horizontal position within
+the stimulus.
+
+The observed vertical spread may reflect gaze behaviour,
+measurement error, or differences between the reconstructed
+and original stimulus geometry. The available recordings
+do not allow these contributions to be separated.
+The evaluation therefore examined how its results changed
+when a vertical tolerance was added to the reference.
+
+Let the visible text occupy horizontal coordinates
+from $x_{\min}$ to $x_{\max}$ and vertical coordinates
+from $y_{\min}$ to $y_{\max}$. With a tolerance $\tau_y$
+on each side, a fixation was eligible for reference
+assignment when
+
+\begin{equation}
+    x_{\min} \leq x_i \leq x_{\max},
+    \qquad
+    y_{\min}-\tau_y \leq y_i \leq y_{\max}+\tau_y.
+    \label{eq:methods_geometric_eligibility}
+\end{equation}
+
+The reference label was determined by the horizontal
+character column or group containing $x_i$.
+The horizontal boundaries were unchanged, and
+no horizontal tolerance was added.
+
+The tested vertical tolerances were 0, 10, 20, 30,
+40, and 50 pixels on each side of the text.
+For example, $\tau_y=30$ pixels increased the total
+height of the reference regions by 60 pixels.
+This value was used in selected example figures,
+while all six settings were retained in the
+quantitative comparison.
+
+Changing the tolerance affected which fixations
+could receive a geometric reference label.
+It did not change their recorded coordinates,
+the reconstructed text position, or the assignments
+produced by the clustering methods.
+The procedure therefore accommodated vertical spread
+during evaluation rather than correcting gaze positions.
+
+A larger tolerance can increase coverage, but it also
+changes the subset on which agreement is measured.
+The tolerance was consequently evaluated together
+with reference coverage and the number of eligible
+trials, rather than judged solely by the proportion
+of included fixations.
+
+Figures~\ref{fig:methods_geometry_no_tolerance}
+and~\ref{fig:methods_geometry_vertical_tolerance}
+illustrate the effect using the same trial, fixation
+coordinates, and axis limits.
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures_methods/methods_geometry_no_tolerance.pdf}{%
+        \includegraphics[width=0.85\linewidth]
+        {figures_methods/methods_geometry_no_tolerance.pdf}%
+    }{%
+        \fbox{\parbox[c][4cm][c]{0.85\linewidth}{\centering
+        Figure placeholder: selected trial with reference AOIs
+        limited to the visible text height ($\tau_y=0$).
+        Distinguish eligible and excluded fixation centres.}}%
+    }
+    \caption{Geometric reference without an additional vertical
+    tolerance. Fixations outside the visible text height
+    are excluded from reference assignment.}
+    \label{fig:methods_geometry_no_tolerance}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures_methods/methods_geometry_vertical_tolerance.pdf}{%
+        \includegraphics[width=0.85\linewidth]
+        {figures_methods/methods_geometry_vertical_tolerance.pdf}%
+    }{%
+        \fbox{\parbox[c][4cm][c]{0.85\linewidth}{\centering
+        Figure placeholder: the same trial with a 30-pixel
+        tolerance above and below the visible text.
+        Keep fixation coordinates, horizontal boundaries,
+        and axis limits unchanged.}}%
+    }
+    \caption{The same geometric reference with a vertical
+    tolerance of 30 pixels on each side. Additional
+    fixations become eligible for evaluation without
+    changing their coordinates or clustering assignments.}
+    \label{fig:methods_geometry_vertical_tolerance}
+\end{figure}
+
+
+
+\subsection{Evaluation of identified areas of interest}
+\label{sec:methods_aoi_evaluation}
+
+The AOI outputs were examined in terms of both their spatial
+structure and their agreement with the geometric reference.
+For each trial and method, the analysis recorded the number
+of retained AOIs, the number of assigned and unassigned
+fixations, the share of fixations in the largest cluster,
+within-cluster spread, and the minimum distance between
+AOI centres.
+
+The overall assignment percentage was calculated by dividing
+the total number of assigned fixations by the total number
+of valid fixations. It was not calculated as an unweighted
+average of percentages from individual trials.
+
+Within-cluster compactness was described by the median
+distance of assigned fixation centres from their respective
+AOI centres. The silhouette score was calculated for assigned
+fixations when at least two clusters were present and
+the number of clusters was smaller than the number of
+assigned observations~\cite{theorySklearnClustering}.
+
+The proportion of trials for which a silhouette score could
+be calculated was reported alongside the scores.
+This matters because a high score obtained from a small
+subset of trials does not describe the method's coverage
+of the whole dataset.
+
+Agreement between the three methods was measured using
+the adjusted Rand index (ARI). This measure compares
+partitions without requiring their numeric labels to match.
+The unassigned label $-1$ was included as a single category,
+so similar rejection patterns could contribute to agreement.
+These comparisons describe similarity between methods;
+they do not measure accuracy against known stimulus regions.
+
+For the geometric evaluation, let $V$ denote the set of
+fixations with finite coordinates,
+$E_{g,\tau_y}$ the subset eligible under character-group
+size $g$ and vertical tolerance $\tau_y$, and $A_m$
+the fixations assigned by method $m$.
+
+Two percentages were calculated separately:
+
+\begin{align}
+    C_{\mathrm{geometry}}
+    &=
+    100\frac{|E_{g,\tau_y}|}{|V|},
+    \label{eq:methods_geometry_coverage}\\
+    C_{\mathrm{assigned}\mid\mathrm{geometry}}
+    &=
+    100\frac{|E_{g,\tau_y}\cap A_m|}{|E_{g,\tau_y}|}.
+    \label{eq:methods_conditional_assignment}
+\end{align}
+
+The first describes the fraction of fixations covered by
+the geometric reference. The second describes the fraction
+of those eligible fixations assigned to an AOI by a given
+method. Values with an empty denominator were left undefined.
+
+Agreement with the reference was calculated only for
+geometrically eligible fixations. A trial entered the main
+ARI calculation when it contained at least four such
+fixations distributed across at least two reference groups.
+
+The main ARI included the method's unassigned label.
+An additional ARI was calculated using assigned fixations
+only, provided that this subset still contained at least
+four fixations and two reference groups.
+The assigned-only score was interpreted together with
+the assignment percentage, since rejecting difficult
+observations can change the subset being evaluated.
+
+Pairwise F1 was used as a complementary agreement measure.
+A reference-positive pair consisted of two fixations
+belonging to the same geometric group.
+A predicted positive pair required both fixations to share
+the same non-negative cluster label. Two unassigned
+fixations did not form a predicted positive pair.
+
+Using $TP$, $FP$, and $FN$ for the corresponding pair counts,
+the score was calculated as
+
+\begin{equation}
+    F_1 = \frac{2TP}{2TP+FP+FN}.
+    \label{eq:methods_pairwise_f1}
+\end{equation}
+
+The score was undefined when the reference contained no
+positive pair. If positive reference pairs existed but
+none were recovered, the score was zero.
+In the implemented evaluation, pairwise F1 was calculated
+for trials meeting the main geometric eligibility conditions.
+
+Geometric agreement scores were first averaged across
+eligible trials within each participant. These participant
+scores were then averaged across participants with defined
+values, giving each contributing participant equal weight.
+
+Coverage and assignment percentages were calculated from
+pooled fixation counts. Agreement scores therefore describe
+the average participant result, while retention percentages
+describe the proportion of fixations retained.
+The number of evaluable trials was recorded alongside
+each summary.
+
+\subsection{Sensitivity analyses}
+\label{sec:methods_sensitivity}
+
+Three forms of sensitivity analysis were considered:
+changes in algorithm parameters, changes in the geometric
+reference, and small perturbations of fixation coordinates.
+Each addresses a different source of variation.
+
+The I-DT experiment varied dispersion, minimum duration,
+and the maximum permitted sample gap for participant 01.
+Its results are reported in
+Section~\ref{sec:methods_idt_parameters}.
+The DBSCAN, agglomerative clustering, and GMM parameter
+analyses used fixed fixation inputs from all 36 participants,
+as described in
+Section~\ref{sec:methods_aoi_parameter_assessment}.
+These experiments examined changes in the detected events
+or spatial partitions when the corresponding algorithm
+settings were altered.
+
+The geometric analysis instead kept the clustering
+assignments fixed. Three character-group sizes were
+combined with six vertical tolerances, producing
+18 reference configurations for each participant--trial
+pair. Differences in agreement therefore arose from
+changes in the reference partition or the eligible
+fixation subset, rather than from a new clustering
+result.
+
+Increasing the vertical tolerance could admit additional
+fixations and make more trials eligible for comparison.
+Scores obtained under different tolerances did not
+necessarily describe the same observations.
+Reference coverage and the number of evaluable trials
+were therefore reported alongside agreement scores.
+
+A separate perturbation experiment examined the response
+of the clustering methods to small coordinate changes.
+Two eligible trials were sampled for each of the
+36 participants, giving 72 trials.
+Independent zero-mean Gaussian perturbations with
+a standard deviation of 5 pixels were added to
+the horizontal and vertical fixation coordinates.
+
+Five repetitions were performed, producing 360 comparisons
+per method. Trial sampling and perturbation generation
+used random seed 42. All three methods received the
+same perturbed coordinates within each repetition,
+and their algorithm settings were kept unchanged.
+
+The perturbed assignments were compared with the original
+assignments using ARI, the absolute change in AOI count,
+and the percentage of fixations switching between assigned
+and unassigned status. ARI included the unassigned label
+as a single category.
+
+Parameter sensitivity describes the consequences of
+changing the analysis settings, whereas the perturbation
+experiment describes robustness to coordinate variation.
+Neither stable assignments nor agreement with the
+geometric reference alone establish which characters
+a participant actually attended to.
+The results are interpreted within these limits.
+
+
+
+
+
+\chapter{Results}
+\label{ch:results}
+
+This chapter presents the results of AOI identification,
+parameter sensitivity analysis, geometric evaluation,
+and robustness testing. The main comparison included
+36 participants and 3456 participant--trial pairs,
+with a shared input of 48\,797 I-DT fixation centres.
+
+The reported measures describe different properties of
+the output. Assignment coverage indicates the proportion
+of fixations retained in AOIs. Agreement measures describe
+similarity between partitions, while the perturbation
+experiment examines robustness to coordinate changes.
+None of these measures alone establishes whether a detected
+region corresponds to the stimulus element attended to
+by the participant.
+
+% This command displays a placeholder until the PDF is uploaded.
+% All result figures are stored in the figures_results folder.
+% posortowane rzeczy
+\providecommand{\resultsimage}[1]{%
+    \IfFileExists{figures_results/#1.pdf}{%
+        \includegraphics[width=0.90\linewidth]
+        {figures_results/#1.pdf}%
+    }{%
+        \fbox{%
+            \parbox[c][4cm][c]{0.85\linewidth}{%
+                \centering
+                Figure awaiting upload:\\[0.5em]
+                {\small\ttfamily\detokenize{#1.pdf}}%
+            }%
+        }%
+    }%
+}
+
+
+\section{Fixation output used for AOI identification}
+\label{sec:results_fixations}
+
+The saved fixation tables contained 48\,797 events.
+The number of detected fixations per participant ranged
+from 869 to 1892. These counts describe the amount of
+data supplied to the AOI methods; they do not constitute
+a measure of fixation detection accuracy.
+
+Fixation detection was completed before clustering.
+DBSCAN, agglomerative clustering, and GMM received
+identical fixation coordinates for each participant
+and trial. Differences in their results therefore arose
+from their clustering and assignment procedures rather
+than from changes in the input events.
+
+The fixation counts by participant are shown in
+Figure~\ref{fig:results_fixation_counts}.
+The variation in these counts also matters when interpreting
+aggregate measures: pooled fixation percentages give
+more weight to recordings containing more fixations,
+whereas participant-level summaries give each participant
+equal weight.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_fixation_counts}
+    \caption{Number of saved I-DT fixations for each of
+    the 36 participants. These fixation tables were reused
+    as input to all three AOI identification methods.}
+    \label{fig:results_fixation_counts}
+\end{figure}
+
+
+
+\subsection{Comparison with EyeLink fixation events}
+\label{sec:results_eyelink_comparison}
+
+The comparison included 3,449 paired trials from 36 participants.
+Two reference variants were considered: all retained EyeLink
+fixation events and EyeLink events lasting at least 100~ms.
+The same I-DT events and paired trials were used in both variants.
+
+Across the paired trials, I-DT identified 48,674 fixations,
+compared with 31,834 EyeLink events. This corresponds to a
+52.90\% higher fixation count. After restricting the EyeLink
+reference to events lasting at least 100~ms, its count decreased
+to 29,982, and the relative difference increased to 62.34\%.
+
+The difference was also present at the trial level.
+I-DT produced more fixations in 3,232 of the 3,449 trials
+when compared with the full reference, and in 3,347 trials
+when compared with the duration-filtered reference.
+The median count difference per trial was three and four
+fixations, respectively.
+
+For each trial, the median EyeLink fixation duration was
+subtracted from the median I-DT fixation duration.
+The median of these paired differences was -87.5~ms for the
+full reference and -103.5~ms for the duration-filtered reference.
+The corresponding interquartile ranges were
+[-147.0, -36.0]~ms and [-167.0, -51.0]~ms.
+Thus, the higher I-DT fixation count was accompanied by
+generally shorter fixation durations.
+
+These results describe differences in event counts and
+durations. Individual events were not matched by their
+temporal overlap, so the comparison does not establish
+event-level detection accuracy.
+
+
+
+\section{Sensitivity to AOI detection parameters}
+\label{sec:results_parameter_sensitivity}
+
+\subsection{DBSCAN parameter sensitivity}
+
+The DBSCAN analysis combined neighbourhood radii of
+15, 20, and 25 pixels with minimum neighbourhood sizes
+of 2, 3, 4, and 5. Each configuration was evaluated
+on the same fixation input.
+
+With the minimum neighbourhood size fixed at two,
+increasing the radius reduced the mean number of AOIs
+and the fraction of unassigned fixations.
+Selected results are presented in
+Table~\ref{tab:results_dbscan_radius}.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{DBSCAN sensitivity to neighbourhood radius
+    with a minimum neighbourhood size of two.
+    The unassigned percentage is calculated from pooled
+    fixation counts.}
+    \label{tab:results_dbscan_radius}
+    \begin{tabular}{rrrr}
+        \hline
+        Radius [px] & Mean AOIs & Unassigned [\%]
+        & No-AOI trials [\%] \\
+        \hline
+        15 & 3.228 & 18.45 & 4.08 \\
+        20 & 2.763 & 10.59 & 2.17 \\
+        25 & 2.327 & 6.57  & 1.65 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+At a radius of 20 pixels, increasing the minimum
+neighbourhood size from two to three raised the
+unassigned fraction from 10.59\% to 25.90\%.
+For minimum sizes of four and five, this fraction
+reached 40.56\% and 54.84\%, respectively.
+The corresponding percentages of trials without
+any retained AOI were 2.17\%, 17.39\%, 36.23\%,
+and 53.99\%.
+
+Figure~\ref{fig:results_dbscan_parameter_coverage}
+shows the combined effect of the two parameters.
+Within the tested range, larger neighbourhood requirements
+excluded a substantial proportion of the fixation data.
+Increasing the radius partly counteracted this effect,
+but also produced fewer regions.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_dbscan_parameter_coverage}
+    \caption{Pooled percentage of unassigned fixations
+    for the tested DBSCAN neighbourhood radii and minimum
+    neighbourhood sizes. Each configuration used the
+    same saved fixation input.}
+    \label{fig:results_dbscan_parameter_coverage}
+\end{figure}
+
+The working configuration of 20 pixels and two neighbours
+lay between the more fragmented output at 15 pixels
+and the coarser output at 25 pixels.
+Its results illustrate the trade-off between retaining
+fixations and maintaining separate spatial regions.
+
+
+\subsection{Agglomerative clustering parameter sensitivity}
+
+The agglomerative analysis evaluated average and complete
+linkage at distance thresholds of 20, 30, 40, 50, 60,
+and 80 pixels. Clusters containing fewer than two
+fixations were excluded from the retained AOI output.
+
+For average linkage, increasing the threshold from
+20 to 30 pixels reduced the mean number of AOIs
+from 3.896 to 3.263. The unassigned fraction decreased
+from 14.04\% to 6.62\%.
+At 40 pixels, the mean number of AOIs was 2.695,
+and 3.67\% of fixations remained unassigned.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Selected average-linkage results with
+    a minimum retained cluster size of two.}
+    \label{tab:results_agglomerative_sensitivity}
+    \begin{tabular}{rrrr}
+        \hline
+        Threshold [px] & Mean AOIs & Unassigned [\%]
+        & One-AOI trials [\%] \\
+        \hline
+        20 & 3.896 & 14.04 & 17.91 \\
+        30 & 3.263 & 6.62  & 21.59 \\
+        40 & 2.695 & 3.67  & 29.72 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The percentage of trials without retained AOIs decreased
+from 2.17\% at 20 pixels to 1.19\% at 30 pixels
+and 0.84\% at 40 pixels.
+At the same time, the percentage of single-AOI trials
+increased, as shown in
+Table~\ref{tab:results_agglomerative_sensitivity}.
+
+Figure~\ref{fig:results_agglomerative_aoi_count}
+presents the mean AOI counts across the full threshold
+range for both linkage variants.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_agglomerative_aoi_count}
+    \caption{Mean number of retained AOIs per trial
+    as a function of the agglomerative distance threshold.
+    Average and complete linkage were evaluated separately,
+    with a minimum retained cluster size of two.}
+    \label{fig:results_agglomerative_aoi_count}
+\end{figure}
+
+For average linkage, the median ARI between the
+20- and 30-pixel partitions was 0.6842.
+Between 30 and 40 pixels, it increased to 0.8352.
+These values describe agreement between consecutive
+parameter settings, including the unassigned label.
+
+The 40-pixel average-linkage configuration combined
+high fixation retention with a mean of more than
+two AOIs per trial. However, neither a high retention
+rate nor agreement between neighbouring thresholds
+establishes that the resulting regions match individual
+stimulus characters.
+
+
+\subsection{Gaussian mixture model parameter sensitivity}
+\label{sec:results_gmm_sensitivity}
+
+The GMM sensitivity analysis evaluated 18 configurations
+over all 3456 trials.
+The baseline reproduced the results of the main method
+comparison: 96.12\% assignment coverage, a mean of
+2.016 retained AOIs per trial, and a median of two.
+
+No errors were recorded for the baseline configuration.
+Across the full analysis, 19 errors occurred, all
+in the minimum-cluster-size-one variant and all
+in trials containing only one valid fixation.
+The results of that variant therefore require a
+different denominator from configurations that
+completed all trials successfully.
+
+
+\subsubsection{Component limit and covariance structure}
+
+Increasing the diagonal-covariance component limit
+from six to eight or ten changed the mean number
+of retained AOIs from 2.016 to 2.030 and 2.039,
+respectively.
+Mean ARI relative to the baseline was 0.9967
+for eight components and 0.9951 for ten.
+Reducing the limit to four produced a mean
+of 1.901 AOIs and mean ARI of 0.9583.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{GMM sensitivity to the component limit
+    with diagonal covariance matrices.
+    ARI compares each variant with the six-component
+    baseline. All other settings remained fixed.}
+    \label{tab:results_gmm_components}
+    \begin{tabular}{rrrr}
+        \hline
+        Component limit & Mean AOIs & Assigned [\%]
+        & Mean ARI \\
+        \hline
+        4  & 1.901 & 96.68 & 0.9583 \\
+        6  & 2.016 & 96.12 & 1.0000 \\
+        8  & 2.030 & 96.04 & 0.9967 \\
+        10 & 2.039 & 96.01 & 0.9951 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The baseline reached its six-component limit in
+6.59\% of the 1230 trials in which that limit
+was feasible. The limit therefore affected a subset
+of the data, while increasing it produced only
+small aggregate changes.
+
+Using full covariance matrices with a limit of six
+increased coverage to 97.66\% and the mean AOI
+count to 2.079.
+Mean ARI relative to the diagonal baseline was 0.6572,
+indicating a larger change in the partitions than
+that caused by increasing the diagonal component limit.
+
+The median silhouette score was 0.6336 for the baseline
+and 0.6024 for the full-covariance variant.
+These scores describe different eligible subsets
+of trials and should not be interpreted as a controlled
+comparison on an identical subset.
+The median paired BIC difference, defined as the
+variant minus the baseline, was -0.1507.
+
+Figure~\ref{fig:results_gmm_structure_agreement}
+shows baseline agreement for the tested combinations
+of covariance structure and component limit.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_gmm_structure_agreement}
+    \caption{Mean ARI relative to the baseline GMM
+    partition for the tested covariance structures
+    and component limits. The baseline used diagonal
+    covariance and a maximum of six components.
+    Agreement with this baseline measures sensitivity,
+    not accuracy.}
+    \label{fig:results_gmm_structure_agreement}
+\end{figure}
+
+
+\subsubsection{Covariance regularisation}
+
+Lower regularisation values produced more AOIs
+and left a larger fraction of fixations unassigned.
+With regularisation of 0.01 and 0.1, the mean
+AOI counts were 2.250 and 2.169, while coverage
+was 93.34\% and 94.12\%, respectively.
+Both variants had lower median paired BIC than
+the baseline regularisation of 1.0.
+
+Increasing regularisation to 10.0 raised coverage
+to 98.65\%, but reduced the mean AOI count
+to 1.650. The proportion of single-AOI trials
+increased to 50.20\%.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Effect of covariance regularisation
+    on the GMM output. All other settings matched
+    the baseline.}
+    \label{tab:results_gmm_regularisation}
+    \begin{tabular}{rrrr}
+        \hline
+        Regularisation & Mean AOIs & Assigned [\%]
+        & One-AOI trials [\%] \\
+        \hline
+        0.01 & 2.250 & 93.34 & 29.08 \\
+        0.1  & 2.169 & 94.12 & 30.79 \\
+        1.0  & 2.016 & 96.12 & 34.95 \\
+        10.0 & 1.650 & 98.65 & 50.20 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Figure~\ref{fig:results_gmm_regularisation}
+illustrates the increasing frequency of single-region
+solutions as regularisation increased.
+The baseline value occupied an intermediate position
+within the tested range.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_gmm_regularisation}
+    \caption{Percentage of trials containing one retained
+    AOI for the tested GMM regularisation values.
+    The horizontal axis uses a logarithmic scale.
+    Other parameters remained at their baseline values.}
+    \label{fig:results_gmm_regularisation}
+\end{figure}
+
+
+\subsubsection{Initialisation and assignment rules}
+
+Increasing the number of initialisations from three
+to five produced mean ARI of 0.9774 relative
+to the baseline. Coverage changed from 96.12\%
+to 96.03\%, while the median recorded execution
+time increased from 21.5 to 29.8 milliseconds
+per trial.
+
+With ten initialisations, mean ARI relative
+to the baseline was 0.9475, coverage was 95.90\%,
+and median execution time was 50.5 milliseconds.
+These timings refer to the recorded execution environment
+and are not general hardware-independent benchmarks.
+
+Increasing the minimum retained cluster size from
+two to three reduced the mean AOI count from
+2.016 to 1.466.
+The percentage of single-AOI trials increased
+from 34.95\% to 60.04\%, and the percentage
+of trials without AOIs increased from 0.55\%
+to 2.29\%.
+
+For the minimum-size-one variant, the reported coverage
+was 100\% among the 3437 successful trials.
+The 19 single-fixation trials that returned errors
+were excluded from this percentage.
+This edge case should not be interpreted as evidence
+that a minimum cluster size of two is inherently
+more accurate.
+
+Posterior-confidence thresholds of 0.6 and 0.8
+reduced coverage to 95.67\% and 94.39\%, respectively.
+The aggregate mean number of retained AOIs remained
+unchanged from the baseline.
+Thus, the additional confidence criterion mainly
+affected which fixations were retained within
+the resulting regions.
+
+Taken together, the parameter variants reveal trade-offs
+between fixation retention, region count, model fit,
+and computational cost.
+They provide context for retaining the baseline
+configuration without establishing it as optimal
+under every criterion.
+
+
+\section{Comparison of AOI identification methods}
+\label{sec:results_method_comparison}
+
+\subsection{Number of identified areas of interest}
+
+All three methods produced a median of two AOIs
+per trial. Their mean counts and proportions
+of single-region solutions nevertheless differed.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{AOI counts in the main comparison.}
+    \label{tab:results_aoi_counts}
+    \begin{tabular}{lrrr}
+        \hline
+        Method & Mean AOIs & Median AOIs
+        & One-AOI trials [\%] \\
+        \hline
+        DBSCAN        & 2.763 & 2 & 28.07 \\
+        Agglomerative & 2.695 & 2 & 29.72 \\
+        GMM           & 2.016 & 2 & 34.95 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+DBSCAN and agglomerative clustering produced similar
+mean counts, whereas GMM returned fewer retained regions
+on average. GMM also produced a single AOI more
+frequently than either of the other methods.
+
+The common median therefore does not imply that
+the distributions of AOI counts were equivalent.
+Furthermore, these counts describe clusters of fixation
+positions, not a verified number of attended characters.
+
+
+\subsection{Fixation assignment coverage}
+
+Agglomerative clustering retained 96.33\% of fixations,
+GMM retained 96.12\%, and DBSCAN retained 89.41\%.
+Table~\ref{tab:results_assignment} also reports
+the fraction of trials without any retained AOI.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Pooled fixation assignment coverage
+    and the percentage of trials without retained AOIs.}
+    \label{tab:results_assignment}
+    \begin{tabular}{lrrr}
+        \hline
+        Method & Assigned [\%] & Unassigned [\%]
+        & No-AOI trials [\%] \\
+        \hline
+        DBSCAN        & 89.41 & 10.59 & 2.17 \\
+        Agglomerative & 96.33 & 3.67  & 0.84 \\
+        GMM           & 96.12 & 3.88  & 0.55 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The participant-level assignment percentages are
+presented in Figure~\ref{fig:results_assignment_by_participant}.
+Each observation represents the pooled percentage
+within one participant, rather than one trial.
+This complements the overall percentages by showing
+variation between recordings.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_assignment_by_participant}
+    \caption{Distribution of fixation assignment percentages
+    across the 36 participants for each AOI method.
+    Each point represents one participant.
+    Box plots indicate the median and interquartile range;
+    the same participants contribute to all three methods.}
+    \label{fig:results_assignment_by_participant}
+\end{figure}
+
+The interpretation of rejection differs between methods.
+DBSCAN applies density-based assignment rules,
+whereas the agglomerative and baseline GMM configurations
+remove clusters containing fewer than two assigned
+fixations. Their unassigned percentages therefore
+do not represent the same type of error.
+
+
+\subsection{Spatial separation of retained clusters}
+
+The median silhouette score was 0.6739 for DBSCAN,
+0.6203 for agglomerative clustering, and 0.6336
+for GMM.
+
+Silhouette was available for 69.76\% of trials
+for DBSCAN, 69.44\% for agglomerative clustering,
+and 64.50\% for GMM.
+Unassigned fixations were excluded, and trials
+without an eligible multi-cluster partition did
+not contribute a score.
+
+The reported values consequently describe different
+subsets of observations. DBSCAN's higher median
+silhouette indicates greater separation within
+its eligible output, but does not establish
+better performance over all trials or closer
+correspondence with the stimulus.
+
+
+\subsection{Agreement between methods}
+
+Pairwise partition agreement was highest between
+DBSCAN and agglomerative clustering.
+ARI was defined for 3437 of the 3456 trials
+in each method-pair comparison.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Pairwise agreement between AOI methods.
+    The unassigned label was included as a single category.}
+    \label{tab:results_pairwise_agreement}
+    \begin{tabular}{lrr}
+        \hline
+        Method pair & Mean ARI & Median ARI \\
+        \hline
+        DBSCAN--Agglomerative & 0.6505 & 0.7222 \\
+        DBSCAN--GMM           & 0.4933 & 0.4661 \\
+        Agglomerative--GMM    & 0.4666 & 0.4425 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Although agglomerative clustering and GMM achieved
+similar overall coverage, their median pairwise
+ARI was 0.4425.
+Retaining similar proportions of fixations therefore
+did not imply assigning those fixations to similar
+regions.
+
+These comparisons measure agreement between algorithms.
+They do not identify which partition is correct.
+
+
+\section{Evaluation against the geometric reference}
+\label{sec:results_geometric_evaluation}
+
+\subsection{Effect of vertical tolerance on reference coverage}
+
+Without an additional vertical margin, the reference
+contained 21\,619 fixation centres, corresponding
+to 44.30\% of the total.
+A margin of 30 pixels above and below the reconstructed
+text increased this number to 40\,826, or 83.66\%.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Geometric coverage and the number of trials
+    eligible for ARI with the one-character reference.
+    The margin is specified separately for each side
+    of the visible text bounds.}
+    \label{tab:results_geometry_coverage}
+    \begin{tabular}{rrr}
+        \hline
+        Margin [px] & Coverage [\%] & Trials with ARI \\
+        \hline
+        0  & 44.30 & 1727 \\
+        10 & 61.42 & 2266 \\
+        20 & 74.99 & 2652 \\
+        30 & 83.66 & 2838 \\
+        40 & 88.53 & 2919 \\
+        50 & 91.13 & 2959 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The increase in coverage became smaller at larger
+margins. Extending the margin from 20 to 30 pixels
+added 8.67 percentage points.
+The increases from 30 to 40 and from 40 to 50 pixels
+were 4.87 and 2.60 percentage points, respectively.
+
+Figure~\ref{fig:results_geometry_coverage}
+shows this relationship across all tested tolerances.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_geometry_coverage}
+    \caption{Pooled percentage of fixation centres
+    inside the geometric reference as a function
+    of the vertical margin. The extension was applied
+    symmetrically above and below the text.
+    Fixation coordinates and clustering assignments
+    remained unchanged.}
+    \label{fig:results_geometry_coverage}
+\end{figure}
+
+The additional margin increased both fixation coverage
+and the number of evaluable trials.
+Consequently, agreement at different tolerances
+was not necessarily measured on the same observations.
+The increased coverage must not be interpreted
+as an improvement in the clustering itself.
+
+
+\subsection{Agreement at a 30-pixel vertical tolerance}
+
+For the one-character reference with a 30-pixel margin,
+DBSCAN achieved participant-macro ARI of 0.5057.
+The corresponding values were 0.4917 for agglomerative
+clustering and 0.3740 for GMM.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Agreement with the one-character reference
+    at a vertical margin of 30 pixels.
+    ARI and pairwise F1 are participant-macro averages.
+    The final column reports pooled assignment coverage
+    among geometrically eligible fixations.}
+    \label{tab:results_geometry_agreement}
+    \begin{tabular}{lrrr}
+        \hline
+        Method & ARI & Pairwise F1
+        & Assigned inside [\%] \\
+        \hline
+        DBSCAN        & 0.5057 & 0.6899 & 90.38 \\
+        Agglomerative & 0.4917 & 0.6806 & 97.06 \\
+        GMM           & 0.3740 & 0.5660 & 96.66 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The order of the methods was the same for pairwise F1.
+However, assignment coverage within the reference
+was highest for agglomerative clustering.
+Higher retention therefore did not coincide
+with the highest partition agreement.
+
+When ARI was calculated using assigned fixations only,
+the participant-macro values were 0.5423 for DBSCAN,
+0.4715 for agglomerative clustering, and 0.3589
+for GMM. This alternative calculation excluded
+unassigned fixations and consequently used
+method-dependent evaluation subsets.
+
+
+\subsection{Effect of reference granularity and tolerance}
+
+Changing the number of characters per reference group
+affected the relative agreement of the methods.
+At a 30-pixel margin, DBSCAN had the highest ARI
+for individual characters, while agglomerative
+clustering had the highest ARI for groups
+of two and three characters.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Participant-macro ARI at a 30-pixel vertical
+    margin for different character-group sizes.}
+    \label{tab:results_group_size}
+    \begin{tabular}{rrrrr}
+        \hline
+        Group size & DBSCAN & Agglomerative & GMM
+        & Trials with ARI \\
+        \hline
+        1 & 0.5057 & 0.4917 & 0.3740 & 2838 \\
+        2 & 0.4725 & 0.5330 & 0.3722 & 2546 \\
+        3 & 0.4056 & 0.4629 & 0.3438 & 2374 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Geometric fixation coverage was unchanged by group size
+because the outer reference boundary remained the same.
+However, the number of trials satisfying the agreement
+eligibility criteria decreased from 2838 for individual
+characters to 2546 for two-character groups and 2374
+for three-character groups.
+
+Figures~\ref{fig:results_geometry_ari_group_1},
+\ref{fig:results_geometry_ari_group_2},
+and~\ref{fig:results_geometry_ari_group_3}
+show the tolerance-dependent agreement separately
+for each reference granularity.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_geometry_ari_group_1}
+    \caption{Participant-macro ARI against the
+    one-character geometric reference across the tested
+    vertical tolerances. Each curve represents one
+    AOI method. The eligible trial subset can change
+    with tolerance.}
+    \label{fig:results_geometry_ari_group_1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_geometry_ari_group_2}
+    \caption{Participant-macro ARI against the
+    two-character geometric reference across the tested
+    vertical tolerances. Clustering assignments were
+    fixed throughout the reference sensitivity analysis.}
+    \label{fig:results_geometry_ari_group_2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_geometry_ari_group_3}
+    \caption{Participant-macro ARI against the
+    three-character geometric reference across the
+    tested vertical tolerances. Values describe agreement
+    with the reconstructed partition rather than
+    independently validated AOI accuracy.}
+    \label{fig:results_geometry_ari_group_3}
+\end{figure}
+
+For the one-character reference, increasing the margin
+from zero to 30 pixels changed ARI from 0.5201
+to 0.5057 for DBSCAN and from 0.5110 to 0.4917
+for agglomerative clustering.
+GMM changed from 0.3341 to 0.3740.
+Over the same interval, the number of evaluable trials
+increased from 1727 to 2838.
+
+These results show why reference coverage and agreement
+must be considered together.
+A larger eligible subset did not cause all methods'
+agreement scores to increase, and changing the reference
+granularity changed their relative ordering.
+
+
+\section{Robustness to fixation-coordinate perturbations}
+\label{sec:results_stability}
+
+The perturbation experiment included 72 trials
+and five repetitions per trial, giving 360 comparisons
+for each method.
+Independent Gaussian perturbations with a standard
+deviation of 5 pixels were applied to the horizontal
+and vertical fixation coordinates.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Robustness to coordinate perturbations.
+    AOI change denotes the mean absolute change in
+    the number of regions. Status change denotes
+    the mean percentage of fixations switching between
+    assigned and unassigned status.}
+    \label{tab:results_stability}
+    \begin{tabular}{lrrrr}
+        \hline
+        Method & Median ARI & Mean ARI
+        & AOI change & Status change [\%] \\
+        \hline
+        DBSCAN        & 0.7567 & 0.6701 & 0.5083 & 10.73 \\
+        Agglomerative & 1.0000 & 0.8327 & 0.2139 & 2.16 \\
+        GMM           & 0.7798 & 0.6327 & 0.5167 & 4.99 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Agglomerative clustering had the highest mean
+and median stability ARI.
+It also showed the smallest average changes
+in AOI count and assignment status.
+Its median ARI of 1.0000 indicates that many
+perturbed partitions were unchanged, while
+the lower mean of 0.8327 shows that stability
+was not uniform across comparisons.
+
+GMM had a higher median stability ARI than DBSCAN
+but a lower mean.
+DBSCAN showed the largest average assignment-status
+change, with 10.73\% of fixations switching between
+assigned and unassigned status.
+
+Figure~\ref{fig:results_stability_ari}
+compares the mean and median stability scores.
+Both summaries are included because they give
+different relative orderings for DBSCAN and GMM.
+
+\begin{figure}[htbp]
+    \centering
+    \resultsimage{results_stability_ari}
+    \caption{Mean and median ARI between original
+    and perturbed partitions over 360 comparisons
+    per method. Perturbations had a standard deviation
+    of 5 pixels per coordinate. The unassigned label
+    was included in ARI.}
+    \label{fig:results_stability_ari}
+\end{figure}
+
+The perturbation results apply to the sampled trials
+and the specified noise magnitude.
+They measure robustness to coordinate variation,
+not correspondence with the stimulus.
+A coarse partition can remain stable even when
+its agreement with the geometric reference is limited.
+
+\chapter{Discussion}
+\label{ch:discussion}
+
+\section{Interpretation of the results}
+
+The aim of this thesis was to develop and evaluate an algorithm for identifying potential areas of interest from publicly available eyetracking data. The implemented pipeline addresses this aim by converting gaze samples into fixations and using their spatial distribution to identify candidate AOIs. The results show that this process can be automated, but they also demonstrate that the resulting regions depend on the assumptions of the clustering method and its parameter settings.
+
+The comparison was conducted using the same set of 48,797 fixations from 3,456 trials involving 36 participants. This shared input makes it possible to interpret differences between the methods as consequences of the AOI identification stage rather than differences in fixation detection. However, the comparison remains conditional on the preprocessing and I-DT configuration used to produce these fixations.
+
+DBSCAN, agglomerative clustering, and GMM produced different balances between the number of detected regions and the proportion of assigned fixations. DBSCAN identified an average of 2.76 AOIs per trial and assigned 89.41\% of fixations. Agglomerative clustering identified 2.70 AOIs and assigned 96.33\%, while GMM identified 2.02 AOIs and assigned 96.12\%. Therefore, similar assignment coverage did not necessarily indicate a similar spatial representation. In particular, GMM represented the fixation data using fewer retained regions than the other two methods.
+
+These differences are consistent with the mechanisms of the algorithms. DBSCAN requires local density support and can leave isolated observations unassigned, which is a defining feature of the method \cite{theoryEster1996}. Agglomerative clustering groups observations according to distances and the selected linkage rule. GMM instead represents the data as a mixture of probability distributions, with model selection and subsequent filtering determining the final AOIs. Consequently, the methods should be understood as alternative ways of describing the spatial organisation of fixations.
+
+\section{Coverage and spatial separation}
+
+High assignment coverage is useful when the objective is to retain most of the observed gaze behaviour. However, coverage alone does not establish whether the resulting AOIs are meaningful. A configuration can increase coverage by merging distinct fixation groups or retaining observations that have weak support.
+
+DBSCAN achieved the highest median silhouette score, approximately 0.674, compared with 0.620 for agglomerative clustering and 0.634 for GMM. Together with its lower assignment coverage, this suggests that DBSCAN retained relatively well-separated groups while excluding more fixations. This behaviour may be useful when the priority is to identify compact regions supported by repeated observations.
+
+The silhouette results require some caution. This measure was available only for eligible clustering outputs, and the proportion of eligible trials differed between methods. The reported medians therefore do not describe exactly the same subset of trials. Moreover, silhouette measures separation in the coordinate space used for clustering; it does not establish whether a region corresponds to a word, a meaningful part of a sentence, or another task-relevant object.
+
+Pairwise agreement also showed that the methods were not interchangeable. DBSCAN and agglomerative clustering had the highest mean adjusted Rand index, approximately 0.650. Comparisons involving GMM produced lower mean values, approximately 0.493 for DBSCAN and GMM and 0.467 for agglomerative clustering and GMM. These results indicate that the mixture-based representation differed from the two distance-based approaches. They do not, by themselves, identify which partition was more appropriate for interpreting reading behaviour.
+
+\section{Interpretation of the geometric comparison}
+
+The reconstructed text geometry provided a spatial reference for assessing the detected AOIs. This reference was useful because it connected fixation coordinates with the displayed stimulus. Nevertheless, it did not constitute independently annotated ground truth. Geometric text regions describe where stimulus elements were located, whereas fixation clusters describe where gaze observations were concentrated.
+
+This distinction is important in reading data. A fixation cluster may cover several neighbouring text elements, and a geometric region may contain fixations belonging to more than one detected cluster. Agreement therefore depends partly on the granularity of the reference. This dependence is consistent with the broader methodological importance of AOI definition in eyetracking analysis \cite{introHessels2016}.
+
+At the finest evaluated grouping and a vertical tolerance of 30 pixels, the participant-level mean ARI was approximately 0.506 for DBSCAN, 0.492 for agglomerative clustering, and 0.374 for GMM. At the intermediate grouping, agglomerative clustering achieved approximately 0.533, compared with 0.473 for DBSCAN and 0.372 for GMM. The change in ranking between DBSCAN and agglomerative clustering shows that conclusions depend on the scale at which agreement is assessed.
+
+Vertical tolerance also had a substantial effect on reference coverage. Without additional tolerance, 44.30\% of fixations fell within the reconstructed text regions. Expanding their vertical extent by 30 pixels on each side increased this proportion to 83.66\%. This result shows that strict text boundaries excluded a large part of the observed fixation distribution.
+
+The expansion changed the reference regions rather than the fixation coordinates. It should therefore be interpreted as a tolerance in the evaluation procedure, not as a correction of gaze measurements. The analysis does not determine whether the vertical spread arose from measurement error, calibration differences, natural viewing behaviour, or limitations of stimulus reconstruction.
+
+Increasing tolerance also changed the observations and trials eligible for agreement calculations. As a result, changes in ARI across tolerance levels cannot be attributed solely to improved spatial correspondence on a fixed evaluation set.
+
+\section{Parameter choices and their consequences}
+
+The parameter experiments provided an empirical basis for the selected configurations. Their purpose was to examine relevant trade-offs within the tested ranges rather than to establish a universally optimal setting.
+
+For DBSCAN, increasing the neighbourhood radius reduced both the number of detected AOIs and the proportion of unassigned fixations. With a minimum cluster size of two, increasing the radius from 15 to 25 pixels reduced the mean AOI count from 3.23 to 2.33 and the unassigned proportion from 18.45\% to 6.57\%. The selected radius of 20 pixels lay between these outcomes. Increasing the minimum cluster size caused a substantial loss of coverage, which supported retaining the value of two for this dataset.
+
+Agglomerative clustering showed a similar merging effect as the distance threshold increased. With average linkage, thresholds of 20, 30, and 40 pixels produced approximately 3.90, 3.26, and 2.70 AOIs per trial, respectively. The corresponding unassigned proportions decreased from 14.04\% to 6.62\% and 3.67\%. The selected threshold of 40 pixels therefore provided high coverage while retaining multiple regions in many trials. This choice remains specific to the coordinate scale and fixation distribution analysed here.
+
+The GMM experiments supported the baseline configuration through several complementary observations. Increasing the maximum number of components from six to eight or ten produced little change in the final assignments, with mean ARI values relative to the baseline exceeding 0.995. Within the evaluated data, this suggests that the limit of six components was not a major restriction on the retained AOI structure.
+
+Regularisation had a more substantial effect. Reducing it produced more AOIs and lower assignment coverage, whereas increasing it to 10 resulted in a single retained AOI in approximately half of the trials. The baseline value of one provided an intermediate outcome between these configurations.
+
+The covariance model also influenced the partition. Using full covariance matrices with a six-component limit increased assignment coverage to 97.66\%, but reduced the median silhouette score to approximately 0.602 and produced a mean ARI of approximately 0.657 relative to the baseline. This illustrates that greater model flexibility can change the AOI structure without improving every evaluation measure.
+
+BIC was used to select among candidate mixture models, following its role as a criterion that balances model fit and complexity \cite{theorySchwarz1978}. However, a favourable BIC value does not establish that the resulting components correspond to meaningful stimulus regions. The final configuration must therefore be interpreted using the combined evidence from model selection, coverage, spatial separation, and assignment stability.
+
+\section{Robustness and limitations}
+
+The perturbation experiment examined whether small changes in fixation coordinates altered the detected AOIs. Under Gaussian perturbations with a standard deviation of five pixels, agglomerative clustering achieved the highest mean ARI of approximately 0.833. DBSCAN and GMM achieved approximately 0.670 and 0.633, respectively.
+
+These results support the relative stability of the selected agglomerative configuration under the tested perturbation. However, the experiment covered 72 trials and one perturbation magnitude. It does not establish robustness to systematic calibration offsets, larger measurement errors, missing samples, or different recording conditions. Stability also does not establish correctness: a partition may remain consistent under perturbation while providing an unsuitable description of the stimulus.
+
+Several further limitations affect the interpretation of the findings. First, parameter assessment and method evaluation used the same dataset. The results describe behaviour on these recordings but do not provide an independent estimate of generalisation performance.
+
+Second, all clustering methods depended on the same fixation detector. This improves comparability between AOI methods, but any systematic effects of fixation detection are inherited by all three approaches. The available EyeLink comparison was illustrative rather than a quantitative event-level validation.
+
+Third, the geometric reference could not determine the intended target of an individual fixation. Agreement with this reference should therefore be treated as spatial consistency rather than direct detection accuracy.
+
+Finally, the study focused on reading data. The same configurations may behave differently for images, interfaces, or scenes with less constrained spatial structure. The reported differences are descriptive, and no inferential analysis was performed to establish their statistical significance.
+
+Taken together, the findings support the use of the implemented pipeline for automatic candidate AOI identification. They also show why its output should be interpreted in relation to the task, the reference definition, and the properties of the selected clustering method.
+
+
+
+\chapter{Conclusions and Future Work}
+\label{ch:conclusions}
+
+\section{Conclusions}
+
+The main aim of this thesis was to develop an algorithm for identifying potential areas of interest from eyetracking data. This aim was achieved by implementing a processing pipeline that removes invalid samples, detects fixations, and groups fixation centres into candidate AOIs. The solution was evaluated using publicly available reading data from 36 participants, comprising 3,456 trials and 48,797 detected fixations.
+
+The implementation supported three AOI identification methods: DBSCAN, agglomerative clustering, and Gaussian mixture models. Applying these methods to a shared fixation representation enabled a direct comparison of their assignment coverage, spatial separation, agreement with a geometric reference, and sensitivity to parameter settings and coordinate perturbations.
+
+The results showed that the methods produced different representations of the same gaze data. DBSCAN assigned fewer fixations but achieved the highest median silhouette score among eligible outputs. Agglomerative clustering combined high assignment coverage with the strongest stability in the evaluated perturbation experiment. GMM achieved similarly high coverage while producing fewer AOIs on average. These findings indicate that method selection should depend on the intended role of the detected regions.
+
+The geometric evaluation demonstrated that agreement depends on both reference granularity and vertical tolerance. Expanding the reference regions increased the proportion of fixations included in the comparison, but it did not correct the underlying gaze coordinates. The reconstructed geometry therefore provided a useful evaluation reference while remaining an approximation of the relationship between gaze and stimulus content.
+
+Parameter sensitivity experiments supplied a practical justification for the selected configurations. They showed how stricter cluster requirements reduced coverage, how larger distance thresholds merged fixation groups, and how GMM regularisation affected the number of retained regions. Increasing the GMM component limit beyond six had little effect on the final assignments in the evaluated dataset. These observations support the selected settings within the tested conditions without implying that they are universally optimal.
+
+The main contribution of the thesis is an implemented and evaluated workflow for identifying candidate AOIs from fixation data, together with a comparison of three alternative clustering approaches. The workflow makes it possible to examine how algorithmic choices affect the resulting spatial representation. Its outputs can support further analysis of gaze behaviour, provided that the detected AOIs are interpreted with regard to the stimulus and the limitations of the evaluation.
+
+\section{Future work}
+
+A first direction for future work is evaluation on independent data. Parameter configurations could be selected using one subset of participants and assessed on another, reducing the dependence between parameter selection and reported performance. Applying the pipeline to additional datasets would also help determine whether the observed trade-offs remain consistent across recording conditions and stimulus types.
+
+A second direction is more detailed validation of fixation detection. Quantitative comparison with reference events would require matching fixations using temporal and spatial criteria. This would allow the effects of preprocessing and I-DT settings to be assessed before examining their influence on AOI identification.
+
+The geometric reference could also be improved. Where available, exact stimulus presentation coordinates would reduce uncertainty associated with reconstructing text layout. Expert annotations could provide an additional reference, although differences between annotators would need to be considered. Evaluating both geometric and annotated references would help distinguish spatial agreement from task-related relevance.
+
+Further robustness experiments should include several perturbation magnitudes, systematic horizontal and vertical offsets, and partial loss of observations. These tests would provide a broader view of the conditions under which the detected regions remain stable. An analysis of short and sparse trials would also help define explicit handling rules for cases in which a clustering method cannot be fitted reliably.
+
+Another useful extension concerns the coordinate scale of the parameters. The current distance-based settings are expressed in pixels and are therefore tied to the analysed display configuration. Where the necessary recording information is available, expressing distances in visual angle or relative to stimulus dimensions could make parameter choices easier to transfer between experiments.
+
+For GMM, future experiments could examine covariance structure and regularisation jointly using an independent validation procedure. This would help determine when additional model flexibility provides a useful spatial representation and when it mainly changes assignment coverage. Explicit handling of single-fixation trials would also improve consistency across parameter configurations.
+
+Finally, the evaluation could be extended beyond aggregate metrics. A systematic review of representative successes and failures would help explain when clusters merge distinct stimulus elements, split a coherent region, or retain isolated observations. Participant-level uncertainty estimates and paired comparisons would complement this analysis by showing how consistently the observed differences occur across the dataset.
+
+These extensions would strengthen the validation of the pipeline and clarify the range of tasks for which its candidate AOIs provide a useful representation of gaze behaviour.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+
+\appendix
+
+\renewcommand*\listfigurename{List of figures} 
+\hypersetup{linkcolor=black}
+\listoffigures
+
+\renewcommand*\listtablename{List of tables} 
+\hypersetup{linkcolor=black}
+\listoftables
+
+
+
+
+\end{document}
